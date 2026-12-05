@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree Explorer — Learn Trees Visually</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#627087;--line:#dce4ef;--blue:#2563eb;--blue2:#dbeafe;--green:#15803d;--green2:#dcfce7;--red:#b91c1c;--red2:#fee2e2;--amber:#b45309;--amber2:#fef3c7;--purple:#6d28d9;--shadow:0 10px 30px rgba(20,40,80,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}header{background:linear-gradient(120deg,#10264e,#1d4ed8);color:white;padding:28px 20px 24px}header .wrap,main{max-width:1180px;margin:auto}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;margin:0 0 10px}header p{max-width:760px;color:#dbeafe;margin:0}.pill{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:4px 10px;font-size:.8rem;margin-bottom:12px}
+main{padding:22px 16px 50px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;padding:10px 15px;font-weight:750;cursor:pointer}.tab.active{background:var(--blue);border-color:var(--blue);color:white}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.8fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:1.15rem;margin:0 0 8px}.sub{color:var(--muted);font-size:.92rem;margin:0 0 14px}.treebox{background:linear-gradient(#fbfdff,#f4f8ff);border:1px solid var(--line);border-radius:14px;min-height:300px;overflow:auto;position:relative;padding:10px}.treebox svg{display:block;margin:auto;min-width:100%;height:auto}.edge{stroke:#9aaac1;stroke-width:2.2;fill:none}.node circle{fill:#fff;stroke:#2563eb;stroke-width:2.5;transition:fill .25s,stroke .25s}.node text{font-size:14px;font-weight:750;fill:#172033;text-anchor:middle;dominant-baseline:middle;pointer-events:none}.node{cursor:pointer}.node:hover circle{fill:#dbeafe}.node.selected circle{fill:#fef3c7;stroke:#d97706;stroke-width:4}.node.visited circle{fill:#dcfce7;stroke:#16a34a}.node.found circle{fill:#bbf7d0;stroke:#15803d;stroke-width:4}.node.current circle{fill:#fef3c7;stroke:#d97706;stroke-width:4}.node.removing circle{fill:#fee2e2;stroke:#dc2626}.node text.small{font-size:10px;font-weight:600;fill:#64748b}.status{margin-top:12px;background:#f1f5f9;border-radius:10px;padding:10px 12px;color:#334155;min-height:44px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:.82rem;color:var(--muted);font-weight:700}.field input,.field select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white;color:var(--ink)}button{font:inherit}.btn{border:0;border-radius:10px;padding:10px 12px;background:var(--blue);color:white;font-weight:750;cursor:pointer;transition:transform .12s,opacity .12s}.btn:hover{transform:translateY(-1px)}.btn.secondary{background:#e8eef8;color:#1e3a5f}.btn.danger{background:#b91c1c}.btn.green{background:#15803d}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.wide{grid-column:1/-1}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.stepchip{padding:5px 9px;border-radius:999px;background:#e8eef8;color:#334155;font-size:.82rem;font-weight:700}.stepchip.on{background:var(--amber2);color:var(--amber)}.section{margin-top:18px}.section h2{margin-bottom:5px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.concept{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}.concept b{display:block;margin-bottom:4px}.concept p{margin:0;color:var(--muted);font-size:.9rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.callout{background:#eff6ff;border-left:4px solid var(--blue);border-radius:8px;padding:12px 14px;margin:10px 0}.warning{background:#fff7ed;border-left:4px solid #ea580c}.code{background:#101827;color:#e2e8f0;padding:13px;border-radius:12px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:#dbeafe;border:1px solid #2563eb}.dot.green{background:#dcfce7;border-color:#16a34a}.dot.amber{background:#fef3c7;border-color:#d97706}.dot.red{background:#fee2e2;border-color:#dc2626}.hide{display:none!important}.terms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.term{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}.term strong{display:block}.term span{color:var(--muted);font-size:.9rem}.quiz{border:1px solid var(--line);padding:14px;border-radius:14px;background:#fff}.quiz button{margin:5px 5px 0 0}.feedback{font-weight:700;margin-top:8px}.footer{color:var(--muted);text-align:center;font-size:.85rem;padding:20px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.two{grid-template-columns:1fr}.terms{grid-template-columns:1fr}.treebox{min-height:250px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="pill">Interactive learning lab · Java-friendly concepts</span><h1>Tree Explorer</h1><p>Learn general trees, binary trees, and Binary Search Trees (BSTs) by changing the data and watching the structure respond. Add, remove, update, search, and animate traversals.</p></div></header>
+<main>
+<div class="tabs" role="tablist" aria-label="Tree type">
+<button class="tab active" data-kind="general">1 · General tree</button><button class="tab" data-kind="binary">2 · Binary tree</button><button class="tab" data-kind="bst">3 · Binary Search Tree</button>
+</div>
+<div class="layout">
+<section class="panel">
+<h2 id="treeTitle">General tree</h2><p class="sub" id="treeDesc">A node may have any number of children. This example uses food categories.</p>
+<div class="treebox" id="treebox"><svg id="treeSvg" viewBox="0 0 700 340" aria-label="Interactive tree visualization"></svg></div>
+<div class="legend"><span><i class="dot"></i> Normal node</span><span><i class="dot amber"></i> Current / selected</span><span><i class="dot green"></i> Visited / found</span><span><i class="dot red"></i> Removing</span></div>
+<div class="status" id="status" aria-live="polite">Choose a node or use the controls to begin.</div>
+<div class="steps" id="pathChips"></div>
+</section>
+<aside class="panel">
+<h2>Operate on the tree</h2><p class="sub">Click a node in the diagram to select it. Controls adapt to the selected tree type.</p>
+<div class="controls">
+<div class="field"><label for="valueInput" id="valueLabel">New node label</label><input id="valueInput" value="Dessert" maxlength="24" placeholder="Enter a value"></div>
+<div class="field"><label for="parentInput">Parent / target node</label><select id="parentInput"></select></div>
+<div class="field"><label for="searchInput">Search for</label><input id="searchInput" value="Chicken" maxlength="24"></div>
+<div class="field"><label for="updateInput">Update selected node to</label><input id="updateInput" value="New label" maxlength="24"></div>
+<button class="btn wide" id="addBtn">＋ Add child / insert value</button>
+<button class="btn secondary" id="updateBtn">✎ Update selected node</button>
+<button class="btn danger" id="removeBtn">− Remove selected node</button>
+<button class="btn green" id="searchBtn">⌕ Animate search</button>
+</div>
+<div class="section">
+<h2>Traversal animation</h2><p class="sub">Step through the visit order. Pause, continue, or reset.</p>
+<div class="field"><label for="traversalSelect">Traversal method</label><select id="traversalSelect"></select></div>
+<div class="btnrow"><button class="btn" id="traverseBtn">▶ Start traversal</button><button class="btn secondary" id="nextBtn" disabled>Next step →</button><button class="btn secondary" id="resetBtn">Reset highlights</button></div>
+<div class="status" id="traversalStatus">Traversal order will appear here.</div>
+</div>
+<div class="section"><h2>Starter examples</h2><p class="sub">Reset the current tree with a sample that illustrates its rules.</p><div class="btnrow"><button class="btn secondary" id="sampleBtn">Load sample tree</button><button class="btn secondary" id="clearBtn">Clear tree</button></div></div>
+</aside>
+</div>
+
+<section class="section panel">
+<h2>Understand the three tree types</h2><p class="sub">A tree is a family of connected nodes. Binary trees limit child count; BSTs add an ordering rule.</p>
+<div class="cards">
+<div class="concept"><b>🌳 General tree</b><p>A node can have zero, one, or many children. Great for folders, menu categories, and organization charts. There is no required left/right limit.</p></div>
+<div class="concept"><b>🌿 Binary tree</b><p>Every node has at most two children: a left child and a right child. Values do not have to be sorted. A node can have just one child.</p></div>
+<div class="concept"><b>🌲 Binary Search Tree (BST)</b><p>A binary tree with an ordering rule: values smaller than a node go left; greater values go right. This demo ignores duplicates.</p></div>
+</div>
+<div class="callout"><b>Remember:</b> “Head” is often used casually to mean the <b>root</b>, the top node. “Tail” is not a standard tree term in the way it is for linked lists. For trees, learn <b>leaf</b> (a node with no children) instead.</div>
+</section>
+
+<section class="section panel">
+<h2>Tree terminology — visual dictionary</h2><p class="sub">Definitions use the edge-count convention: a root has depth 0 and a leaf has height 0.</p>
+<div class="terms">
+<div class="term"><strong>Root (sometimes called “head”)</strong><span>The topmost node. Every other node is reached by following edges down from it.</span></div>
+<div class="term"><strong>Node</strong><span>A single data item in the tree, such as “Chicken” or the number 8.</span></div>
+<div class="term"><strong>Edge</strong><span>A link connecting a parent node to a child node.</span></div>
+<div class="term"><strong>Parent and child</strong><span>A parent is one step above a child. A node may have multiple children in a general tree, but at most two in a binary tree.</span></div>
+<div class="term"><strong>Leaf</strong><span>A node with zero children. It is an endpoint of a branch; it is not usually called a “tail.”</span></div>
+<div class="term"><strong>Sibling</strong><span>Nodes that share the same parent.</span></div>
+<div class="term"><strong>Ancestor / descendant</strong><span>An ancestor lies above a node on its path to the root; a descendant lies below it.</span></div>
+<div class="term"><strong>Depth</strong><span>Number of edges from the root to the node. Root depth = 0.</span></div>
+<div class="term"><strong>Height of a node</strong><span>Number of edges on the longest downward path from that node to a leaf. A leaf's height = 0.</span></div>
+<div class="term"><strong>Height of a tree</strong><span>The height of the root. An empty tree is often assigned height −1 with this convention.</span></div>
+<div class="term"><strong>Degree</strong><span>The number of children a node has. A leaf has degree 0.</span></div>
+<div class="term"><strong>Subtree</strong><span>A node together with all its descendants.</span></div>
+<div class="term"><strong>Path</strong><span>A sequence of connected nodes. Path length is commonly counted by edges.</span></div>
+<div class="term"><strong>Level</strong><span>Often used like depth. Some books start the root at level 0; others start at level 1.</span></div>
+<div class="term"><strong>Balanced tree</strong><span>A tree kept reasonably shallow by its structure. Exact balance rules depend on the tree type.</span></div>
+<div class="term"><strong>Skewed tree</strong><span>A tree shaped like a chain, where nodes mostly have only one child.</span></div>
+</div>
+</section>
+
+<section class="section panel">
+<h2>Traversal — visit every node in a chosen order</h2><p class="sub">This tool animates each traversal above. These are the rules to remember.</p>
+<div class="two">
+<div><h3>Depth-first traversals (DFS)</h3><ul>
+<li><b>Preorder:</b> Node → Left → Right (binary tree)</li>
+<li><b>Inorder:</b> Left → Node → Right (binary tree; produces sorted values for a BST)</li>
+<li><b>Postorder:</b> Left → Right → Node (binary tree)</li>
+<li>For a general tree, preorder visits a node before its children; postorder visits it after its children.</li>
+</ul></div>
+<div><h3>Breadth-first traversal (BFS)</h3><ul>
+<li><b>Level-order:</b> Visit nodes level by level.</li>
+<li>A queue (first in, first out) holds nodes waiting to be visited.</li>
+<li>General tree: enqueue all children in order. Binary tree: enqueue left, then right.</li>
+</ul></div>
+</div>
+<div class="callout"><b>Complexity:</b> A full traversal visits every node, so its time complexity is O(n), where n is the number of nodes. DFS recursion uses O(h) stack space for tree height h; level-order traversal can use O(n) queue space in the worst case.</div>
+</section>
+
+<section class="section panel">
+<h2>How insertion and searching differ</h2>
+<div class="two">
+<div><h3>General tree / binary tree</h3><p>There is no universal value-ordering rule. This demo adds a general-tree node under the selected parent; for a binary tree it fills the selected parent's left slot, then right slot. To search by value, it may need to visit nodes one by one: O(n) in the worst case.</p></div>
+<div><h3>BST</h3><p>Insertion compares the new value with each visited node and moves left for a smaller value or right for a greater value. Search follows the same comparisons. A reasonably balanced BST can search in O(log n); a skewed BST can take O(n).</p></div>
+</div>
+<div class="callout warning"><b>About updating:</b> Renaming a value in a general or ordinary binary tree is straightforward. In a BST, changing a value in place may break the ordering rule. This demo removes and reinserts the value when you update a BST node, preserving BST order.</div>
+</section>
+
+<section class="section panel">
+<h2>Java connection</h2><p class="sub">A common node structure for binary trees and BSTs looks like this:</p>
+<pre class="code">class Node {
+    int value;
+    Node left;
+    Node right;
+
+    Node(int value) {
+        this.value = value;
+    }
+}</pre>
+<p>Each node stores a value and references to its left and right child nodes. The root reference is the entry point to the whole tree. General trees often use a list of children instead of just two references.</p>
+</section>
+
+<section class="section panel">
+<h2>Quick knowledge check</h2>
+<div class="quiz"><b id="quizQ">1. What is the root of a tree?</b><div id="quizOptions"></div><div class="feedback" id="quizFeedback" aria-live="polite"></div><div class="btnrow"><button class="btn secondary" id="nextQuiz">Next question</button></div></div>
+</section>
+<div class="footer">Tree Explorer · Standalone HTML · Works offline in a modern browser</div>
+</main>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+let kind='general', root=null, selected=null, nextId=1, animationToken=0, traversal=[], traversalIndex=-1, visited=new Set(), foundId=null;
+const configs={
+ general:{title:'General tree',desc:'A node may have any number of children. This example uses food categories.',valueLabel:'New node label',search:'Chicken',traversals:[['preorder','Preorder (node before children)'],['postorder','Postorder (children before node)'],['level','Level-order (BFS)']]},
+ binary:{title:'Binary tree',desc:'Every node has at most two children. Values have no ordering rule.',valueLabel:'New node value / label',search:'10',traversals:[['preorder','Preorder (Node, Left, Right)'],['inorder','Inorder (Left, Node, Right)'],['postorder','Postorder (Left, Right, Node)'],['level','Level-order (BFS)']]},
+ bst:{title:'Binary Search Tree (BST)',desc:'Smaller values go left; greater values go right. Duplicate values are ignored.',valueLabel:'Numeric value to insert',search:'10',traversals:[['inorder','Inorder (sorted order)'],['preorder','Preorder (Node, Left, Right)'],['postorder','Postorder (Left, Right, Node)'],['level','Level-order (BFS)']]}
+};
+function node(value){return {id:nextId++,value:String(value),children:[],left:null,right:null}}
+function kids(n){return kind==='general'?n.children:(kind==='binary'?[n.left,n.right].filter(Boolean):[n.left,n.right].filter(Boolean))}
+function allNodes(n=root,out=[]){if(!n)return out;out.push(n);kids(n).forEach(c=>allNodes(c,out));return out}
+function byId(id,n=root){if(!n)return null;if(n.id===id)return n;for(const c of kids(n)){const r=byId(id,c);if(r)return r}return null}
+function parentOf(id,n=root,parent=null){if(!n)return null;if(n.id===id)return parent;for(const c of kids(n)){const r=parentOf(id,c,n);if(r)return r}return null}
+function detach(id){if(!root||root.id===id){root=null;return}const p=parentOf(id);if(!p)return;if(kind==='general')p.children=p.children.filter(c=>c.id!==id);else{if(p.left&&p.left.id===id)p.left=null;if(p.right&&p.right.id===id)p.right=null}}
+function seed(){
+ nextId=1;
+ if(kind==='general'){
+  root=node('Food');const veg=node('Vegetarian'),non=node('Non-veg'),dess=node('Dessert');root.children=[veg,non,dess];veg.children=[node('Rice'),node('Snacks')];non.children=[node('Chicken'),node('Fish')];dess.children=[node('Ice cream')];
+ }else if(kind==='binary'){
+  root=node('8');root.left=node('4');root.right=node('12');root.left.left=node('2');root.left.right=node('6');root.right.left=node('10');root.right.right=node('14');
+ }else{
+  const vals=[8,4,12,2,6,10,14];root=null;vals.forEach(v=>bstInsert(v));
+ }
+ selected=root?.id||null;visited.clear();foundId=null;traversal=[];traversalIndex=-1;render();setStatus('Sample loaded. Click a node to select it, or use the controls.');
+}
+function bstInsert(v){v=String(v).trim();if(!v||!Number.isFinite(Number(v)))return {ok:false,msg:'A BST value must be numeric.'};if(!root){root=node(Number(v));return {ok:true,node:root}}let cur=root;while(true){if(Number(v)===Number(cur.value))return {ok:false,msg:'Duplicate value: this demo ignores duplicates.'};const key=Number(v)<Number(cur.value)?'left':'right';if(!cur[key]){cur[key]=node(Number(v));return {ok:true,node:cur[key]}}cur=cur[key]}}
+function setStatus(s){$('status').textContent=s}
+function updateSelect(){const sel=$('parentInput'),nodes=allNodes();sel.innerHTML='';nodes.forEach(n=>{const o=document.createElement('option');o.value=n.id;o.textContent=n.value+(n.id===root?.id?' (root)':'');sel.appendChild(o)});if(selected&&nodes.some(n=>n.id===selected))sel.value=selected}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function layoutTree(){
+ const nodes=allNodes();if(!root)return {nodes:[],edges:[],width:700,height:320};
+ let edges=[],levels=[],maxDepth=0;
+ function walk(n,d){maxDepth=Math.max(maxDepth,d);(levels[d]??=[]).push(n);kids(n).forEach(c=>{edges.push([n,c]);walk(c,d+1)})}walk(root,0);
+ const width=Math.max(700,...levels.map(a=>a.length*100+60)),gapX=width/(Math.max(...levels.map(a=>a.length))+1),height=Math.max(300,(maxDepth+1)*95+50),pos={};
+ levels.forEach((arr,d)=>{const step=width/(arr.length+1);arr.forEach((n,i)=>pos[n.id]={x:step*(i+1),y:45+d*90})});
+ return {nodes,edges,pos,width,height};
+}
+function render(){
+ updateSelect();const svg=$('treeSvg'),L=layoutTree();svg.setAttribute('viewBox',`0 0 ${L.width} ${L.height}`);svg.style.width='100%';svg.style.minWidth=(L.width>900?'900px':'100%');
+ if(!root){svg.innerHTML='<text x="350" y="155" text-anchor="middle" fill="#64748b" font-size="16">Empty tree — add a root node to begin.</text>';return}
+ let out='';
+ L.edges.forEach(([a,b])=>{const p=L.pos[a.id],q=L.pos[b.id];out+=`<path class="edge" d="M ${p.x} ${p.y+22} C ${p.x} ${p.y+45}, ${q.x} ${q.y-45}, ${q.x} ${q.y-22}"/>`});
+ L.nodes.forEach(n=>{const p=L.pos[n.id];let cls='node';if(visited.has(n.id))cls+=' visited';if(selected===n.id)cls+=' selected';if(foundId===n.id)cls+=' found';out+=`<g class="${cls}" data-id="${n.id}" transform="translate(${p.x},${p.y})"><circle r="22"></circle><text y="1">${escapeText(n.value.length>8?n.value.slice(0,7)+'…':n.value)}</text><text class="small" y="36">d=${depth(n.id)}</text></g>`});
+ svg.innerHTML=out;svg.querySelectorAll('.node').forEach(g=>g.addEventListener('click',()=>{selected=Number(g.dataset.id);$('updateInput').value=byId(selected)?.value||'';updateSelect();render();setStatus(`Selected node "${byId(selected)?.value}".`)}));
+}
+function depth(id){let d=0,n=byId(id);while(n&&n.id!==root?.id){n=parentOf(n.id);d++}return d}
+function height(n){if(!n)return -1;const ks=kids(n);return ks.length?1+Math.max(...ks.map(height)):0}
+function add(){
+ const val=$('valueInput').value.trim();if(!val){setStatus('Enter a value or label first.');return}
+ if(!root){root=node(kind==='bst'?Number(val):val);if(kind==='bst'&&!Number.isFinite(Number(val))){root=null;setStatus('A BST value must be numeric.');return}selected=root.id;render();setStatus(`Created root "${root.value}".`);return}
+ const p=byId(Number($('parentInput').value))||byId(selected);
+ if(kind==='bst'){const r=bstInsert(val);if(!r.ok){setStatus(r.msg);return}selected=r.node.id;render();setStatus(`Inserted ${val} following BST comparisons. Root remains ${root.value}.`);return}
+ if(!p){setStatus('Choose a parent node.');return}
+ if(kind==='general'){const n=node(val);p.children.push(n);selected=n.id;render();setStatus(`Added "${val}" as a child of "${p.value}".`)}
+ else{if(!p.left){p.left=node(val);selected=p.left.id;render();setStatus(`Added "${val}" as the left child of "${p.value}".`)}else if(!p.right){p.right=node(val);selected=p.right.id;render();setStatus(`Added "${val}" as the right child of "${p.value}".`)}else setStatus('That parent already has two children. Select a different parent or remove a child first.')}
+}
+function remove(){
+ const n=byId(selected);if(!n){setStatus('Select a node to remove.');return}
+ if(kind==='bst'){
+  const vals=allNodes().filter(x=>x.id!==n.id).map(x=>Number(x.value));
+  // Rebuild by inserting the remaining values; all BST relationships remain valid.
+  root=null;vals.forEach(v=>bstInsert(v));selected=root?.id||null;visited.clear();foundId=null;render();setStatus(`Removed ${n.value}; rebuilt the remaining values as a valid BST. (BST deletion has three structural cases.)`);return;
+ }
+ if(kind==='general'&&kids(n).length){setStatus('This demo removes a selected node and its entire subtree.');}
+ const label=n.value;detach(n.id);selected=root?.id||null;visited.clear();foundId=null;render();setStatus(`Removed "${label}"${kind==='general'?' and its descendants':''}.`);
+}
+function updateNode(){
+ const n=byId(selected),val=$('updateInput').value.trim();if(!n){setStatus('Select a node to update.');return}if(!val){setStatus('Enter a replacement value.');return}
+ if(kind==='bst'){const old=Number(n.value);if(!Number.isFinite(Number(val))){setStatus('BST values must be numeric.');return}if(Number(val)!==old&&allNodes().some(x=>x.id!==n.id&&Number(x.value)===Number(val))){setStatus('That value already exists in the BST.');return}
+ const vals=allNodes().filter(x=>x.id!==n.id).map(x=>Number(x.value));vals.push(Number(val));root=null;vals.forEach(v=>bstInsert(v));selected=null;render();setStatus(`Updated ${old} to ${val} by rebuilding the BST so its ordering stays valid.`);return}
+ const old=n.value;n.value=val;render();setStatus(`Updated "${old}" to "${val}".`);
+}
+function search(){
+ const target=$('searchInput').value.trim();if(!target){setStatus('Enter a search value.');return}
+ animationToken++;visited.clear();foundId=null;const nodes=allNodes();let order=[];
+ if(kind==='bst'&&Number.isFinite(Number(target))){let cur=root;while(cur){order.push(cur);if(Number(target)===Number(cur.value))break;cur=Number(target)<Number(cur.value)?cur.left:cur.right}}
+ else order=nodes;
+ let i=0;const token=animationToken;setStatus(`Searching for "${target}"…`);function step(){if(token!==animationToken)return;if(i>=order.length){render();const found=order.find(n=>String(n.value).toLowerCase()===target.toLowerCase());if(found){foundId=found.id;selected=found.id;render();setStatus(`Found "${found.value}". ${kind==='bst'?'BST search followed comparisons along one path.':'Nodes were checked in traversal order.'}`)}else setStatus(`"${target}" was not found.`);updateSelect();return}
+ const n=order[i++];visited.add(n.id);render();setStatus(`Checking "${n.value}"${kind==='bst'?' — compare and choose a branch.':'.'}`);setTimeout(step,550)}step();
+}
+function getTraversal(){
+ const out=[];function dfs(n,mode){if(!n)return;if(mode==='pre')out.push(n);kids(n).forEach(c=>dfs(c,mode));if(mode==='post')out.push(n)}
+ const mode=$('traversalSelect').value;if(mode==='level'){if(root){let q=[root];while(q.length){const n=q.shift();out.push(n);q.push(...kids(n))}}}else if(mode==='in'&&kind!=='general'){function ino(n){if(!n)return;ino(n.left);out.push(n);ino(n.right)}ino(root)}else dfs(root,mode==='post'?'post':'pre');return out;
+}
+function startTraversal(){animationToken++;visited.clear();foundId=null;traversal=getTraversal();traversalIndex=-1;$('nextBtn').disabled=!traversal.length;$('traversalStatus').textContent=traversal.length?`Traversal contains ${traversal.length} nodes. Press “Next step” to advance.`:'The tree is empty.';if(traversal.length)nextStep();else render()}
+function nextStep(){if(traversalIndex+1>=traversal.length){$('nextBtn').disabled=true;$('traversalStatus').textContent='Traversal complete: '+traversal.map(n=>n.value).join(' → ');return}traversalIndex++;const n=traversal[traversalIndex];visited.add(n.id);selected=n.id;render();$('traversalStatus').textContent=`Step ${traversalIndex+1}/${traversal.length}: visit "${n.value}". Order so far: ${traversal.slice(0,traversalIndex+1).map(x=>x.value).join(' → ')}`;$('nextBtn').disabled=traversalIndex===traversal.length-1;updateSelect()}
+function resetHighlights(){animationToken++;visited.clear();foundId=null;traversal=[];traversalIndex=-1;render();$('traversalStatus').textContent='Highlights reset. Choose a traversal and start again.';$('nextBtn').disabled=true;setStatus('Highlights reset.')}
+function configure(){const c=configs[kind];$('treeTitle').textContent=c.title;$('treeDesc').textContent=c.desc;$('valueLabel').textContent=c.valueLabel;$('searchInput').value=c.search;$('traversalSelect').innerHTML='';c.traversals.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;$('traversalSelect').appendChild(o)});$('addBtn').textContent=kind==='bst'?'＋ Insert numeric value':'＋ Add child';}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));kind=b.dataset.kind;configure();seed()}));
+$('addBtn').addEventListener('click',add);$('removeBtn').addEventListener('click',remove);$('updateBtn').addEventListener('click',updateNode);$('searchBtn').addEventListener('click',search);$('traverseBtn').addEventListener('click',startTraversal);$('nextBtn').addEventListener('click',nextStep);$('resetBtn').addEventListener('click',resetHighlights);$('sampleBtn').addEventListener('click',seed);$('clearBtn').addEventListener('click',()=>{root=null;selected=null;visited.clear();foundId=null;render();setStatus('Tree cleared. Add a root by entering a value and pressing Add.');});
+const quizzes=[
+ {q:'1. What is the root of a tree?',a:['The topmost node','A node with no children','The last node inserted'],correct:0,why:'The root is the entry point at the top of the tree.'},
+ {q:'2. What makes a binary tree “binary”?',a:['All values are sorted','Each node has at most two children','It must have exactly two levels'],correct:1,why:'A binary tree allows at most a left and a right child.'},
+ {q:'3. What special rule does a BST follow?',a:['Every node has three children','Smaller values go left and greater values go right','The root is always the smallest'],correct:1,why:'The ordering rule lets search discard one subtree at each comparison.'},
+ {q:'4. Which traversal gives sorted values for a BST?',a:['Preorder','Level-order','Inorder'],correct:2,why:'Inorder is Left → Node → Right.'},
+ {q:'5. Is “tail” a standard tree term like it is in a linked list?',a:['Yes, it always means the deepest node','No; “leaf” is the usual term for a node with no children','It means the root'],correct:1,why:'A leaf has no children. A tree can have many leaves.'},
+ {q:'6. What is the worst-case search time for a skewed ordinary BST?',a:['O(1)','O(log n)','O(n)'],correct:2,why:'A skewed BST can behave like a linked list.'}
+];let qi=0;
+function showQuiz(){const q=quizzes[qi];$('quizQ').textContent=q.q;$('quizOptions').innerHTML='';$('quizFeedback').textContent='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='btn secondary';b.textContent=a;b.addEventListener('click',()=>{$('quizFeedback').textContent=(i===q.correct?'Correct! ':'Not quite. ')+q.why;$('quizFeedback').style.color=i===q.correct?'#15803d':'#b91c1c';});$('quizOptions').appendChild(b)})}
+$('nextQuiz').addEventListener('click',()=>{qi=(qi+1)%quizzes.length;showQuiz()});
+configure();seed();showQuiz();
+})();
+</script>
+</body>
+</html>

@@ -1,280 +1,903 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BST Traversal Visualizer</title>
-<style>
-  :root { --bg:#f5f7fb; --panel:#fff; --ink:#172033; --muted:#64748b; --line:#dce3ee; --blue:#2563eb; --green:#15803d; --orange:#c2410c; --purple:#7e22ce; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
-  header { background:#172554; color:white; padding:28px 20px; }
-  header .wrap, main { max-width:1120px; margin:auto; }
-  h1 { margin:0 0 6px; font-size:clamp(1.7rem,4vw,2.4rem); }
-  header p { margin:0; color:#dbeafe; }
-  main { padding:22px 16px 42px; }
-  h2,h3 { line-height:1.25; }
-  .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:18px; box-shadow:0 3px 12px #0f172a08; }
-  .controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
-  button { border:1px solid #cbd5e1; border-radius:10px; padding:9px 14px; font:inherit; font-weight:650; background:white; color:var(--ink); cursor:pointer; }
-  button.primary { background:var(--blue); border-color:var(--blue); color:white; }
-  button:disabled { opacity:.4; cursor:not-allowed; }
-  select { font:inherit; padding:9px 12px; border:1px solid #cbd5e1; border-radius:10px; background:white; }
-  .tree-wrap { overflow-x:auto; }
-  svg { display:block; width:100%; min-width:320px; max-height:290px; }
-  .edge { stroke:#94a3b8; stroke-width:2.5; }
-  .node circle { fill:#eff6ff; stroke:#60a5fa; stroke-width:2.5; transition:fill .2s,stroke .2s; }
-  .node text { font-size:17px; font-weight:750; text-anchor:middle; dominant-baseline:middle; fill:#1e3a8a; pointer-events:none; }
-  .node.current circle { fill:#fef3c7; stroke:#d97706; stroke-width:4; }
-  .node.visited circle { fill:#dcfce7; stroke:#16a34a; }
-  .node.current.visited circle { fill:#fde68a; stroke:#d97706; }
-  .legend { display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:.9rem; }
-  .dot { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:5px; vertical-align:-1px; border:1px solid #94a3b8; }
-  .dot.current { background:#fef3c7; border-color:#d97706; } .dot.visited { background:#dcfce7; border-color:#16a34a; } .dot.unvisited { background:#eff6ff; border-color:#60a5fa; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media(max-width:760px){ .grid{grid-template-columns:1fr;} }
-  pre { white-space:pre-wrap; overflow:auto; background:#0b1220; color:#e2e8f0; padding:16px; border-radius:12px; font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-  .tag { display:inline-block; border-radius:999px; padding:3px 9px; background:#e0e7ff; color:#3730a3; font-size:.84rem; font-weight:700; }
-  .muted { color:var(--muted); }
-  .big-output { font:700 clamp(1.1rem,2.5vw,1.5rem)/1.7 ui-monospace,monospace; min-height:48px; overflow-wrap:anywhere; }
-  .output-token { display:inline-block; padding:3px 8px; margin:3px 4px 3px 0; border-radius:8px; background:#dcfce7; color:#166534; animation:pop .22s ease-out; }
-  @keyframes pop { from { transform:scale(.8); opacity:.35 } to { transform:scale(1); opacity:1 } }
-  .visited-list { display:flex; gap:8px; flex-wrap:wrap; min-height:42px; align-items:center; }
-  .visited-chip { background:#dcfce7; color:#166534; border:1px solid #86efac; border-radius:9px; padding:5px 10px; font-weight:750; }
-  .stepbox { background:#f8fafc; border:1px solid var(--line); padding:12px; border-radius:12px; }
-  .progress { height:8px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin:10px 0; }
-  .progress span { display:block; height:100%; background:#2563eb; width:0%; transition:width .2s; }
-  table { width:100%; border-collapse:collapse; font-size:.95rem; }
-  th,td { text-align:left; padding:11px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { background:#f8fafc; }
-  .table-wrap { overflow-x:auto; }
-  .callout { border-left:4px solid #60a5fa; padding:10px 13px; background:#eff6ff; border-radius:0 10px 10px 0; }
-  .small { font-size:.9rem; }
-</style>
-</head>
-<body>
-<header><div class="wrap">
-  <h1>BST Traversal Visualizer</h1>
-  <p>Explore In-order, Pre-order, Post-order, and Level-order one step at a time.</p>
-</div></header>
-<main>
-  <section class="panel">
-    <h2>Our Binary Search Tree</h2>
-    <p>We insert <code>8, 4, 12, 2, 6, 10, 14</code>. Smaller values go left; larger values go right.</p>
-    <div class="tree-wrap"><svg id="tree" viewBox="0 0 640 280" role="img" aria-label="Binary search tree with root 8, children 4 and 12, and leaves 2, 6, 10, 14"></svg></div>
-    <div class="legend"><span><i class="dot unvisited"></i>Not visited yet</span><span><i class="dot current"></i>Current node</span><span><i class="dot visited"></i>Visited / printed</span></div>
-    <div class="callout small">Use <b>Next step</b> to follow the traversal. The highlighted node shows the current visit, and the visited section records every node as it is printed.</div>
-  </section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Binary Tree & BST Learning Lab</title>
+    <style>
+      :root {
+        --ink: #172033;
+        --muted: #637089;
+        --line: #dce3ee;
+        --bg: #f5f7fb;
+        --blue: #315efb;
+        --teal: #087f8c;
+        --gold: #f5b82e;
+        --green: #16865b;
+        --red: #d64a4a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: auto;
+        padding: 24px;
+      }
+      .hero {
+        background: linear-gradient(120deg, #172554, #315efb);
+        color: white;
+        padding: 26px;
+        border-radius: 18px;
+        margin-bottom: 18px;
+      }
+      .hero h1 {
+        margin: 0 0 6px;
+        font-size: clamp(25px, 4vw, 36px);
+      }
+      .hero p {
+        margin: 0;
+        color: #e2e9ff;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 16px 0;
+      }
+      .tab {
+        border: 1px solid var(--line);
+        background: white;
+        padding: 11px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .tab.active {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: white;
+      }
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 16px;
+        box-shadow: 0 3px 14px #1d31550a;
+      }
+      .card h2,
+      .card h3 {
+        margin: 0 0 8px;
+      }
+      .sub {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+        gap: 16px;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 12px 0;
+      }
+      .controls input,
+      .controls select {
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        font: inherit;
+        min-width: 100px;
+      }
+      .btn {
+        border: 0;
+        border-radius: 9px;
+        background: var(--blue);
+        color: white;
+        padding: 10px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn.secondary {
+        background: #e9eefb;
+        color: #20366d;
+      }
+      .btn.danger {
+        background: #fff0f0;
+        color: #a22;
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .treebox {
+        min-height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: auto;
+        background: #fbfcff;
+        border: 1px dashed #d3dced;
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .treebox svg {
+        width: 100%;
+        min-width: 280px;
+        max-height: 390px;
+      }
+      .node {
+        fill: #e8efff;
+        stroke: #315efb;
+        stroke-width: 2;
+      }
+      .node.current {
+        fill: #ffe29a;
+        stroke: #c48700;
+        stroke-width: 3;
+      }
+      .node.done {
+        fill: #c8f3df;
+        stroke: #16865b;
+        stroke-width: 2.5;
+      }
+      .node text {
+        fill: #172033;
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .dot {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        margin-right: 5px;
+        background: #e8efff;
+        border: 1px solid #315efb;
+      }
+      .dot.current {
+        background: #ffe29a;
+        border-color: #c48700;
+      }
+      .dot.done {
+        background: #c8f3df;
+        border-color: #16865b;
+      }
+      .status {
+        padding: 12px;
+        background: #f1f5ff;
+        border-radius: 10px;
+        margin: 10px 0;
+        min-height: 46px;
+      }
+      .output {
+        background: #101827;
+        color: #d9e7ff;
+        padding: 14px;
+        border-radius: 10px;
+        min-height: 52px;
+        font: 14px/1.7 ui-monospace, SFMono-Regular, monospace;
+        overflow-wrap: anywhere;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 8px 0;
+      }
+      .chip {
+        padding: 5px 9px;
+        background: #e9f7f0;
+        color: #126344;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+      .chip.next {
+        background: #fff0c2;
+        color: #785100;
+      }
+      .code {
+        white-space: pre-wrap;
+        background: #111827;
+        color: #dce7ff;
+        padding: 14px;
+        border-radius: 10px;
+        overflow: auto;
+        font: 13px/1.55 ui-monospace, monospace;
+      }
+      .pill {
+        display: inline-block;
+        background: #edf2ff;
+        color: #2b4ab5;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .step-list {
+        padding-left: 22px;
+      }
+      .step-list li {
+        margin: 7px 0;
+      }
+      .hint {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      @media (max-width: 780px) {
+        .wrap {
+          padding: 12px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 20px;
+        }
+        .treebox {
+          min-height: 250px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <h1>🌳 Binary Tree & BST Learning Lab</h1>
+        <p>
+          Build trees one value at a time. Watch each insertion, understand the
+          rule, and inspect the output.
+        </p>
+      </header>
+      <nav class="tabs" aria-label="Learning sections">
+        <button class="tab active" data-tab="binary">1. Binary Tree</button
+        ><button class="tab" data-tab="bst">2. Binary Search Tree (BST)</button
+        ><button class="tab" data-tab="traversal">3. Tree Traversals</button>
+      </nav>
+      <section class="panel active" id="binary">
+        <div class="grid">
+          <div class="card">
+            <h2>Build a Binary Tree</h2>
+            <p class="sub">
+              This example inserts each new value into the first available
+              position, scanning from left to right level by level. Values are
+              <b>not sorted</b>.
+            </p>
+            <div class="controls">
+              <input
+                id="binValue"
+                type="number"
+                placeholder="Enter a value"
+                value="8"
+              /><button class="btn" id="binAdd">Add value</button
+              ><button class="btn secondary" id="binNext">
+                Next example step</button
+              ><button class="btn danger" id="binReset">Reset</button>
+            </div>
+            <div class="status" id="binStatus" aria-live="polite">
+              Ready. Add a value to begin.
+            </div>
+            <div class="treebox" id="binTree"></div>
+            <div class="legend">
+              <span><i class="dot current"></i>Just added / active</span
+              ><span><i class="dot done"></i>Existing node</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Insertion output</h3>
+            <p class="hint">Order in which values were entered</p>
+            <div class="output" id="binInputOutput">[]</div>
+            <h3 style="margin-top: 18px">Level-order output</h3>
+            <p class="hint">Read each level from left to right</p>
+            <div class="output" id="binLevelOutput">[]</div>
+            <h3 style="margin-top: 18px">How it works</h3>
+            <ol class="step-list" id="binSteps">
+              <li>Enter a value and click <b>Add value</b>.</li>
+              <li>
+                The algorithm searches level by level for the first empty child
+                slot.
+              </li>
+              <li>The new node is placed there and the output is refreshed.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Java implementation — ordinary Binary Tree</h3>
+          <pre class="code">
+import java.util.*;
 
-  <section class="panel">
-    <div class="controls">
-      <label for="mode"><b>Traversal type:</b></label>
-      <select id="mode">
-        <option value="in">In-order — Left, Root, Right</option>
-        <option value="pre">Pre-order — Root, Left, Right</option>
-        <option value="post">Post-order — Left, Right, Root</option>
-        <option value="level">Level-order — Level by level</option>
-      </select>
-      <button id="reset">Reset traversal</button>
-      <button id="prev">← Previous</button>
-      <button id="next" class="primary">Next step →</button>
-      <button id="play">▶ Play</button>
-    </div>
-    <div class="progress"><span id="progress"></span></div>
-    <p class="muted small" id="counter">Step 0 of 7</p>
-    <div class="grid">
-      <div class="stepbox">
-        <h3>Iteration step-by-step</h3>
-        <div class="tag" id="typeTag">In-order</div>
-        <p id="stepText">Press “Next step” to begin.</p>
-        <p class="muted small" id="logicText">Traversal rule: Left → Root → Right.</p>
-      </div>
-      <div class="stepbox">
-        <h3>Visited nodes (in visit order)</h3>
-        <div class="visited-list" id="visited"><span class="muted">No nodes visited yet.</span></div>
-        <h3>Output</h3>
-        <div class="big-output" id="output" aria-live="polite"><span class="muted">Output will appear here.</span></div>
-        <p class="muted small">This output updates whenever a node is printed.</p>
-      </div>
-    </div>
-  </section>
+class Node {
+    int value;
+    Node left, right;
+    Node(int value) { this.value = value; }
+}
 
-  <section class="panel">
-    <h2>Type</h2>
-    <p id="typeDescription">In-order traversal visits the left subtree, then the root, then the right subtree.</p>
-    <h2>Code Implementation (Java)</h2>
-    <pre id="code"></pre>
-    <p class="muted small">The snippets assume the <code>Node</code> class has <code>int rating</code>, <code>Node left</code>, and <code>Node right</code>.</p>
-  </section>
+static Node insertLevelOrder(Node root, int value) {
+    Node newNode = new Node(value);
+    if (root == null) return newNode;
 
-  <section class="panel">
-    <h2>Difference between traversals</h2>
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th>Traversal</th><th>Visit order</th><th>Output for this BST</th><th>Common use / intuition</th></tr></thead>
-      <tbody>
-        <tr><td><b>In-order</b></td><td>Left → Root → Right</td><td><code>2 4 6 8 10 12 14</code></td><td>Gets values in sorted order for a BST.</td></tr>
-        <tr><td><b>Pre-order</b></td><td>Root → Left → Right</td><td><code>8 4 2 6 12 10 14</code></td><td>Visits parent before children; useful when serializing/copying a tree with structure information.</td></tr>
-        <tr><td><b>Post-order</b></td><td>Left → Right → Root</td><td><code>2 6 4 10 14 12 8</code></td><td>Visits children before parent; useful when deleting/freeing a tree bottom-up.</td></tr>
-        <tr><td><b>Level-order</b></td><td>Level by level, left to right</td><td><code>8 4 12 2 6 10 14</code></td><td>Uses a queue; useful for level-by-level processing and shortest-depth exploration in trees.</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="muted small">All four traversals visit each node once: time complexity O(n). Recursive depth-first traversals use O(h) call-stack space, where h is tree height; level-order uses a queue whose space depends on the widest level.</p>
-  </section>
-</main>
-<script>
-const nodes = {
-  8:{x:320,y:42,left:4,right:12},
-  4:{x:190,y:125,left:2,right:6},
-  12:{x:450,y:125,left:10,right:14},
-  2:{x:125,y:220,left:null,right:null},
-  6:{x:255,y:220,left:null,right:null},
-  10:{x:385,y:220,left:null,right:null},
-  14:{x:515,y:220,left:null,right:null}
-};
-const data = {
- in:{
-  label:"In-order", rule:"Left → Root → Right",
-  desc:"Visit the left subtree first, print the current node, then visit the right subtree. In a BST, this produces values in ascending order.",
-  code:`void inOrder(Node node) {
-    if (node == null) return;
-
-    inOrder(node.left);                 // 1. Left
-    System.out.print(node.rating + " "); // 2. Root
-    inOrder(node.right);                // 3. Right
-}`,
-  steps:[
-   [2,"Reach the leftmost node (2). It has no left child, so print 2."],
-   [4,"Return to node 4 after its left subtree. Print 4."],
-   [6,"Visit the right child of 4. Print 6."],
-   [8,"Both sides of node 4 are complete. Return to root 8 and print it."],
-   [10,"Move into the right subtree. Visit and print 10, the left child of 12."],
-   [12,"The left subtree of 12 is complete. Print 12."],
-   [14,"Visit and print 14, the right child of 12. Traversal complete."]
-  ], order:[2,4,6,8,10,12,14]
- },
- pre:{
-  label:"Pre-order", rule:"Root → Left → Right",
-  desc:"Print the current node before visiting its left and right subtrees. The root is always printed first.",
-  code:`void preOrder(Node node) {
-    if (node == null) return;
-
-    System.out.print(node.rating + " "); // 1. Root
-    preOrder(node.left);                 // 2. Left
-    preOrder(node.right);                // 3. Right
-}`,
-  steps:[
-   [8,"Start at the root. Print 8 before exploring either child."],
-   [4,"Move to the left subtree of 8. Print 4."],
-   [2,"Visit the left child of 4. Print 2; it has no children."],
-   [6,"Return to 4 and visit its right child. Print 6."],
-   [12,"The left subtree of 8 is complete. Visit and print 12."],
-   [10,"Visit the left child of 12. Print 10."],
-   [14,"Visit the right child of 12. Print 14. Traversal complete."]
-  ], order:[8,4,2,6,12,10,14]
- },
- post:{
-  label:"Post-order", rule:"Left → Right → Root",
-  desc:"Visit both child subtrees before printing the current node. The root is printed last.",
-  code:`void postOrder(Node node) {
-    if (node == null) return;
-
-    postOrder(node.left);                // 1. Left
-    postOrder(node.right);               // 2. Right
-    System.out.print(node.rating + " "); // 3. Root
-}`,
-  steps:[
-   [2,"Finish the leftmost leaf. Print 2."],
-   [6,"Finish the right leaf of node 4. Print 6."],
-   [4,"Both children of 4 have been processed. Now print 4."],
-   [10,"Finish the left leaf of node 12. Print 10."],
-   [14,"Finish the right leaf of node 12. Print 14."],
-   [12,"Both children of 12 are complete. Now print 12."],
-   [8,"Both subtrees are complete. Print the root 8 last."]
-  ], order:[2,6,4,10,14,12,8]
- },
- level:{
-  label:"Level-order", rule:"Level by level, left to right",
-  desc:"Use a queue (FIFO: First In, First Out). Remove and print the front node, then add its left and right children to the back of the queue.",
-  code:`void levelOrder(Node root) {
-    if (root == null) return;
-
-    Queue<Node> queue = new LinkedList<>();
+    Queue&lt;Node&gt; queue = new LinkedList&lt;&gt;();
     queue.add(root);
-
     while (!queue.isEmpty()) {
-        Node current = queue.poll();
-        System.out.print(current.rating + " ");
-
-        if (current.left != null) queue.add(current.left);
-        if (current.right != null) queue.add(current.right);
+        Node current = queue.remove();
+        if (current.left == null) {
+            current.left = newNode;
+            return root;
+        } else queue.add(current.left);
+        if (current.right == null) {
+            current.right = newNode;
+            return root;
+        } else queue.add(current.right);
     }
-}`,
-  steps:[
-   [8,"Remove root 8 from the queue and print it. Enqueue its children 4 and 12."],
-   [4,"Remove 4 and print it. Enqueue its children 2 and 6 behind 12."],
-   [12,"Remove 12 and print it. Enqueue 10 and 14 behind 2 and 6."],
-   [2,"Remove and print 2. It has no children to enqueue."],
-   [6,"Remove and print 6. It has no children to enqueue."],
-   [10,"Remove and print 10. It has no children to enqueue."],
-   [14,"Remove and print 14. Queue is now empty; traversal complete."]
-  ], order:[8,4,12,2,6,10,14]
- }
-};
-let mode="in", step=0, timer=null;
-const $=id=>document.getElementById(id);
-function drawTree(){
- const svg=$("tree");
- let out="";
- for(const [v,n] of Object.entries(nodes)){
-  if(n.left) out+=`<line class="edge" x1="${n.x}" y1="${n.y}" x2="${nodes[n.left].x}" y2="${nodes[n.left].y}"/>`;
-  if(n.right) out+=`<line class="edge" x1="${n.x}" y1="${n.y}" x2="${nodes[n.right].x}" y2="${nodes[n.right].y}"/>`;
- }
- for(const [v,n] of Object.entries(nodes)){
-  const visited=data[mode].order.slice(0,step).includes(Number(v));
-  const current=step>0 && data[mode].order[step-1]===Number(v);
-  out+=`<g class="node ${visited?'visited':''} ${current?'current':''}" transform="translate(${n.x},${n.y})"><circle r="24"></circle><text y="1">${v}</text></g>`;
- }
- svg.innerHTML=out;
+    return root;
+}</pre
+          >
+          <p class="hint">
+            Note: A general binary tree has no ordering rule. This insertion
+            method is one common way to keep it filled level by level.
+          </p>
+        </div>
+      </section>
+      <section class="panel" id="bst">
+        <div class="grid">
+          <div class="card">
+            <h2>Build a Binary Search Tree</h2>
+            <p class="sub">
+              BST rule: smaller values go left; larger values go right. This
+              demo ignores duplicate values.
+            </p>
+            <div class="controls">
+              <input
+                id="bstValue"
+                type="number"
+                placeholder="Enter a value"
+                value="8"
+              /><button class="btn" id="bstAdd">Add value</button
+              ><button class="btn secondary" id="bstNext">
+                Next insertion step</button
+              ><button class="btn danger" id="bstReset">Reset</button>
+            </div>
+            <div class="status" id="bstStatus" aria-live="polite">
+              Ready. Add a value to begin.
+            </div>
+            <div class="treebox" id="bstTree"></div>
+            <div class="legend">
+              <span
+                ><i class="dot current"></i>Current insertion / comparison</span
+              ><span><i class="dot done"></i>Existing node</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Insertion output</h3>
+            <p class="hint">Values entered so far</p>
+            <div class="output" id="bstInputOutput">[]</div>
+            <h3 style="margin-top: 18px">In-order output</h3>
+            <p class="hint">
+              For a BST, this displays values in ascending order
+            </p>
+            <div class="output" id="bstInorderOutput">[]</div>
+            <h3 style="margin-top: 18px">Insertion trace</h3>
+            <div class="chips" id="bstTrace"></div>
+            <p class="hint" id="bstTraceHint">
+              Add a value to see comparisons such as “8 is smaller than 12, go
+              left.”
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Java implementation — Binary Search Tree</h3>
+          <pre class="code">
+class Node {
+    int value;
+    Node left, right;
+    Node(int value) { this.value = value; }
 }
-function stop(){if(timer){clearInterval(timer);timer=null;} $("play").textContent="▶ Play";}
-function render(){
- const d=data[mode], count=d.steps.length;
- $("typeTag").textContent=d.label;
- $("typeDescription").textContent=d.desc;
- $("logicText").textContent="Traversal rule: "+d.rule+".";
- $("code").textContent=d.code;
- $("counter").textContent=`Step ${step} of ${count}`;
- $("progress").style.width=(step/count*100)+"%";
- if(step===0){
-  $("stepText").textContent="Press “Next step” to begin. The current node will be highlighted and recorded when it is printed.";
-  $("visited").innerHTML='<span class="muted">No nodes visited yet.</span>';
-  $("output").innerHTML='<span class="muted">Output will appear here.</span>';
- } else {
-  $("stepText").textContent=d.steps[step-1][1];
-  $("visited").innerHTML=d.order.slice(0,step).map((v,i)=>`<span class="visited-chip" title="Visit ${i+1}">${i+1}. ${v}</span>`).join("");
-  $("output").innerHTML=d.order.slice(0,step).map(v=>`<span class="output-token">${v}</span>`).join("");
- }
- $("prev").disabled=step===0;
- $("next").disabled=step===count;
- if(step===count) stop();
- drawTree();
+
+static Node insert(Node root, int value) {
+    if (root == null) return new Node(value);
+
+    if (value &lt; root.value) {
+        root.left = insert(root.left, value);
+    } else if (value &gt; root.value) {
+        root.right = insert(root.right, value);
+    }
+    // Equal value: do nothing (ignore duplicates).
+    return root;
 }
-function reset(){stop();step=0;render();}
-$("mode").addEventListener("change",e=>{mode=e.target.value;reset();});
-$("reset").addEventListener("click",reset);
-$("prev").addEventListener("click",()=>{stop();step=Math.max(0,step-1);render();});
-$("next").addEventListener("click",()=>{step=Math.min(data[mode].steps.length,step+1);render();});
-$("play").addEventListener("click",()=>{
- if(timer){stop();return;}
- if(step>=data[mode].steps.length) step=0;
- $("play").textContent="Ⅱ Pause";
- timer=setInterval(()=>{step++;render();if(step>=data[mode].steps.length)stop();},1000);
- render();
-});
-render();
-</script>
-</body>
+
+static void inOrder(Node root) {
+    if (root == null) return;
+    inOrder(root.left);
+    System.out.print(root.value + " ");
+    inOrder(root.right);
+}</pre
+          >
+        </div>
+      </section>
+      <section class="panel" id="traversal">
+        <div class="card">
+          <h2>Traverse the Binary Search Tree</h2>
+          <p class="sub">
+            Use the same sample values to compare four ways of visiting nodes.
+          </p>
+          <div class="controls">
+            <label for="traversalType">Traversal:</label
+            ><select id="traversalType">
+              <option value="in">In-order (Left, Node, Right)</option>
+              <option value="pre">Pre-order (Node, Left, Right)</option>
+              <option value="post">Post-order (Left, Right, Node)</option>
+              <option value="level">Level-order (Breadth-first)</option></select
+            ><button class="btn" id="travStart">Start / Restart</button
+            ><button class="btn secondary" id="travNext">Next step</button
+            ><button class="btn secondary" id="travAuto">Play animation</button
+            ><button class="btn danger" id="travReset">Reset</button>
+          </div>
+          <div class="grid">
+            <div>
+              <div class="treebox" id="travTree"></div>
+              <div class="status" id="travStatus">Press Start / Restart.</div>
+            </div>
+            <div>
+              <h3>Visited nodes (in order)</h3>
+              <div class="chips" id="travVisited"></div>
+              <h3>Output</h3>
+              <div class="output" id="travOutput">[]</div>
+              <h3 style="margin-top: 16px">Java traversal code</h3>
+              <pre class="code" id="travCode"></pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Quick reminder</h3>
+          <ul>
+            <li>
+              <b>In-order:</b> Left → Node → Right. In a BST, this gives
+              ascending order.
+            </li>
+            <li>
+              <b>Pre-order:</b> Node → Left → Right. Useful when
+              copying/serializing a tree structure.
+            </li>
+            <li>
+              <b>Post-order:</b> Left → Right → Node. Useful when
+              deleting/freeing a tree.
+            </li>
+            <li>
+              <b>Level-order:</b> visit each level from left to right using a
+              queue.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      document.querySelectorAll(".tab").forEach((b) =>
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab")
+            .forEach((x) => x.classList.toggle("active", x === b));
+          document
+            .querySelectorAll(".panel")
+            .forEach((p) =>
+              p.classList.toggle("active", p.id === b.dataset.tab)
+            );
+          if (b.dataset.tab === "traversal") drawTraversal();
+        })
+      );
+      function makeNode(v) {
+        return {
+          value: v,
+          left: null,
+          right: null,
+          id: Math.random().toString(36).slice(2, 9),
+        };
+      }
+      function listLevel(root) {
+        if (!root) return [];
+        let q = [root],
+          out = [];
+        while (q.length) {
+          let n = q.shift();
+          out.push(n);
+          if (n.left) q.push(n.left);
+          if (n.right) q.push(n.right);
+        }
+        return out;
+      }
+      function treePositions(root) {
+        let pos = {};
+        function walk(n, depth, idx, span) {
+          if (!n) return;
+          pos[n.id] = { x: idx, y: depth, node: n };
+          walk(n.left, depth + 1, idx - span / 2, span / 2);
+          walk(n.right, depth + 1, idx + span / 2, span / 2);
+        }
+        walk(root, 0, 500, 250);
+        return pos;
+      }
+      function drawTree(container, root, highlightIds = [], doneIds = []) {
+        if (!root) {
+          container.innerHTML =
+            '<div class="hint">Tree is empty. Add a value to get started.</div>';
+          return;
+        }
+        let pos = treePositions(root),
+          nodes = Object.values(pos),
+          maxY = Math.max(...nodes.map((p) => p.y)),
+          height = Math.max(250, (maxY + 1) * 82 + 30);
+        let edges = "";
+        nodes.forEach((p) => {
+          for (let child of [p.node.left, p.node.right])
+            if (child && pos[child.id]) {
+              let c = pos[child.id];
+              edges += `<line x1="${p.x}" y1="${p.y * 82 + 30}" x2="${
+                c.x
+              }" y2="${c.y * 82 + 30}" stroke="#b7c4da" stroke-width="2.5"/>`;
+            }
+        });
+        let circles = nodes
+          .map((p) => {
+            let cls = highlightIds.includes(p.node.id)
+              ? "current"
+              : doneIds.includes(p.node.id)
+              ? "done"
+              : "";
+            return `<g><circle class="node ${cls}" cx="${p.x}" cy="${
+              p.y * 82 + 30
+            }" r="22"/><text x="${p.x}" y="${
+              p.y * 82 + 35
+            }" text-anchor="middle" font-size="14" font-weight="700" fill="#172033">${
+              p.node.value
+            }</text></g>`;
+          })
+          .join("");
+        container.innerHTML = `<svg viewBox="0 0 1000 ${height}" role="img" aria-label="Tree visualization">${edges}${circles}</svg>`;
+      }
+      function inorder(n, a = []) {
+        if (n) {
+          inorder(n.left, a);
+          a.push(n);
+          inorder(n.right, a);
+        }
+        return a;
+      }
+      function preorder(n, a = []) {
+        if (n) {
+          a.push(n);
+          preorder(n.left, a);
+          preorder(n.right, a);
+        }
+        return a;
+      }
+      function postorder(n, a = []) {
+        if (n) {
+          postorder(n.left, a);
+          postorder(n.right, a);
+          a.push(n);
+        }
+        return a;
+      }
+      let binRoot = null,
+        binValues = [],
+        binHighlight = [],
+        binSteps = [];
+      function binAdd(v) {
+        if (!Number.isFinite(v)) return;
+        if (!binRoot) {
+          binRoot = makeNode(v);
+          binValues.push(v);
+          binHighlight = [binRoot.id];
+          binSteps = [`Tree was empty, so ${v} becomes the root.`];
+        } else {
+          let q = [binRoot],
+            placed = false,
+            trace = [];
+          while (q.length && !placed) {
+            let n = q.shift();
+            trace.push(`Check node ${n.value}.`);
+            if (!n.left) {
+              n.left = makeNode(v);
+              binHighlight = [n.left.id];
+              trace.push(
+                `Left child of ${n.value} is empty — place ${v} here.`
+              );
+              placed = true;
+            } else q.push(n.left);
+            if (placed) break;
+            if (!n.right) {
+              n.right = makeNode(v);
+              binHighlight = [n.right.id];
+              trace.push(
+                `Right child of ${n.value} is empty — place ${v} here.`
+              );
+              placed = true;
+            } else q.push(n.right);
+          }
+          binValues.push(v);
+          binSteps = trace;
+        }
+        renderBin();
+      }
+      function renderBin() {
+        drawTree(
+          $("binTree"),
+          binRoot,
+          binHighlight,
+          listLevel(binRoot)
+            .map((n) => n.id)
+            .filter((id) => !binHighlight.includes(id))
+        );
+        $("binInputOutput").textContent = JSON.stringify(binValues);
+        $("binLevelOutput").textContent = JSON.stringify(
+          listLevel(binRoot).map((n) => n.value)
+        );
+        $("binStatus").textContent = binSteps.join(" ");
+        $("binSteps").innerHTML = binSteps.length
+          ? binSteps.map((s) => `<li>${s}</li>`).join("")
+          : "<li>Enter a value to begin.</li>";
+      }
+      $("binAdd").onclick = () => {
+        let v = Number($("binValue").value);
+        if ($("binValue").value.trim() === "") return;
+        binAdd(v);
+      };
+      $("binValue").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") $("binAdd").click();
+      });
+      $("binNext").onclick = () => {
+        if (!$("binValue").value.trim()) $("binValue").value = "8";
+        binAdd(Number($("binValue").value));
+        $("binValue").value = "";
+      };
+      $("binReset").onclick = () => {
+        binRoot = null;
+        binValues = [];
+        binHighlight = [];
+        binSteps = [];
+        renderBin();
+      };
+      renderBin();
+      let bstRoot = null,
+        bstValues = [],
+        bstHighlight = [],
+        bstTrace = [];
+      function bstInsert(v) {
+        if (!Number.isFinite(v)) return;
+        let trace = [],
+          path = [];
+        if (!bstRoot) {
+          bstRoot = makeNode(v);
+          bstValues.push(v);
+          bstHighlight = [bstRoot.id];
+          trace.push(`${v} becomes the root because the tree is empty.`);
+        } else {
+          let n = bstRoot;
+          while (n) {
+            path.push(n.id);
+            if (v === n.value) {
+              trace.push(`${v} equals ${n.value}; duplicates are ignored.`);
+              bstHighlight = [n.id];
+              renderBst(trace);
+              return;
+            }
+            if (v < n.value) {
+              trace.push(`${v} < ${n.value}: go LEFT.`);
+              if (!n.left) {
+                n.left = makeNode(v);
+                bstValues.push(v);
+                bstHighlight = [n.left.id];
+                trace.push(`Left slot is empty. Insert ${v} there.`);
+                break;
+              }
+              n = n.left;
+            } else {
+              trace.push(`${v} > ${n.value}: go RIGHT.`);
+              if (!n.right) {
+                n.right = makeNode(v);
+                bstValues.push(v);
+                bstHighlight = [n.right.id];
+                trace.push(`Right slot is empty. Insert ${v} there.`);
+                break;
+              }
+              n = n.right;
+            }
+          }
+        }
+        renderBst(trace);
+      }
+      function renderBst(trace = []) {
+        drawTree(
+          $("bstTree"),
+          bstRoot,
+          bstHighlight,
+          listLevel(bstRoot)
+            .map((n) => n.id)
+            .filter((id) => !bstHighlight.includes(id))
+        );
+        $("bstInputOutput").textContent = JSON.stringify(bstValues);
+        $("bstInorderOutput").textContent = JSON.stringify(
+          inorder(bstRoot).map((n) => n.value)
+        );
+        $("bstTrace").innerHTML = trace
+          .map(
+            (s, i) =>
+              `<span class="chip ${
+                i === trace.length - 1 ? "next" : ""
+              }">${s}</span>`
+          )
+          .join("");
+        $("bstTraceHint").textContent = trace.length
+          ? trace.join(" ")
+          : "Add a value to see each comparison.";
+        $("bstStatus").textContent = trace.length
+          ? trace.join(" ")
+          : "Ready. Add a value to begin.";
+      }
+      $("bstAdd").onclick = () => {
+        if ($("bstValue").value.trim() !== "")
+          bstInsert(Number($("bstValue").value));
+      };
+      $("bstValue").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") $("bstAdd").click();
+      });
+      $("bstNext").onclick = () => {
+        if (!$("bstValue").value.trim()) $("bstValue").value = "8";
+        bstInsert(Number($("bstValue").value));
+        $("bstValue").value = "";
+      };
+      $("bstReset").onclick = () => {
+        bstRoot = null;
+        bstValues = [];
+        bstHighlight = [];
+        renderBst([]);
+      };
+      let travSeq = [],
+        travIndex = 0,
+        travDone = [],
+        travTimer = null;
+      const codes = {
+        in: "void inOrder(Node root) {\n    if (root == null) return;\n    inOrder(root.left);\n    visit(root);\n    inOrder(root.right);\n}",
+        pre: "void preOrder(Node root) {\n    if (root == null) return;\n    visit(root);\n    preOrder(root.left);\n    preOrder(root.right);\n}",
+        post: "void postOrder(Node root) {\n    if (root == null) return;\n    postOrder(root.left);\n    postOrder(root.right);\n    visit(root);\n}",
+        level:
+          "void levelOrder(Node root) {\n    if (root == null) return;\n    Queue<Node> q = new LinkedList<>();\n    q.add(root);\n    while (!q.isEmpty()) {\n        Node n = q.remove(); visit(n);\n        if (n.left != null) q.add(n.left);\n        if (n.right != null) q.add(n.right);\n    }\n}",
+      };
+      function drawTraversal() {
+        drawTree(
+          $("travTree"),
+          bstRoot,
+          travIndex < travSeq.length ? [travSeq[travIndex].id] : [],
+          travDone.map((n) => n.id)
+        );
+      }
+      function travRender() {
+        drawTraversal();
+        $("travVisited").innerHTML = travDone
+          .map((n) => `<span class="chip">${n.value}</span>`)
+          .join("");
+        $("travOutput").textContent = JSON.stringify(
+          travDone.map((n) => n.value)
+        );
+        let name = $("traversalType").selectedOptions[0].textContent;
+        $("travStatus").textContent =
+          travIndex < travSeq.length
+            ? `${name}: next visit is ${travSeq[travIndex].value} (${
+                travIndex + 1
+              } of ${travSeq.length}).`
+            : `${
+                travSeq.length
+                  ? "Traversal complete."
+                  : "Press Start / Restart to begin."
+              }`;
+        $("travCode").textContent = codes[$("traversalType").value] || "";
+        $("travNext").disabled = travIndex >= travSeq.length;
+        $("travAuto").textContent = travTimer
+          ? "Pause animation"
+          : "Play animation";
+      }
+      function travStart() {
+        if (travTimer) {
+          clearInterval(travTimer);
+          travTimer = null;
+        }
+        let t = $("traversalType").value;
+        travSeq =
+          t === "in"
+            ? inorder(bstRoot)
+            : t === "pre"
+            ? preorder(bstRoot)
+            : t === "post"
+            ? postorder(bstRoot)
+            : listLevel(bstRoot);
+        travIndex = 0;
+        travDone = [];
+        travRender();
+      }
+      function travStep() {
+        if (travIndex < travSeq.length) {
+          travDone.push(travSeq[travIndex]);
+          travIndex++;
+          travRender();
+        }
+        if (travIndex >= travSeq.length && travTimer) {
+          clearInterval(travTimer);
+          travTimer = null;
+          travRender();
+        }
+      }
+      $("travStart").onclick = travStart;
+      $("travNext").onclick = travStep;
+      $("travReset").onclick = () => {
+        if (travTimer) clearInterval(travTimer);
+        travTimer = null;
+        travIndex = 0;
+        travDone = [];
+        travRender();
+      };
+      $("travAuto").onclick = () => {
+        if (travTimer) {
+          clearInterval(travTimer);
+          travTimer = null;
+          travRender();
+        } else {
+          if (!travSeq.length || travIndex >= travSeq.length) travStart();
+          travTimer = setInterval(travStep, 850);
+          travRender();
+        }
+      };
+      $("traversalType").onchange = travStart;
+      // Start with a useful shared sample BST.
+      [8, 4, 12, 2, 6, 10, 14].forEach((v) => {
+        let n = makeNode(v);
+        if (!bstRoot) bstRoot = n;
+        else {
+          let cur = bstRoot;
+          while (true) {
+            if (v < cur.value) {
+              if (cur.left) cur = cur.left;
+              else {
+                cur.left = n;
+                break;
+              }
+            } else {
+              if (cur.right) cur = cur.right;
+              else {
+                cur.right = n;
+                break;
+              }
+            }
+          }
+        }
+      });
+      bstValues = [8, 4, 12, 2, 6, 10, 14];
+      bstHighlight = [];
+      renderBst([]);
+      travStart();
+    </script>
+  </body>
 </html>

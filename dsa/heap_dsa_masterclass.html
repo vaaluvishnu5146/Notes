@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heap DSA Masterclass — Java</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --card: #fff;
+        --ink: #172033;
+        --muted: #5d687c;
+        --line: #dce3ee;
+        --blue: #2356a8;
+        --blue2: #e7efff;
+        --green: #dff5e7;
+        --greenink: #17643a;
+        --orange: #fff0d7;
+        --orangeink: #8b4d00;
+        --red: #fde8e8;
+        --shadow: 0 5px 18px #15284b0c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+      }
+      header {
+        background: linear-gradient(120deg, #142b55, #285ca9);
+        color: white;
+        padding: 34px 20px;
+      }
+      header .wrap,
+      main {
+        max-width: 1120px;
+        margin: auto;
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.15;
+        margin: 0 0 12px;
+      }
+      header p {
+        max-width: 760px;
+        color: #e4edff;
+        margin: 0;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .chip {
+        border: 1px solid #ffffff55;
+        border-radius: 99px;
+        padding: 5px 10px;
+        font-size: 0.85rem;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        background: #ffffffed;
+        backdrop-filter: blur(8px);
+        z-index: 10;
+        border-bottom: 1px solid var(--line);
+        padding: 9px 12px;
+        overflow: auto;
+        white-space: nowrap;
+      }
+      nav a {
+        display: inline-block;
+        color: var(--blue);
+        text-decoration: none;
+        padding: 7px 10px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+      }
+      nav a:hover {
+        background: var(--blue2);
+      }
+      main {
+        padding: 20px 16px 60px;
+      }
+      .section {
+        margin: 20px 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: clamp(16px, 3vw, 28px);
+        box-shadow: var(--shadow);
+      }
+      h2 {
+        margin: 0 0 14px;
+        font-size: 1.6rem;
+      }
+      h3 {
+        margin: 20px 0 8px;
+        font-size: 1.15rem;
+      }
+      p {
+        margin: 8px 0 14px;
+      }
+      .muted,
+      small {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+      }
+      .mini {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 15px;
+        background: #fff;
+      }
+      .mini h3 {
+        margin-top: 0;
+      }
+      .callout {
+        background: var(--blue2);
+        border-left: 4px solid var(--blue);
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin: 14px 0;
+      }
+      .success {
+        background: var(--green);
+        color: var(--greenink);
+      }
+      .warning {
+        background: var(--orange);
+        color: var(--orangeink);
+      }
+      code,
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      code {
+        padding: 2px 5px;
+        border-radius: 5px;
+      }
+      pre {
+        white-space: pre;
+        overflow: auto;
+        background: #111c2e;
+        color: #e9f0ff;
+        padding: 16px;
+        border-radius: 12px;
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+      }
+      button {
+        border: 0;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 9px;
+        padding: 9px 13px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button.secondary {
+        background: #e8edf6;
+        color: #24334e;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      input,
+      select {
+        padding: 9px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        max-width: 100%;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 12px 0;
+      }
+      .controls label {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .visual {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        background: #fbfcff;
+      }
+      .tree {
+        width: 100%;
+        height: 300px;
+        display: block;
+      }
+      .node {
+        fill: #e7efff;
+        stroke: #3266b2;
+        stroke-width: 2;
+      }
+      .node.active {
+        fill: #ffdda4;
+        stroke: #b76500;
+        stroke-width: 3;
+      }
+      .node.done {
+        fill: #c9efd5;
+        stroke: #27814a;
+      }
+      .node.remove {
+        fill: #ffd5d5;
+        stroke: #bb3434;
+      }
+      .nodeText {
+        font-size: 14px;
+        font-weight: 700;
+        fill: #18345d;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+      .edge {
+        stroke: #9aa9bf;
+        stroke-width: 2;
+      }
+      .array {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .cell {
+        min-width: 55px;
+        border: 1px solid #aab9d0;
+        border-radius: 8px;
+        text-align: center;
+        padding: 7px 9px;
+        background: #edf3ff;
+      }
+      .cell.active {
+        background: #ffe3b2;
+        border-color: #c87900;
+      }
+      .cell small {
+        display: block;
+        font-size: 0.7rem;
+      }
+      .log {
+        min-height: 48px;
+        background: #f1f5fa;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 10px;
+      }
+      .steps {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .stepdot {
+        border-radius: 99px;
+        background: #e8edf6;
+        padding: 4px 9px;
+        font-size: 0.8rem;
+      }
+      .stepdot.current {
+        background: #ffe3b2;
+      }
+      .tablewrap {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 10px 0;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 9px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #edf2f9;
+      }
+      details {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 13px;
+        margin: 10px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      .question {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin: 12px 0;
+      }
+      .question label {
+        display: block;
+        padding: 5px 0;
+      }
+      .feedback {
+        font-weight: 650;
+        margin-top: 8px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 14px;
+      }
+      .pill {
+        display: inline-block;
+        border-radius: 99px;
+        padding: 3px 8px;
+        background: #edf2f9;
+        font-size: 0.8rem;
+      }
+      .foot {
+        text-align: center;
+        color: var(--muted);
+        padding: 25px;
+      }
+      .code-tabs {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .code-tabs button {
+        background: #e8edf6;
+        color: #24334e;
+      }
+      .code-tabs button.active {
+        background: var(--blue);
+        color: white;
+      }
+      @media (max-width: 600px) {
+        header {
+          padding: 28px 16px;
+        }
+        .tree {
+          height: 250px;
+        }
+        .section {
+          padding: 15px;
+        }
+        pre {
+          font-size: 0.78rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>Heap DSA Masterclass</h1>
+        <p>
+          A hands-on guide to heap intuition, min heaps, max heaps, heapify,
+          Java implementations, Java Collections API, step-by-step animations,
+          applications, complexity, and practice.
+        </p>
+        <div class="chips">
+          <span class="chip">Java</span
+          ><span class="chip">Interactive animations</span
+          ><span class="chip">Interview practice</span
+          ><span class="chip">Beginner → advanced</span>
+        </div>
+      </div>
+    </header>
+    <nav>
+      <a href="#intuition">What is a heap?</a><a href="#shape">Tree & array</a
+      ><a href="#anim">Animations</a><a href="#java">Java implementation</a
+      ><a href="#api">Java PriorityQueue</a><a href="#build">Build heap</a
+      ><a href="#applications">Applications</a
+      ><a href="#complexity">Complexity</a><a href="#practice">Practice</a
+      ><a href="#glossary">Glossary</a>
+    </nav>
+    <main>
+      <section class="section" id="intuition">
+        <h2>1. What is a heap?</h2>
+        <p>
+          A <strong>heap</strong> is a tree-based data structure designed to
+          make the highest- or lowest-priority item easy to access. A binary
+          heap is a <strong>complete binary tree</strong> that follows a
+          heap-order rule.
+        </p>
+        <div class="grid">
+          <div class="mini">
+            <h3>🥣 Min Heap</h3>
+            <p>
+              Every parent is less than or equal to its children. The root is
+              the minimum.
+            </p>
+            <code>parent ≤ child</code>
+            <p class="muted">
+              Food analogy: serve the cheapest-priority dish first.
+            </p>
+          </div>
+          <div class="mini">
+            <h3>🍕 Max Heap</h3>
+            <p>
+              Every parent is greater than or equal to its children. The root is
+              the maximum.
+            </p>
+            <code>parent ≥ child</code>
+            <p class="muted">
+              Food analogy: serve the highest-priority or highest-score item
+              first.
+            </p>
+          </div>
+          <div class="mini">
+            <h3>🌳 Complete binary tree</h3>
+            <p>
+              Every level is full except possibly the last, which fills from
+              left to right.
+            </p>
+            <p class="muted">
+              This shape lets us store the tree compactly in an array.
+            </p>
+          </div>
+        </div>
+        <div class="callout">
+          <strong
+            >Do not confuse a heap with a Binary Search Tree (BST).</strong
+          >
+          A BST orders values throughout its left and right subtrees. A heap
+          only orders each parent against its children. Heap arrays are not
+          fully sorted.
+        </div>
+        <h3>What if we don't use a heap?</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Structure</th>
+                <th>Get max/min</th>
+                <th>Insert</th>
+                <th>Remove max/min</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Unsorted dynamic array</td>
+                <td>O(n)</td>
+                <td>O(1) amortized</td>
+                <td>O(n)</td>
+              </tr>
+              <tr>
+                <td>Sorted array (extreme at end)</td>
+                <td>O(1)</td>
+                <td>O(n)</td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Binary heap</td>
+                <td>O(1) at root</td>
+                <td>O(log n)</td>
+                <td>O(log n)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The heap balances insertion and removal costs. It is especially useful
+          when a collection changes often and you repeatedly need the current
+          extreme-priority element.
+        </p>
+      </section>
+
+      <section class="section" id="shape">
+        <h2>2. Tree structure ↔ array representation</h2>
+        <p>
+          Binary heaps usually use arrays, not separately allocated tree nodes.
+          For a zero-based array and a node at index <code>i</code>:
+        </p>
+        <div class="grid">
+          <div class="mini">
+            <strong>Parent</strong>
+            <p><code>(i - 1) / 2</code> (integer division, when i &gt; 0)</p>
+          </div>
+          <div class="mini">
+            <strong>Left child</strong>
+            <p><code>2 * i + 1</code></p>
+          </div>
+          <div class="mini">
+            <strong>Right child</strong>
+            <p><code>2 * i + 2</code></p>
+          </div>
+        </div>
+        <div class="visual">
+          <svg
+            id="staticTree"
+            class="tree"
+            viewBox="0 0 600 270"
+            role="img"
+            aria-label="Example heap tree"
+          ></svg>
+          <div id="staticArray" class="array"></div>
+          <p class="muted">
+            Example min heap: [5, 10, 8, 20, 15, 12]. Select an array cell by
+            its index to understand its parent and children.
+          </p>
+        </div>
+        <div class="controls">
+          <label for="indexPick">Inspect index:</label
+          ><select id="indexPick"></select
+          ><button id="inspectIndex">Inspect relationships</button>
+        </div>
+        <div class="log" id="indexInfo">
+          Choose an index to inspect its parent and children.
+        </div>
+      </section>
+
+      <section class="section" id="anim">
+        <h2>3. Interactive Min Heap and Max Heap lab</h2>
+        <p>
+          Enter numbers or use the sample. Step through insertion, root
+          deletion, or bottom-up build-heap. The tree and array update at each
+          step.
+        </p>
+        <div class="controls">
+          <label for="heapType">Heap type</label
+          ><select id="heapType">
+            <option value="min">Min Heap</option>
+            <option value="max">Max Heap</option>
+          </select>
+          <label for="values">Values</label
+          ><input
+            id="values"
+            value="40, 10, 30, 5, 20"
+            size="24"
+            aria-label="Comma separated values"
+          />
+          <button id="loadValues">Load as raw values</button
+          ><button id="resetSample" class="secondary">Reset sample</button>
+        </div>
+        <div class="controls">
+          <label for="newValue">Insert value</label
+          ><input id="newValue" type="number" value="15" style="width: 110px" />
+          <button id="startInsert">Animate insertion</button
+          ><button id="startRemove">Animate remove root</button
+          ><button id="startBuild">Animate bottom-up build-heap</button>
+        </div>
+        <div class="visual">
+          <svg
+            id="heapTree"
+            class="tree"
+            viewBox="0 0 700 300"
+            role="img"
+            aria-label="Animated heap tree"
+          ></svg>
+          <div id="heapArray" class="array"></div>
+          <div class="controls">
+            <button id="prevStep" class="secondary">← Previous</button
+            ><button id="nextStep">Next →</button
+            ><button id="playStep" class="secondary">Play steps</button
+            ><button id="stopStep" class="secondary">Stop</button
+            ><span class="pill" id="stepCount">Ready</span>
+          </div>
+          <div class="steps" id="stepDots"></div>
+          <div class="log" id="stepLog" aria-live="polite">
+            Load values, then choose an operation to see the algorithm one step
+            at a time.
+          </div>
+        </div>
+        <div class="callout">
+          <strong>What to watch:</strong> insertion appends at the next open
+          position, then sifts up. Removing the root moves the last value to the
+          root, then sifts down by swapping with the better child. Heapify-down
+          chooses the smaller child in a min heap or the larger child in a max
+          heap.
+        </div>
+      </section>
+
+      <section class="section" id="java">
+        <h2>4. Implement Min Heap and Max Heap in Java</h2>
+        <p>
+          These implementations use a resizable array. Both support
+          <code>insert</code>, <code>peek</code>, <code>removeRoot</code>,
+          <code>size</code>, and <code>isEmpty</code>. Read the comments
+          carefully; the only key difference is the comparison rule.
+        </p>
+        <div class="code-tabs">
+          <button class="active" data-code="minCode">Min Heap</button
+          ><button data-code="maxCode">Max Heap</button
+          ><button data-code="genericCode">
+            Generic comparator-based heap
+          </button>
+        </div>
+        <pre><code id="javaCode"></code></pre>
+        <div class="callout">
+          <strong>Implementation notes:</strong> inserting one value is O(log n)
+          amortized; removing the root is O(log n); peeking is O(1). A
+          dynamic-array resize can take O(n) on that particular insertion, but
+          resizing is infrequent and amortized insertion remains O(log n). Empty
+          removals/peeks should be handled explicitly.
+        </div>
+      </section>
+
+      <section class="section" id="api">
+        <h2>5. Heap using Java Collection API: PriorityQueue</h2>
+        <p>
+          In everyday Java, prefer <code>java.util.PriorityQueue</code> unless
+          you specifically need to learn or customize the heap internals. It is
+          a priority queue backed by a heap.
+        </p>
+        <div class="two">
+          <div>
+            <h3>Min PriorityQueue (default)</h3>
+            <pre><code>import java.util.PriorityQueue;
+
+PriorityQueue&lt;Integer&gt; minHeap =
+    new PriorityQueue&lt;&gt;();
+
+minHeap.offer(40);
+minHeap.offer(10);
+minHeap.offer(30);
+
+System.out.println(minHeap.peek()); // 10
+System.out.println(minHeap.poll()); // 10
+System.out.println(minHeap.poll()); // 30</code></pre>
+          </div>
+          <div>
+            <h3>Max PriorityQueue</h3>
+            <pre><code>import java.util.PriorityQueue;
+import java.util.Comparator;
+
+PriorityQueue&lt;Integer&gt; maxHeap =
+    new PriorityQueue&lt;&gt;(
+        Comparator.reverseOrder()
+    );
+
+maxHeap.offer(40);
+maxHeap.offer(10);
+maxHeap.offer(90);
+
+System.out.println(maxHeap.peek()); // 90
+System.out.println(maxHeap.poll()); // 90</code></pre>
+          </div>
+        </div>
+        <h3>Useful PriorityQueue methods</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Meaning</th>
+                <th>Typical complexity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>offer(e)</code> / <code>add(e)</code></td>
+                <td>Insert element</td>
+                <td>O(log n)</td>
+              </tr>
+              <tr>
+                <td><code>peek()</code></td>
+                <td>Read root, or null if empty</td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td><code>poll()</code></td>
+                <td>Remove root, or null if empty</td>
+                <td>O(log n)</td>
+              </tr>
+              <tr>
+                <td><code>remove(Object)</code></td>
+                <td>Remove a matching arbitrary item</td>
+                <td>O(n)</td>
+              </tr>
+              <tr>
+                <td><code>contains(Object)</code></td>
+                <td>Check for a value</td>
+                <td>O(n)</td>
+              </tr>
+              <tr>
+                <td><code>size()</code>, <code>isEmpty()</code></td>
+                <td>Size / empty check</td>
+                <td>O(1)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warning callout">
+          <strong>Important Java detail:</strong> iterating a
+          <code>PriorityQueue</code> does not produce sorted order. Repeatedly
+          call <code>poll()</code> to retrieve items in priority order. If equal
+          priorities need a stable order, add a tie-breaker such as arrival
+          sequence or timestamp to the comparator.
+        </div>
+        <h3>Priority queue of food orders</h3>
+        <pre><code>import java.util.Comparator;
+import java.util.PriorityQueue;
+
+record FoodOrder(String dish, int priority, long arrival) {}
+
+PriorityQueue&lt;FoodOrder&gt; kitchen = new PriorityQueue&lt;&gt;(
+    Comparator.comparingInt(FoodOrder::priority)
+              .thenComparingLong(FoodOrder::arrival)
+);
+
+kitchen.offer(new FoodOrder("Idli", 4, 1));
+kitchen.offer(new FoodOrder("Biryani", 1, 2));
+kitchen.offer(new FoodOrder("Dosa", 2, 3));
+
+FoodOrder next = kitchen.poll();
+System.out.println(next.dish()); // Biryani</code></pre>
+        <p class="muted">
+          The <code>record</code> syntax is available in modern Java. For older
+          Java versions, use a normal class with fields and accessor methods.
+        </p>
+      </section>
+
+      <section class="section" id="build">
+        <h2>6. Heapify and build-heap</h2>
+        <div class="grid">
+          <div class="mini">
+            <h3>Sift-up / heapify-up</h3>
+            <p>
+              Used after insertion. Compare the new node with its parent and
+              swap while the order rule is violated.
+            </p>
+            <p><strong>Worst case:</strong> O(log n)</p>
+          </div>
+          <div class="mini">
+            <h3>Sift-down / heapify-down</h3>
+            <p>
+              Used after removing the root or replacing a node. Compare with
+              children and swap with the better child.
+            </p>
+            <p><strong>Worst case:</strong> O(log n)</p>
+          </div>
+          <div class="mini">
+            <h3>Bottom-up build-heap</h3>
+            <p>
+              Start from the last non-leaf node and sift down toward the root.
+              Leaves already satisfy the heap rule.
+            </p>
+            <p><strong>Total:</strong> O(n)</p>
+          </div>
+        </div>
+        <h3>Why is bottom-up build-heap O(n), not O(n log n)?</h3>
+        <p>
+          Most nodes sit near the bottom and can move only a short distance.
+          Only a few nodes near the root can move many levels. Summing the work
+          over all nodes gives O(n). Repeatedly inserting all n values is O(n
+          log n) in the worst case, so bottom-up construction is asymptotically
+          faster.
+        </p>
+        <h3>Heapify practice trace</h3>
+        <p>
+          Use the animation lab above: choose an unordered list and click
+          <strong>Animate bottom-up build-heap</strong>. Watch it start at the
+          last parent, not the root. For array length n, the last non-leaf index
+          is <code>n / 2 - 1</code> using integer division.
+        </p>
+      </section>
+
+      <section class="section" id="applications">
+        <h2>7. Practical applications of min heaps and max heaps</h2>
+        <div class="grid">
+          <div class="mini">
+            <h3>Min Heap applications</h3>
+            <ul>
+              <li>Next task with earliest deadline or smallest cost</li>
+              <li>Dijkstra's shortest-path algorithm</li>
+              <li>Merge K sorted lists or streams</li>
+              <li>Keep K largest values using a small min heap</li>
+              <li>Event simulation: process the next event time</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3>Max Heap applications</h3>
+            <ul>
+              <li>Highest score or largest item first</li>
+              <li>Keep K smallest values using a bounded max heap</li>
+              <li>Max-priority scheduling</li>
+              <li>Repeatedly extract maximum in heap sort</li>
+              <li>Leaderboard and top-score processing</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3>Two heaps together</h3>
+            <ul>
+              <li>Running median of a stream</li>
+              <li>Max heap for lower half; min heap for upper half</li>
+              <li>Balance heap sizes so their sizes differ by at most one</li>
+              <li>Median is at one root or average of both roots</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3>Top K example</h3>
+            <p>
+              To find the 5 largest values among a million values, maintain a
+              min heap of size 5. If a new value exceeds the root, replace the
+              root and sift down. Time is O(n log k), space O(k).
+            </p>
+          </div>
+        </div>
+        <h3>Heap sort in one paragraph</h3>
+        <p>
+          Build a max heap, swap its root with the last unsorted element, shrink
+          the heap boundary, and sift down. Repeat until sorted. Heap sort is
+          O(n log n) time and O(1) auxiliary array space for an in-place
+          implementation, but it is not stable. In a max heap, the largest item
+          moves to the end each round.
+        </p>
+        <h3>When is a heap not the best choice?</h3>
+        <ul>
+          <li>
+            If you only need one maximum from a static list, one linear scan is
+            simpler.
+          </li>
+          <li>
+            If you need fast lookup of arbitrary keys, a heap is not a search
+            index.
+          </li>
+          <li>
+            If you need every element continuously sorted, a sorted structure
+            may suit better.
+          </li>
+          <li>
+            If priorities change frequently for existing items, Java's
+            PriorityQueue does not offer an efficient decrease-key operation;
+            you may need an indexed heap or another design.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="complexity">
+        <h2>8. Complexity reference</h2>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Operation</th>
+                <th>Binary heap</th>
+                <th>Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Peek root</td>
+                <td>O(1)</td>
+                <td>Root is at index 0</td>
+              </tr>
+              <tr>
+                <td>Insert</td>
+                <td>O(log n)</td>
+                <td>At most tree height swaps</td>
+              </tr>
+              <tr>
+                <td>Remove root</td>
+                <td>O(log n)</td>
+                <td>Replacement may sift down tree height</td>
+              </tr>
+              <tr>
+                <td>Build heap from array</td>
+                <td>O(n)</td>
+                <td>Bottom-up heapify</td>
+              </tr>
+              <tr>
+                <td>Search arbitrary value</td>
+                <td>O(n)</td>
+                <td>No global sorted order</td>
+              </tr>
+              <tr>
+                <td>Remove arbitrary value in Java PriorityQueue</td>
+                <td>O(n)</td>
+                <td>Must find the matching item first</td>
+              </tr>
+              <tr>
+                <td>Heap sort</td>
+                <td>O(n log n)</td>
+                <td>Build heap plus repeated root removal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Space:</strong> O(n) to store n heap elements. The tree height
+          is O(log n). For an array-backed binary heap, child and parent index
+          calculations are O(1).
+        </p>
+      </section>
+
+      <section class="section" id="practice">
+        <h2>9. Your turn: heap iteration questions</h2>
+        <p>
+          Try each question before revealing the answer. Use paper or the
+          animation lab to trace every swap. Values are distinct to keep the
+          exercises focused.
+        </p>
+        <div id="practiceQuestions"></div>
+        <button id="checkAll">Check all answers</button>
+        <button id="resetPractice" class="secondary">Reset practice</button>
+        <div class="callout" id="practiceScore" aria-live="polite">
+          Answer the questions, then check your work.
+        </div>
+        <h3>Hands-on challenge</h3>
+        <ol>
+          <li>
+            Build a Min Heap by inserting <code>18, 7, 25, 3, 12, 20</code> one
+            at a time. Write the array after each insertion.
+          </li>
+          <li>
+            Starting with <code>[3, 7, 5, 15, 10, 8]</code>, remove the root
+            twice. Show each replacement and each sift-down swap.
+          </li>
+          <li>
+            Build a Max Heap from <code>[4, 16, 9, 2, 11, 7, 20]</code> using
+            bottom-up heapify. Compare your result with repeated insertion; both
+            may produce different valid heaps.
+          </li>
+          <li>
+            Use a size-3 Min Heap to find the three largest values in
+            <code>[8, 1, 12, 5, 20, 3, 17]</code>.
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="glossary">
+        <h2>10. Glossary and final checklist</h2>
+        <div class="tablewrap">
+          <table>
+            <tbody>
+              <tr>
+                <th>Heap property</th>
+                <td>
+                  The parent-child ordering rule that makes the root the minimum
+                  or maximum.
+                </td>
+              </tr>
+              <tr>
+                <th>Complete binary tree</th>
+                <td>
+                  All levels full except possibly the last, which is filled from
+                  left to right.
+                </td>
+              </tr>
+              <tr>
+                <th>Root</th>
+                <td>The top node; it stores the min or max element.</td>
+              </tr>
+              <tr>
+                <th>Sift-up</th>
+                <td>
+                  Move a newly inserted element upward until the heap rule
+                  holds.
+                </td>
+              </tr>
+              <tr>
+                <th>Sift-down</th>
+                <td>
+                  Move a replacement element downward until the heap rule holds.
+                </td>
+              </tr>
+              <tr>
+                <th>Heapify</th>
+                <td>
+                  Restore the heap property; the exact direction depends on the
+                  operation.
+                </td>
+              </tr>
+              <tr>
+                <th>Build-heap</th>
+                <td>
+                  Convert an array into a valid heap; bottom-up approach is
+                  O(n).
+                </td>
+              </tr>
+              <tr>
+                <th>Priority queue</th>
+                <td>
+                  An abstract data type that retrieves elements by priority; a
+                  heap is a common implementation.
+                </td>
+              </tr>
+              <tr>
+                <th>Heap sort</th>
+                <td>
+                  Sort by building a heap and repeatedly extracting the root.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout success">
+          <strong>You're ready to practice when you can:</strong>
+          <ul>
+            <li>Explain why a heap is not globally sorted.</li>
+            <li>Calculate parent, left-child, and right-child indices.</li>
+            <li>Perform insert and remove-root by hand.</li>
+            <li>
+              Explain why insertion/removal are O(log n) and bottom-up
+              build-heap is O(n).
+            </li>
+            <li>Implement both min and max heaps in Java.</li>
+            <li>
+              Use PriorityQueue with a comparator and explain its iteration
+              behavior.
+            </li>
+            <li>
+              Recognize top-K, merge-K-lists, shortest-path, and median
+              problems.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <div class="foot">
+        Heap DSA Masterclass • Self-contained HTML • No external libraries or
+        internet connection required
+      </div>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      function isBetter(a, b, type) {
+        return type === "min" ? a < b : a > b;
+      }
+      function drawTree(svgId, arr, active = [], done = [], removed = []) {
+        const svg = $(svgId);
+        svg.innerHTML = "";
+        const w = 700,
+          h = 300;
+        svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+        if (!arr.length) {
+          svg.innerHTML =
+            '<text x="350" y="145" text-anchor="middle" fill="#5d687c" font-size="16">Heap is empty</text>';
+          return;
+        }
+        const pos = [];
+        arr.forEach((v, i) => {
+          let level = Math.floor(Math.log2(i + 1));
+          let first = 2 ** level - 1;
+          let slot = i - first;
+          let count = 2 ** level;
+          let x = ((slot + 0.5) * w) / count;
+          let y = 32 + level * 65;
+          pos.push({ x, y, v, i });
+        });
+        pos.forEach((p) => {
+          let li = 2 * p.i + 1,
+            ri = li + 1;
+          [li, ri].forEach((c) => {
+            if (c < arr.length) {
+              let q = pos[c];
+              let line = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "line"
+              );
+              line.setAttribute("x1", p.x);
+              line.setAttribute("y1", p.y + 18);
+              line.setAttribute("x2", q.x);
+              line.setAttribute("y2", q.y - 18);
+              line.setAttribute("class", "edge");
+              svg.appendChild(line);
+            }
+          });
+        });
+        pos.forEach((p) => {
+          let c = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle"
+          );
+          c.setAttribute("cx", p.x);
+          c.setAttribute("cy", p.y);
+          c.setAttribute("r", 19);
+          c.setAttribute(
+            "class",
+            "node" +
+              (active.includes(p.i)
+                ? " active"
+                : done.includes(p.i)
+                ? " done"
+                : removed.includes(p.i)
+                ? " remove"
+                : "")
+          );
+          svg.appendChild(c);
+          let t = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "text"
+          );
+          t.setAttribute("x", p.x);
+          t.setAttribute("y", p.y);
+          t.setAttribute("class", "nodeText");
+          t.textContent = p.v;
+          svg.appendChild(t);
+          let ix = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "text"
+          );
+          ix.setAttribute("x", p.x);
+          ix.setAttribute("y", p.y + 31);
+          ix.setAttribute("font-size", "10");
+          ix.setAttribute("fill", "#64748b");
+          ix.setAttribute("text-anchor", "middle");
+          ix.textContent = "i=" + p.i;
+          svg.appendChild(ix);
+        });
+      }
+      function renderArray(id, arr, active = []) {
+        $(id).innerHTML = "";
+        arr.forEach((v, i) => {
+          let d = document.createElement("div");
+          d.className = "cell" + (active.includes(i) ? " active" : "");
+          d.innerHTML = `<strong>${v}</strong><small>index ${i}</small>`;
+          $(id).appendChild(d);
+        });
+      }
+      const example = [5, 10, 8, 20, 15, 12];
+      drawTree("staticTree", example);
+      renderArray("staticArray", example);
+      example.forEach((v, i) => {
+        let o = document.createElement("option");
+        o.value = i;
+        o.textContent = `${i}: ${v}`;
+        $("indexPick").appendChild(o);
+      });
+      $("inspectIndex").onclick = () => {
+        let i = +$("indexPick").value;
+        let p = i > 0 ? Math.floor((i - 1) / 2) : null,
+          l = 2 * i + 1,
+          r = 2 * i + 2;
+        let bits = [
+          `Index ${i} contains ${example[i]}.`,
+          p === null
+            ? "It is the root (no parent)."
+            : `Parent: index ${p}, value ${example[p]}.`,
+          l < example.length
+            ? `Left child: index ${l}, value ${example[l]}.`
+            : "No left child.",
+          r < example.length
+            ? `Right child: index ${r}, value ${example[r]}.`
+            : "No right child.",
+        ];
+        $("indexInfo").textContent = bits.join(" ");
+      };
+      let raw = [40, 10, 30, 5, 20],
+        frames = [],
+        frameIndex = 0,
+        playTimer = null,
+        currentType = "min";
+      function snapshot(a, active, log, removed = []) {
+        frames.push({
+          a: [...a],
+          active: [...active],
+          log,
+          removed: [...removed],
+        });
+      }
+      function heapifyDownFrames(a, i, type) {
+        while (true) {
+          let l = 2 * i + 1,
+            r = l + 1,
+            b = i;
+          snapshot(a, [i], "Inspect node at index " + i + ".");
+          if (l < a.length && isBetter(a[l], a[b], type)) b = l;
+          if (r < a.length && isBetter(a[r], a[b], type)) b = r;
+          if (b === i) {
+            snapshot(a, [i], "Heap property holds here; stop.");
+            break;
+          }
+          snapshot(a, [i, b], `Swap ${a[i]} with better child ${a[b]}.`);
+          [a[i], a[b]] = [a[b], a[i]];
+          snapshot(a, [b], `After swap, ${a[b]} moved down to index ${b}.`);
+          i = b;
+        }
+      }
+      function buildFrames(input, type) {
+        frames = [];
+        let a = [...input];
+        snapshot(a, [], "Start with the raw array.");
+        for (let i = Math.floor(a.length / 2) - 1; i >= 0; i--) {
+          snapshot(
+            a,
+            [i],
+            `Last non-leaf index is ${
+              Math.floor(a.length / 2) - 1
+            }. Heapify down from index ${i}.`
+          );
+          heapifyDownFrames(a, i, type);
+        }
+        snapshot(
+          a,
+          [],
+          "Build-heap complete. This array satisfies the heap property."
+        );
+      }
+      function insertionFrames(input, v, type) {
+        frames = [];
+        let a = [...input];
+        snapshot(a, [], "Current heap before insertion.");
+        a.push(v);
+        let i = a.length - 1;
+        snapshot(a, [i], `Append ${v} at the next available index ${i}.`);
+        while (i > 0) {
+          let p = Math.floor((i - 1) / 2);
+          snapshot(a, [i, p], `Compare child ${a[i]} with parent ${a[p]}.`);
+          if (!isBetter(a[i], a[p], type)) {
+            snapshot(a, [i, p], "Parent-child order is valid; stop sift-up.");
+            break;
+          }
+          [a[i], a[p]] = [a[p], a[i]];
+          snapshot(a, [p], `Swap upward. ${a[p]} is now at index ${p}.`);
+          i = p;
+        }
+        snapshot(a, [], "Insertion complete.");
+      }
+      function removalFrames(input, type) {
+        frames = [];
+        let a = [...input];
+        snapshot(a, [], "Heap before removing the root.");
+        if (!a.length) {
+          snapshot(a, [], "Heap is empty; nothing to remove.");
+          return;
+        }
+        let root = a[0];
+        if (a.length === 1) {
+          a.pop();
+          snapshot(
+            a,
+            [],
+            "Removed the only element " + root + ". Heap is empty."
+          );
+          return;
+        }
+        let last = a.pop();
+        a[0] = last;
+        snapshot(
+          a,
+          [0],
+          `Remove root ${root}; move last element ${last} to root.`
+        );
+        heapifyDownFrames(a, 0, type);
+        snapshot(a, [], "Root removal complete.");
+      }
+      function renderFrame() {
+        if (!frames.length) return;
+        frameIndex = Math.max(0, Math.min(frameIndex, frames.length - 1));
+        let f = frames[frameIndex];
+        drawTree("heapTree", f.a, f.active);
+        renderArray("heapArray", f.a, f.active);
+        $("stepLog").textContent = f.log;
+        $("stepCount").textContent = `Step ${frameIndex + 1} / ${
+          frames.length
+        }`;
+        $("prevStep").disabled = frameIndex === 0;
+        $("nextStep").disabled = frameIndex === frames.length - 1;
+        $("stepDots").innerHTML = "";
+        frames.forEach((x, i) => {
+          let d = document.createElement("span");
+          d.className = "stepdot" + (i === frameIndex ? " current" : "");
+          d.textContent = i + 1;
+          $("stepDots").appendChild(d);
+        });
+      }
+      function parseValues() {
+        let s = $("values").value.trim();
+        if (!s) return [];
+        let a = s
+          .split(/[,\s]+/)
+          .filter(Boolean)
+          .map(Number);
+        if (a.some((x) => !Number.isFinite(x))) {
+          alert("Please enter valid numbers separated by commas.");
+          return null;
+        }
+        return a;
+      }
+      function loadRaw() {
+        stopPlay();
+        raw = parseValues();
+        if (raw === null) return;
+        frames = [
+          {
+            a: [...raw],
+            active: [],
+            log: "Raw values loaded. Choose an operation to build or modify a heap.",
+          },
+        ];
+        frameIndex = 0;
+        renderFrame();
+      }
+      function stopPlay() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+      }
+      $("heapType").onchange = () => {
+        currentType = $("heapType").value;
+        loadRaw();
+      };
+      $("loadValues").onclick = loadRaw;
+      $("resetSample").onclick = () => {
+        $("values").value = "40, 10, 30, 5, 20";
+        $("newValue").value = 15;
+        loadRaw();
+      };
+      $("startInsert").onclick = () => {
+        stopPlay();
+        let v = Number($("newValue").value);
+        if (!Number.isFinite(v)) {
+          alert("Enter a valid number.");
+          return;
+        }
+        insertionFrames(raw, v, currentType);
+        frameIndex = 0;
+        renderFrame();
+        raw = frames[frames.length - 1].a.slice();
+        $("values").value = raw.join(", ");
+      };
+      $("startRemove").onclick = () => {
+        stopPlay();
+        removalFrames(raw, currentType);
+        frameIndex = 0;
+        renderFrame();
+        raw = frames[frames.length - 1].a.slice();
+        $("values").value = raw.join(", ");
+      };
+      $("startBuild").onclick = () => {
+        stopPlay();
+        let a = parseValues();
+        if (a === null) return;
+        buildFrames(a, currentType);
+        frameIndex = 0;
+        renderFrame();
+        raw = frames[frames.length - 1].a.slice();
+        $("values").value = raw.join(", ");
+      };
+      $("prevStep").onclick = () => {
+        stopPlay();
+        frameIndex--;
+        renderFrame();
+      };
+      $("nextStep").onclick = () => {
+        stopPlay();
+        frameIndex++;
+        renderFrame();
+      };
+      $("playStep").onclick = () => {
+        stopPlay();
+        if (frameIndex >= frames.length - 1) frameIndex = 0;
+        renderFrame();
+        playTimer = setInterval(() => {
+          if (frameIndex >= frames.length - 1) {
+            stopPlay();
+            return;
+          }
+          frameIndex++;
+          renderFrame();
+        }, 950);
+      };
+      $("stopStep").onclick = stopPlay;
+      loadRaw();
+
+      const minCode = `import java.util.Arrays;
+import java.util.NoSuchElementException;
+
+public class MinHeap {
+    private int[] heap = new int[10];
+    private int size = 0;
+
+    public int size() { return size; }
+    public boolean isEmpty() { return size == 0; }
+
+    public int peek() {
+        if (isEmpty()) throw new NoSuchElementException("Empty heap");
+        return heap[0];
+    }
+
+    public void insert(int value) {
+        ensureCapacity();
+        heap[size] = value;       // append at next open position
+        siftUp(size);             // restore order toward root
+        size++;
+    }
+
+    private void siftUp(int i) {
+        while (i > 0) {
+            int parent = (i - 1) / 2;
+            if (heap[parent] <= heap[i]) break;
+            swap(parent, i);
+            i = parent;
+        }
+    }
+
+    public int removeMin() {
+        if (isEmpty()) throw new NoSuchElementException("Empty heap");
+        int answer = heap[0];
+        size--;
+        if (size > 0) {
+            heap[0] = heap[size]; // last item replaces root
+            siftDown(0);
+        }
+        return answer;
+    }
+
+    private void siftDown(int i) {
+        while (true) {
+            int left = 2 * i + 1, right = 2 * i + 2;
+            int smallest = i;
+            if (left < size && heap[left] < heap[smallest])
+                smallest = left;
+            if (right < size && heap[right] < heap[smallest])
+                smallest = right;
+            if (smallest == i) break;
+            swap(i, smallest);
+            i = smallest;
+        }
+    }
+
+    private void swap(int i, int j) {
+        int t = heap[i]; heap[i] = heap[j]; heap[j] = t;
+    }
+
+    private void ensureCapacity() {
+        if (size == heap.length)
+            heap = Arrays.copyOf(heap, heap.length * 2);
+    }
+}`;
+      const maxCode = minCode
+        .replaceAll("MinHeap", "MaxHeap")
+        .replaceAll("removeMin", "removeMax")
+        .replaceAll("smallest", "largest")
+        .replaceAll("<=", ">=")
+        .replaceAll("< heap[", "> heap[")
+        .replaceAll(" < heap[", " > heap[")
+        .replaceAll("minimum", "maximum");
+      const genericCode = `import java.util.*;
+/*
+ * Teaching pattern: a comparator defines what "higher priority" means.
+ * This compact example uses a standard Java PriorityQueue internally.
+ * For a custom array-backed generic heap, use the same sift-up/sift-down
+ * algorithms and compare values with comparator.compare(a, b).
+ */
+public class GenericPriorityQueueExample {
+    public static void main(String[] args) {
+        Comparator<String> byLength =
+            Comparator.comparingInt(String::length);
+
+        PriorityQueue<String> shortestFirst =
+            new PriorityQueue<>(byLength);
+
+        shortestFirst.offer("biryani");
+        shortestFirst.offer("idli");
+        shortestFirst.offer("dosa");
+
+        while (!shortestFirst.isEmpty()) {
+            System.out.println(shortestFirst.poll());
+        }
+    }
+}`;
+      $("javaCode").textContent = minCode;
+      document.querySelectorAll("[data-code]").forEach(
+        (btn) =>
+          (btn.onclick = () => {
+            document
+              .querySelectorAll("[data-code]")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            $("javaCode").textContent = { minCode, maxCode, genericCode }[
+              btn.dataset.code
+            ];
+          })
+      );
+
+      const qs = [
+        {
+          q: "1. Insert 7 into this Min Heap array: [10, 20, 15, 40, 30]. What is the final array after sift-up?",
+          opts: [
+            "[7, 10, 15, 40, 30, 20]",
+            "[7, 20, 10, 40, 30, 15]",
+            "[10, 7, 15, 40, 30, 20]",
+          ],
+          a: 1,
+          why: "Append 7: [10,20,15,40,30,7]. Swap with parent 15, then with parent 10 → [7,20,10,40,30,15].",
+        },
+        {
+          q: "2. Remove the root from Min Heap [5, 10, 8, 20, 15, 12]. Which value becomes root immediately before sift-down?",
+          opts: ["10", "12", "8"],
+          a: 1,
+          why: "The last value, 12, replaces the root before sift-down.",
+        },
+        {
+          q: "3. After root replacement in a Min Heap, the current node has children 14 and 9. Which child should it swap with if a swap is needed?",
+          opts: ["14, the left child", "9, the smaller child", "Either child"],
+          a: 1,
+          why: "Swap with the smaller child so the parent is no greater than either child.",
+        },
+        {
+          q: "4. What is the time complexity of bottom-up build-heap?",
+          opts: ["O(n)", "O(log n)", "O(n log n)"],
+          a: 0,
+          why: "Bottom-up build-heap is O(n); most nodes are near the leaves and move only a little.",
+        },
+        {
+          q: "5. Which statement about Java PriorityQueue iteration is correct?",
+          opts: [
+            "A for-each loop always returns sorted order",
+            "poll() repeatedly returns items in priority order",
+            "The default queue is a Max Heap",
+          ],
+          a: 1,
+          why: "PriorityQueue iteration is not sorted; repeated poll() returns priority order. Default is a Min Heap.",
+        },
+        {
+          q: "6. You need the 4 largest values from a huge stream. Which bounded heap is typically useful?",
+          opts: [
+            "A Min Heap of size 4",
+            "A Max Heap containing every value",
+            "A sorted linked list of every value",
+          ],
+          a: 0,
+          why: "A size-4 min heap keeps the current four largest values; its root is the smallest among those four.",
+        },
+        {
+          q: "7. In a zero-based heap array, what is the right child index for index 3?",
+          opts: ["6", "7", "8"],
+          a: 2,
+          why: "Right child = 2*i+2 = 2*3+2 = 8.",
+        },
+        {
+          q: "8. Which property does a heap guarantee?",
+          opts: [
+            "Every left-subtree value is smaller than every right-subtree value",
+            "The entire array is sorted",
+            "Each parent obeys the heap ordering rule relative to its children",
+          ],
+          a: 2,
+          why: "Heap order applies to parent-child relationships, not all pairs of nodes.",
+        },
+      ];
+      function renderQuestions() {
+        let root = $("practiceQuestions");
+        root.innerHTML = "";
+        qs.forEach((q, i) => {
+          let d = document.createElement("div");
+          d.className = "question";
+          d.innerHTML = `<strong>${q.q}</strong><div>${q.opts
+            .map(
+              (o, j) =>
+                `<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`
+            )
+            .join(
+              ""
+            )}</div><div class="feedback" id="fb${i}"></div><details id="why${i}"><summary>Reveal explanation</summary><p>${
+            q.why
+          }</p></details>`;
+          root.appendChild(d);
+        });
+      }
+      renderQuestions();
+      $("checkAll").onclick = () => {
+        let score = 0,
+          answered = 0;
+        qs.forEach((q, i) => {
+          let picked = document.querySelector(`input[name="q${i}"]:checked`);
+          let fb = $("fb" + i);
+          if (!picked) {
+            fb.textContent = "Not answered yet.";
+            fb.style.color = "#8b4d00";
+            return;
+          }
+          answered++;
+          if (+picked.value === q.a) {
+            score++;
+            fb.textContent = "Correct!";
+            fb.style.color = "#17643a";
+          } else {
+            fb.textContent =
+              "Not quite. Reveal the explanation and trace the operation.";
+            fb.style.color = "#a32929";
+          }
+        });
+        $(
+          "practiceScore"
+        ).textContent = `Score: ${score}/${qs.length}. Answered: ${answered}/${qs.length}. Use “Reveal explanation” to review the reasoning.`;
+      };
+      $("resetPractice").onclick = () => {
+        document
+          .querySelectorAll("#practiceQuestions input")
+          .forEach((x) => (x.checked = false));
+        document
+          .querySelectorAll(".feedback")
+          .forEach((x) => (x.textContent = ""));
+        $("practiceScore").textContent =
+          "Answer the questions, then check your work.";
+      };
+    </script>
+  </body>
+</html>

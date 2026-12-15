@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphs in DSA — Interactive Learning Lab</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#5b667a;--line:#dbe3ef;--blue:#2859c5;--blue2:#e9f0ff;--green:#087f5b;--orange:#a65300;--red:#b42318;--shadow:0 8px 28px #1720330d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#14264d,#2859c5);color:white;padding:42px 20px 36px}header .inner,main{max-width:1100px;margin:auto}header h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:0 0 12px}header p{max-width:760px;color:#e6edff;margin:0;font-size:1.08rem}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800;color:#c5d5ff}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap;padding:10px max(16px,calc((100% - 1100px)/2))}nav a{display:inline-block;color:#33415f;text-decoration:none;padding:7px 11px;border-radius:8px;font-size:.9rem;font-weight:650}nav a:hover{background:var(--blue2);color:var(--blue)}
+main{padding:24px 16px 60px}.section{margin:24px 0 34px;scroll-margin-top:75px}.section h2{font-size:1.65rem;line-height:1.25;margin:0 0 8px}.lead{color:var(--muted);margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.card h3{margin:0 0 6px;font-size:1.1rem}.card p{margin:7px 0}.tag{display:inline-block;font-size:.76rem;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--blue2);color:var(--blue)}.callout{border-left:4px solid var(--blue);background:#edf3ff;padding:12px 15px;border-radius:0 10px 10px 0;margin:14px 0}.small{font-size:.9rem;color:var(--muted)}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{background:#eef2f7;border-radius:5px;padding:2px 5px}pre{overflow:auto;background:#101828;color:#e5edff;padding:16px;border-radius:12px;font-size:.88rem;line-height:1.55;white-space:pre}.diagram{width:100%;height:auto;min-height:135px;display:block;background:#fbfcff;border:1px solid var(--line);border-radius:12px;margin:10px 0}.node{fill:#e8efff;stroke:#2859c5;stroke-width:2}.node-text{font-size:14px;font-weight:700;fill:#172033;text-anchor:middle;dominant-baseline:middle}.edge{stroke:#6b7b96;stroke-width:2.5;fill:none}.edge-label{font-size:12px;fill:#34415b;text-anchor:middle}.btn,button{border:0;border-radius:9px;padding:10px 14px;font:inherit;font-weight:750;background:var(--blue);color:#fff;cursor:pointer}.btn:hover,button:hover{filter:brightness(.94)}button.secondary{background:#e9eef7;color:#263653}button.danger{background:#b42318}button:disabled{opacity:.45;cursor:not-allowed}input,select{font:inherit;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;max-width:100%;background:white;color:var(--ink)}label{display:block;font-weight:700;font-size:.9rem;margin:6px 0 4px}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:12px 0}.controls>div{min-width:120px}.status{padding:10px 12px;background:#f0f7f4;color:#145b45;border-radius:9px;min-height:42px;margin-top:10px}.pillrow{display:flex;flex-wrap:wrap;gap:7px}.pill{background:#edf2fa;border-radius:8px;padding:6px 10px;font-size:.9rem}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:520px;background:white}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}th{background:#eef3fb}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}.highlight{background:#fff7e8;border:1px solid #f2d7a8;border-radius:12px;padding:13px}.footer{text-align:center;color:var(--muted);padding:24px}.step{display:flex;gap:12px;margin:10px 0}.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue2);color:var(--blue);font-weight:800;display:grid;place-items:center}
+@media(max-width:600px){header{padding:30px 16px}main{padding:16px 12px 40px}.card{padding:14px}pre{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<div class="eyebrow">DSA • Java • Interactive lesson</div>
+<h1>Graphs, made simple.</h1>
+<p>A graph stores <strong>elements and the relationships between them</strong>. Learn the ideas with everyday examples, diagrams, Java code, and a playground where you can add, connect, update, and remove nodes and edges.</p>
+</div></header>
+<nav>
+<a href="#basics">Basics</a><a href="#terms">Terminology</a><a href="#types">Types</a><a href="#storage">Storage methods</a><a href="#playground">CRUD playground</a><a href="#java">Java examples</a><a href="#complexity">Complexity</a><a href="#uses">Use cases</a><a href="#algorithms">Algorithms</a><a href="#cheatsheet">Cheat sheet</a>
+</nav>
+<main>
+<section class="section" id="basics">
+<h2>1. What is a graph?</h2>
+<p class="lead">Think of a graph as a map of things and how those things are connected.</p>
+<div class="grid">
+<div class="card"><span class="tag">Everyday analogy</span><h3>Friends in a social network</h3>
+<svg class="diagram" viewBox="0 0 320 145" aria-label="Three people connected"><line class="edge" x1="160" y1="35" x2="75" y2="105"/><line class="edge" x1="160" y1="35" x2="245" y2="105"/><circle class="node" cx="160" cy="35" r="25"/><circle class="node" cx="75" cy="105" r="25"/><circle class="node" cx="245" cy="105" r="25"/><text class="node-text" x="160" y="35">Vishnu</text><text class="node-text" x="75" y="105">Arun</text><text class="node-text" x="245" y="105">Kumar</text></svg>
+<p><strong>Nodes (vertices):</strong> people.</p><p><strong>Edges:</strong> friendships connecting them.</p></div>
+<div class="card"><span class="tag">Why useful?</span><h3>Ask questions about connections</h3>
+<ul><li>Who is connected to Vishnu?</li><li>Can I get from A to C?</li><li>What is the shortest route?</li><li>Does a dependency create a loop?</li></ul>
+<p class="small">A graph is the stored relationship data; the picture is only one way to visualize it.</p></div>
+</div>
+<div class="callout"><strong>Definition to remember:</strong> A graph is a non-linear data structure made of vertices (nodes) and edges (connections) that represent relationships between elements.</div>
+<h3>How can it be stored in memory?</h3>
+<p>One common way is an <code>adjacency list</code>: each node keeps a list of its direct neighbours.</p>
+<pre>Vishnu → [Arun, Kumar]
+Arun   → [Vishnu]
+Kumar  → [Vishnu]</pre>
+<p>In Java, a map can connect each person's name to a list. The graph is not literally stored as a drawing; Java stores objects, references, lists, and values that describe the connections.</p>
+</section>
+
+<section class="section" id="terms">
+<h2>2. Graph terminology</h2><p class="lead">Use this diagram as a tiny road map. The terms apply to many kinds of graphs.</p>
+<div class="card">
+<svg class="diagram" viewBox="0 0 520 225" aria-label="Graph with weighted edges and a cycle">
+<line class="edge" x1="80" y1="110" x2="210" y2="55"/><line class="edge" x1="80" y1="110" x2="210" y2="170"/><line class="edge" x1="210" y1="55" x2="355" y2="110"/><line class="edge" x1="210" y1="170" x2="355" y2="110"/><line class="edge" x1="355" y1="110" x2="455" y2="110"/>
+<text class="edge-label" x="145" y="70">5 km</text><text class="edge-label" x="145" y="157">3 km</text><text class="edge-label" x="280" y="67">2 km</text><text class="edge-label" x="280" y="157">4 km</text><text class="edge-label" x="405" y="98">1 km</text>
+<circle class="node" cx="80" cy="110" r="25"/><circle class="node" cx="210" cy="55" r="25"/><circle class="node" cx="210" cy="170" r="25"/><circle class="node" cx="355" cy="110" r="25"/><circle class="node" cx="455" cy="110" r="25"/>
+<text class="node-text" x="80" y="110">A</text><text class="node-text" x="210" y="55">B</text><text class="node-text" x="210" y="170">C</text><text class="node-text" x="355" y="110">D</text><text class="node-text" x="455" y="110">E</text></svg>
+<div class="grid">
+<div><h3>Vertex / node</h3><p>One item in the graph, such as city A or a user account.</p></div>
+<div><h3>Edge</h3><p>A connection between two nodes, such as a road from A to B.</p></div>
+<div><h3>Neighbour / adjacent node</h3><p>A node directly connected to another. B and C are neighbours of A in this example.</p></div>
+<div><h3>Degree</h3><p>For an undirected graph, the number of edges touching a node. A has degree 2 here.</p></div>
+<div><h3>Path</h3><p>A sequence of connected nodes, such as A → B → D → E.</p></div>
+<div><h3>Cycle</h3><p>A path that returns to its starting node, such as A → B → D → C → A, if those edges exist.</p></div>
+<div><h3>Weight</h3><p>A value attached to an edge: distance, cost, time, or risk. The labels above represent kilometres.</p></div>
+<div><h3>Connected / disconnected</h3><p>Connected means every node can reach every other node (in an undirected graph). Disconnected means separate groups exist.</p></div>
+<div><h3>Directed edge</h3><p>A one-way relationship, drawn with an arrow, like A follows B.</p></div>
+<div><h3>In-degree / out-degree</h3><p>In a directed graph, in-degree counts arrows entering a node; out-degree counts arrows leaving it.</p></div>
+<div><h3>Adjacent / adjacency</h3><p>“Adjacent” means directly connected. An adjacency list records each node’s direct neighbours.</p></div>
+<div><h3>Component</h3><p>A maximal connected group. A disconnected graph can contain multiple components.</p></div>
+</div></div>
+</section>
+
+<section class="section" id="types">
+<h2>3. Types of graphs</h2><p class="lead">A graph can fit several types at once. For example, it can be directed, weighted, and cyclic.</p>
+<div class="grid">
+<div class="card"><h3>Undirected</h3><svg class="diagram" viewBox="0 0 260 100"><line class="edge" x1="70" y1="50" x2="190" y2="50"/><circle class="node" cx="70" cy="50" r="22"/><circle class="node" cx="190" cy="50" r="22"/><text class="node-text" x="70" y="50">A</text><text class="node-text" x="190" y="50">B</text></svg><p>Connection has no direction. If A is connected to B, the connection works both ways.</p><p class="small">Example: a mutual friendship or a two-way road.</p></div>
+<div class="card"><h3>Directed (digraph)</h3><svg class="diagram" viewBox="0 0 260 100"><defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6b7b96"/></marker></defs><line class="edge" x1="95" y1="50" x2="165" y2="50" marker-end="url(#arr1)"/><circle class="node" cx="70" cy="50" r="22"/><circle class="node" cx="190" cy="50" r="22"/><text class="node-text" x="70" y="50">A</text><text class="node-text" x="190" y="50">B</text></svg><p>Edges have arrows; A → B does not automatically mean B → A.</p><p class="small">Example: following someone on a social network.</p></div>
+<div class="card"><h3>Weighted</h3><svg class="diagram" viewBox="0 0 260 100"><line class="edge" x1="95" y1="50" x2="165" y2="50"/><rect x="112" y="35" width="36" height="22" rx="7" fill="#fff" stroke="#dbe3ef"/><text class="edge-label" x="130" y="50">5 km</text><circle class="node" cx="70" cy="50" r="22"/><circle class="node" cx="190" cy="50" r="22"/><text class="node-text" x="70" y="50">A</text><text class="node-text" x="190" y="50">B</text></svg><p>Each edge has a value, such as distance, price, or travel time.</p><p class="small">Example: route planning.</p></div>
+<div class="card"><h3>Unweighted</h3><svg class="diagram" viewBox="0 0 260 100"><line class="edge" x1="95" y1="50" x2="165" y2="50"/><circle class="node" cx="70" cy="50" r="22"/><circle class="node" cx="190" cy="50" r="22"/><text class="node-text" x="70" y="50">A</text><text class="node-text" x="190" y="50">B</text></svg><p>Edges are treated as connections without a numerical cost.</p><p class="small">Example: whether two accounts are friends.</p></div>
+<div class="card"><h3>Cyclic</h3><svg class="diagram" viewBox="0 0 260 125"><line class="edge" x1="70" y1="80" x2="130" y2="28"/><line class="edge" x1="130" y1="28" x2="190" y2="80"/><line class="edge" x1="190" y1="80" x2="70" y2="80"/><circle class="node" cx="70" cy="80" r="20"/><circle class="node" cx="130" cy="28" r="20"/><circle class="node" cx="190" cy="80" r="20"/><text class="node-text" x="70" y="80">A</text><text class="node-text" x="130" y="28">B</text><text class="node-text" x="190" y="80">C</text></svg><p>Contains a cycle: you can follow edges and return to the starting node.</p><p class="small">Example: a dependency loop or a circular road route.</p></div>
+<div class="card"><h3>Acyclic</h3><svg class="diagram" viewBox="0 0 260 125"><line class="edge" x1="130" y1="32" x2="80" y2="85"/><line class="edge" x1="130" y1="32" x2="180" y2="85"/><circle class="node" cx="130" cy="32" r="20"/><circle class="node" cx="80" cy="85" r="20"/><circle class="node" cx="180" cy="85" r="20"/><text class="node-text" x="130" y="32">A</text><text class="node-text" x="80" y="85">B</text><text class="node-text" x="180" y="85">C</text></svg><p>Contains no cycles.</p><p class="small">Example: a simple hierarchy. (A tree is a special kind of undirected acyclic connected graph.)</p></div>
+<div class="card"><h3>Tree</h3><svg class="diagram" viewBox="0 0 260 125"><line class="edge" x1="130" y1="30" x2="80" y2="75"/><line class="edge" x1="130" y1="30" x2="180" y2="75"/><line class="edge" x1="80" y1="75" x2="55" y2="108"/><line class="edge" x1="80" y1="75" x2="105" y2="108"/><circle class="node" cx="130" cy="30" r="18"/><circle class="node" cx="80" cy="75" r="18"/><circle class="node" cx="180" cy="75" r="18"/><circle class="node" cx="55" cy="108" r="14"/><circle class="node" cx="105" cy="108" r="14"/><text class="node-text" x="130" y="30">A</text><text class="node-text" x="80" y="75">B</text><text class="node-text" x="180" y="75">C</text><text class="node-text" x="55" y="108">D</text><text class="node-text" x="105" y="108">E</text></svg><p>Connected and has no cycles. There is exactly one simple path between any two nodes.</p><p class="small">Example: file/folder hierarchy.</p></div>
+<div class="card"><h3>DAG (Directed Acyclic Graph)</h3><svg class="diagram" viewBox="0 0 260 125"><defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6b7b96"/></marker></defs><line class="edge" x1="130" y1="32" x2="80" y2="82" marker-end="url(#arr2)"/><line class="edge" x1="130" y1="32" x2="180" y2="82" marker-end="url(#arr2)"/><circle class="node" cx="130" cy="30" r="18"/><circle class="node" cx="80" cy="85" r="18"/><circle class="node" cx="180" cy="85" r="18"/><text class="node-text" x="130" y="30">A</text><text class="node-text" x="80" y="85">B</text><text class="node-text" x="180" y="85">C</text></svg><p>A directed graph with no directed cycle.</p><p class="small">Example: task order, build dependencies, workflow steps.</p></div>
+<div class="card"><h3>Complete graph</h3><svg class="diagram" viewBox="0 0 260 125"><line class="edge" x1="65" y1="90" x2="130" y2="25"/><line class="edge" x1="130" y1="25" x2="195" y2="90"/><line class="edge" x1="65" y1="90" x2="195" y2="90"/><circle class="node" cx="65" cy="90" r="20"/><circle class="node" cx="130" cy="25" r="20"/><circle class="node" cx="195" cy="90" r="20"/><text class="node-text" x="65" y="90">A</text><text class="node-text" x="130" y="25">B</text><text class="node-text" x="195" y="90">C</text></svg><p>Every pair of distinct nodes is connected by an edge.</p><p class="small">Useful as a model of all-to-all connections.</p></div>
+<div class="card"><h3>Bipartite graph</h3><svg class="diagram" viewBox="0 0 260 130"><line class="edge" x1="65" y1="35" x2="190" y2="35"/><line class="edge" x1="65" y1="35" x2="190" y2="95"/><line class="edge" x1="65" y1="95" x2="190" y2="95"/><circle class="node" cx="65" cy="35" r="20"/><circle class="node" cx="65" cy="95" r="20"/><circle class="node" cx="190" cy="35" r="20"/><circle class="node" cx="190" cy="95" r="20"/><text class="node-text" x="65" y="35">S1</text><text class="node-text" x="65" y="95">S2</text><text class="node-text" x="190" y="35">Java</text><text class="node-text" x="190" y="95">SQL</text></svg><p>Nodes split into two groups; edges only connect nodes from opposite groups.</p><p class="small">Example: students ↔ courses or workers ↔ jobs.</p></div>
+<div class="card"><h3>Disconnected graph</h3><svg class="diagram" viewBox="0 0 260 100"><line class="edge" x1="60" y1="50" x2="100" y2="50"/><line class="edge" x1="170" y1="50" x2="210" y2="50"/><circle class="node" cx="60" cy="50" r="18"/><circle class="node" cx="100" cy="50" r="18"/><circle class="node" cx="170" cy="50" r="18"/><circle class="node" cx="210" cy="50" r="18"/><text class="node-text" x="60" y="50">A</text><text class="node-text" x="100" y="50">B</text><text class="node-text" x="170" y="50">C</text><text class="node-text" x="210" y="50">D</text></svg><p>At least one node cannot reach some other node; the graph has separate components.</p></div>
+<div class="card"><h3>Multigraph / self-loop</h3><p>A <strong>multigraph</strong> can have multiple edges between the same pair of nodes. A <strong>self-loop</strong> is an edge from a node back to itself.</p><p class="small">These are useful in some transport, relationship, and network models. Whether they are allowed depends on the graph definition.</p></div>
+</div>
+</section>
+
+<section class="section" id="storage">
+<h2>4. Ways to create and store a graph</h2>
+<p class="lead">Choose the representation based on what your program needs. The same graph can be stored in different ways.</p>
+<div class="two">
+<div class="card"><h3>Method A — Map + List (names)</h3><p>Best when nodes have meaningful labels, like names or cities.</p><pre>Map&lt;String, List&lt;String&gt;&gt; graph = new HashMap&lt;&gt;();
+graph.put("A", new ArrayList&lt;&gt;());
+graph.put("B", new ArrayList&lt;&gt;());
+
+graph.get("A").add("B");
+graph.get("B").add("A"); // undirected</pre><div class="callout">Read it as: “Find A’s neighbour list, then add B to it.” For an undirected edge, add both directions.</div></div>
+<div class="card"><h3>Method B — List of Lists (integer IDs)</h3><p>Common in DSA interview questions when nodes are numbered 0, 1, 2…</p><pre>List&lt;List&lt;Integer&gt;&gt; graph = new ArrayList&lt;&gt;();
+for (int i = 0; i &lt; 3; i++) {
+    graph.add(new ArrayList&lt;&gt;());
+}
+graph.get(0).add(1);
+graph.get(1).add(0); // 0 -- 1</pre><p><code>graph.get(0)</code> returns the neighbours of node 0.</p></div>
+<div class="card"><h3>Method C — Adjacency matrix</h3><p>A 2D array: <code>matrix[a][b] = 1</code> means an edge exists.</p><pre>int[][] matrix = new int[3][3];
+matrix[0][1] = 1;
+matrix[1][0] = 1; // undirected
+
+//      0  1  2
+// 0    0  1  0
+// 1    1  0  0
+// 2    0  0  0</pre><p>For a weighted graph, store the weight instead of 1 (and choose a clear “no edge” value).</p></div>
+<div class="card"><h3>Method D — Custom Node class</h3><p>Useful when each node needs extra fields or behaviour.</p><pre>class Node {
+    String name;
+    List&lt;Node&gt; neighbours = new ArrayList&lt;&gt;();
+
+    Node(String name) {
+        this.name = name;
+    }
+}
+Node a = new Node("A");
+Node b = new Node("B");
+a.neighbours.add(b);</pre><p>For an undirected connection, also add <code>a</code> to <code>b.neighbours</code>.</p></div>
+</div>
+<h3>How the adjacency list changes</h3>
+<div class="card">
+<div class="controls"><div><label for="storageAction">Action</label><select id="storageAction"><option value="edge">Add edge A–B</option><option value="remove">Remove edge A–B</option><option value="reset">Reset example</option></select></div><button id="storageApply">Animate change</button></div>
+<svg class="diagram" id="storageSvg" viewBox="0 0 360 140"><line class="edge" id="storageEdge" x1="115" y1="65" x2="245" y2="65"/><circle class="node" cx="90" cy="65" r="25"/><circle class="node" cx="270" cy="65" r="25"/><text class="node-text" x="90" y="65">A</text><text class="node-text" x="270" y="65">B</text></svg>
+<pre id="storageText">A → [B]
+B → [A]</pre><div class="status" id="storageStatus">An edge is present. The list records both directions for an undirected graph.</div>
+</div>
+</section>
+
+<section class="section" id="playground">
+<h2>5. Interactive graph CRUD playground</h2>
+<p class="lead">CRUD means Create, Read, Update, Delete. Try it yourself. This small playground uses an undirected weighted graph and updates the drawing and adjacency list.</p>
+<div class="card">
+<div class="controls">
+<div><label for="nodeName">Node name</label><input id="nodeName" maxlength="12" placeholder="e.g. D"></div><button id="addNode">Create node</button>
+</div>
+<div class="controls">
+<div><label for="fromNode">From</label><select id="fromNode"></select></div><div><label for="toNode">To</label><select id="toNode"></select></div><div><label for="weight">Weight / cost</label><input id="weight" type="number" min="0" value="5" style="width:110px"></div><button id="addEdge">Create / update edge</button><button id="deleteEdge" class="secondary">Delete edge</button>
+</div>
+<div class="controls">
+<div><label for="renameFrom">Rename node</label><select id="renameFrom"></select></div><div><label for="renameTo">New name</label><input id="renameTo" maxlength="12" placeholder="e.g. Shop"></div><button id="renameNode" class="secondary">Update node</button><button id="deleteNode" class="danger">Delete node</button>
+</div>
+<svg class="diagram" id="playSvg" viewBox="0 0 700 330" role="img" aria-label="Interactive graph visualization"></svg>
+<div class="two"><div><h3>Stored adjacency list</h3><pre id="adjacencyOutput"></pre></div><div><h3>Activity / read result</h3><div class="status" id="playStatus" aria-live="polite">Ready. Select two nodes and create an edge.</div><div class="controls"><div><label for="readNode">Find neighbours of</label><select id="readNode"></select></div><button id="readNeighbours" class="secondary">Read neighbours</button></div><div id="neighbourOutput" class="pillrow"></div></div></div>
+<p class="small">Tip: deleting a node also deletes all edges connected to it. Updating an existing edge changes its weight instead of creating a duplicate.</p>
+</div>
+</section>
+
+<section class="section" id="java">
+<h2>6. Java examples</h2>
+<div class="two">
+<div class="card"><h3>Undirected graph using adjacency list</h3><pre>import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Map&lt;String, List&lt;String&gt;&gt; graph = new HashMap&lt;&gt;();
+
+        graph.put("Vishnu", new ArrayList&lt;&gt;());
+        graph.put("Arun", new ArrayList&lt;&gt;());
+        graph.put("Kumar", new ArrayList&lt;&gt;());
+
+        graph.get("Vishnu").add("Arun");
+        graph.get("Arun").add("Vishnu");
+
+        graph.get("Vishnu").add("Kumar");
+        graph.get("Kumar").add("Vishnu");
+
+        System.out.println(graph.get("Vishnu"));
+        // [Arun, Kumar]
+    }
+}</pre><p>Use <code>ArrayList</code> when you want to add/remove neighbours. <code>HashMap</code> maps each node label to its list.</p></div>
+<div class="card"><h3>Weighted edge class</h3><pre>class Edge {
+    String destination;
+    int weight;
+
+    Edge(String destination, int weight) {
+        this.destination = destination;
+        this.weight = weight;
+    }
+}
+
+Map&lt;String, List&lt;Edge&gt;&gt; graph = new HashMap&lt;&gt;();
+graph.put("Home", new ArrayList&lt;&gt;());
+graph.put("Shop", new ArrayList&lt;&gt;());
+
+graph.get("Home").add(new Edge("Shop", 5));
+// Home → Shop costs 5 units</pre><p>Use an edge object when a connection needs extra information, such as distance or delivery cost.</p></div>
+</div>
+<div class="callout"><strong>Directed vs undirected code:</strong> For a directed edge A → B, add only B to A’s neighbour list. For an undirected edge A — B, add B to A’s list <em>and</em> A to B’s list.</div>
+</section>
+
+<section class="section" id="complexity">
+<h2>7. Time and space complexity</h2><p class="lead">Let V = number of vertices (nodes), and E = number of edges (connections).</p>
+<div class="card table-wrap"><table><thead><tr><th>Operation</th><th>Adjacency list</th><th>Adjacency matrix</th></tr></thead><tbody>
+<tr><td>Space to store graph</td><td>O(V + E)</td><td>O(V²)</td></tr>
+<tr><td>Check whether edge A–B exists</td><td>O(degree(A)) in a list</td><td>O(1)</td></tr>
+<tr><td>List all neighbours of A</td><td>O(degree(A))</td><td>O(V)</td></tr>
+<tr><td>Add an edge</td><td>Usually O(1) per list append</td><td>O(1)</td></tr>
+<tr><td>Remove an edge</td><td>O(degree(A)) to find/remove it</td><td>O(1)</td></tr>
+</tbody></table><p class="small">These are typical costs. Exact behaviour depends on implementation; for example, a hash-based neighbour set changes edge lookup performance.</p></div>
+<div class="callout">Rule of thumb: adjacency lists are usually a good default for sparse graphs (few edges). Matrices are useful for dense graphs or when checking an edge must be very fast.</div>
+</section>
+
+<section class="section" id="algorithms">
+<h2>8. What can graph algorithms do?</h2>
+<div class="grid">
+<div class="card"><h3>BFS — Breadth-First Search</h3><p>Explores neighbours level by level. In an unweighted graph, it can find a path with the fewest edges.</p><p class="small">Analogy: explore all stops one step away before stops two steps away.</p><button class="secondary" id="runBfs">Animate BFS</button></div>
+<div class="card"><h3>DFS — Depth-First Search</h3><p>Follows one branch deeply, then backtracks. Useful for reachability, components, and cycle detection.</p><p class="small">Analogy: explore one corridor fully before trying another.</p><button class="secondary" id="runDfs">Animate DFS</button></div>
+<div class="card"><h3>Dijkstra’s algorithm</h3><p>Finds shortest paths by total weight when edge weights are non-negative.</p><p class="small">Analogy: choose a route with the lowest total distance or cost, not simply the fewest roads.</p></div>
+<div class="card"><h3>Topological sort</h3><p>Orders tasks so prerequisites appear before tasks that depend on them. It applies to a DAG.</p><p class="small">Analogy: install prerequisites before running a build.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Traversal animation</h3><p class="small">The animation uses the built-in example graph. It highlights nodes in visit order.</p><svg class="diagram" id="algoSvg" viewBox="0 0 520 200"><line class="edge" x1="260" y1="35" x2="150" y2="100"/><line class="edge" x1="260" y1="35" x2="370" y2="100"/><line class="edge" x1="150" y1="100" x2="100" y2="165"/><line class="edge" x1="150" y1="100" x2="205" y2="165"/><line class="edge" x1="370" y1="100" x2="420" y2="165"/><circle class="node" id="algoA" cx="260" cy="35" r="23"/><circle class="node" id="algoB" cx="150" cy="100" r="23"/><circle class="node" id="algoC" cx="370" cy="100" r="23"/><circle class="node" id="algoD" cx="100" cy="165" r="20"/><circle class="node" id="algoE" cx="205" cy="165" r="20"/><circle class="node" id="algoF" cx="420" cy="165" r="20"/><text class="node-text" x="260" y="35">A</text><text class="node-text" x="150" y="100">B</text><text class="node-text" x="370" y="100">C</text><text class="node-text" x="100" y="165">D</text><text class="node-text" x="205" y="165">E</text><text class="node-text" x="420" y="165">F</text></svg><div class="status" id="algoStatus">Choose BFS or DFS to see a sample visit order.</div></div>
+</section>
+
+<section class="section" id="uses">
+<h2>9. Real-world use cases</h2>
+<p class="lead">Graphs are useful whenever the relationships between things matter—not just the things themselves.</p>
+<div class="grid">
+<div class="card"><h3>Maps & navigation</h3><p><strong>Nodes:</strong> places or intersections. <strong>Edges:</strong> roads. <strong>Weights:</strong> distance, time, tolls.</p><p class="small">Find a route or a shortest/fastest path.</p></div>
+<div class="card"><h3>Social networks</h3><p><strong>Nodes:</strong> people. <strong>Edges:</strong> friendship, follows, blocks, messages.</p><p class="small">Find mutual friends, communities, or recommendation candidates.</p></div>
+<div class="card"><h3>Food & parcel delivery</h3><p><strong>Nodes:</strong> restaurants, hubs, customers. <strong>Edges:</strong> possible routes. <strong>Weights:</strong> travel time or cost.</p><p class="small">Route planning and dispatch.</p></div>
+<div class="card"><h3>Internet & computer networks</h3><p><strong>Nodes:</strong> routers, servers, devices. <strong>Edges:</strong> network links.</p><p class="small">Routing, resilience, and identifying network bottlenecks.</p></div>
+<div class="card"><h3>Software dependencies</h3><p><strong>Nodes:</strong> packages, modules, tasks. <strong>Edges:</strong> “depends on”.</p><p class="small">Build order, dependency analysis, and detecting circular dependencies.</p></div>
+<div class="card"><h3>AI knowledge graphs</h3><p><strong>Nodes:</strong> people, places, concepts, events. <strong>Edges:</strong> named relationships like “works at” or “located in”.</p><p class="small">Connect facts and support multi-hop questions; can complement retrieval-augmented generation (RAG).</p></div>
+<div class="card"><h3>Recommendations</h3><p><strong>Nodes:</strong> users, products, movies, artists. <strong>Edges:</strong> bought, watched, liked, similar to.</p><p class="small">Recommend items based on patterns of connected users and products.</p></div>
+<div class="card"><h3>Fraud detection</h3><p><strong>Nodes:</strong> accounts, devices, cards, phone numbers. <strong>Edges:</strong> shared device, transfers, common contact details.</p><p class="small">Reveal suspicious groups and transaction patterns that may be hard to see one record at a time.</p></div>
+<div class="card"><h3>Banking & payment flows</h3><p><strong>Nodes:</strong> accounts or institutions. <strong>Edges:</strong> transfers and obligations.</p><p class="small">Trace funds and understand payment networks.</p></div>
+<div class="card"><h3>Project planning</h3><p><strong>Nodes:</strong> tasks. <strong>Edges:</strong> prerequisite relationships.</p><p class="small">Order tasks, identify critical dependencies, and prevent work from starting too early.</p></div>
+<div class="card"><h3>Biology & healthcare research</h3><p><strong>Nodes:</strong> genes, proteins, symptoms, conditions. <strong>Edges:</strong> interactions or documented associations.</p><p class="small">Study interaction networks and related findings; edges do not automatically prove causation.</p></div>
+<div class="card"><h3>Travel, flights & public transport</h3><p><strong>Nodes:</strong> airports or stations. <strong>Edges:</strong> flights or routes. <strong>Weights:</strong> duration, fare, transfers.</p><p class="small">Compare possible journeys.</p></div>
+<div class="card"><h3>Databases & data lineage</h3><p><strong>Nodes:</strong> tables, jobs, datasets, services. <strong>Edges:</strong> reads from, writes to, calls.</p><p class="small">Trace where data came from and what may be affected by a change.</p></div>
+<div class="card"><h3>Web pages & search</h3><p><strong>Nodes:</strong> web pages. <strong>Edges:</strong> hyperlinks.</p><p class="small">Analyse link structure and how pages are connected.</p></div>
+<div class="card"><h3>Compilers & workflows</h3><p><strong>Nodes:</strong> operations or stages. <strong>Edges:</strong> execution dependencies or data flow.</p><p class="small">Schedule work and reason about processing order.</p></div>
+<div class="card"><h3>Electricity & utility grids</h3><p><strong>Nodes:</strong> substations or junctions. <strong>Edges:</strong> power lines or pipes.</p><p class="small">Model connectivity, plan maintenance, and analyse network failures.</p></div>
+</div>
+</section>
+
+<section class="section" id="cheatsheet">
+<h2>10. Quick revision cheat sheet</h2>
+<div class="grid">
+<div class="card"><h3>Core formula</h3><p><strong>Graph = vertices + edges</strong></p><p>Vertices are the things. Edges are the relationships.</p></div>
+<div class="card"><h3>When should I use one?</h3><ul><li>Things connect to other things.</li><li>Relationships need to be stored.</li><li>You need to explore paths, groups, cycles, or dependencies.</li></ul></div>
+<div class="card"><h3>Which storage method?</h3><ul><li><strong>Map + List:</strong> named nodes.</li><li><strong>List of Lists:</strong> numbered nodes; common in DSA.</li><li><strong>Matrix:</strong> fast edge lookup, uses O(V²) space.</li><li><strong>Custom Node:</strong> extra data per node.</li></ul></div>
+<div class="card"><h3>Questions graph algorithms answer</h3><ul><li>Can I reach this node?</li><li>What is the shortest path?</li><li>Are there cycles?</li><li>Which tasks depend on others?</li><li>How many separate groups exist?</li></ul></div>
+</div>
+<div class="highlight" style="margin-top:16px"><strong>Keep this mental model:</strong> nodes are places, edges are roads, the adjacency list is a notebook of direct roads for every place, and a graph algorithm is a method for answering questions about those roads.</div>
+</section>
+<div class="footer">Built as a self-contained learning page • Works offline in a modern browser • No external libraries</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const storageEdge = $('storageEdge');
+$('storageApply').addEventListener('click', () => {
+  const action = $('storageAction').value;
+  const present = action === 'edge';
+  storageEdge.style.opacity = present ? '1' : '0';
+  storageEdge.style.strokeDasharray = present ? 'none' : '5 6';
+  $('storageText').textContent = present ? 'A → [B]\\nB → [A]' : 'A → []\\nB → []';
+  $('storageStatus').textContent = action === 'reset' ? 'Example reset: no edge is present.' : present ? 'Edge A–B added. Because this is undirected, both neighbour lists are updated.' : 'Edge A–B removed from both neighbour lists.';
+  if(action==='reset'){storageEdge.style.opacity='0';$('storageText').textContent='A → []\\nB → []';}
+});
+
+let nodes = ['A','B','C'];
+let edges = new Map();
+function edgeKey(a,b){return [a,b].sort().join('|')}
+function setEdge(a,b,w){edges.set(edgeKey(a,b),{a:[a,b].sort()[0],b:[a,b].sort()[1],w:Number(w)});}
+function getEdge(a,b){return edges.get(edgeKey(a,b))}
+function removeEdge(a,b){edges.delete(edgeKey(a,b))}
+setEdge('A','B',5);setEdge('A','C',3);
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function adjacency(){
+  const out={};nodes.forEach(n=>out[n]=[]);
+  for(const e of edges.values()){if(out[e.a]&&out[e.b]){out[e.a].push(`${e.b} (${e.w})`);out[e.b].push(`${e.a} (${e.w})`)}}
+  return out;
+}
+function refreshSelects(){
+  ['fromNode','toNode','renameFrom','readNode'].forEach(id=>{
+    const sel=$(id),old=sel.value;sel.innerHTML='';
+    nodes.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)});
+    if(nodes.includes(old))sel.value=old;
+  });
+  $('toNode').value=nodes.find(n=>n!==$('fromNode').value)||nodes[0]||'';
+}
+function renderGraph(){
+  const svg=$('playSvg'),W=700,H=330;
+  if(nodes.length===0){svg.innerHTML='<text x="350" y="165" text-anchor="middle" fill="#5b667a" font-size="16">No nodes yet. Create one above.</text>';$('adjacencyOutput').textContent='(empty graph)';refreshSelects();return}
+  const pos={};const cx=W/2,cy=H/2,rx=Math.min(250,Math.max(70,40+nodes.length*18)),ry=Math.min(115,Math.max(50,25+nodes.length*8));
+  nodes.forEach((n,i)=>{const angle=-Math.PI/2+2*Math.PI*i/nodes.length;pos[n]={x:cx+rx*Math.cos(angle),y:cy+ry*Math.sin(angle)}});
+  let s='';
+  for(const e of edges.values()){
+    if(!pos[e.a]||!pos[e.b])continue;const p=pos[e.a],q=pos[e.b],mx=(p.x+q.x)/2,my=(p.y+q.y)/2;
+    s+=`<line class="edge" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"/><rect x="${mx-18}" y="${my-12}" width="36" height="20" rx="6" fill="white" stroke="#dbe3ef"/><text class="edge-label" x="${mx}" y="${my+2}">${e.w}</text>`;
+  }
+  nodes.forEach(n=>{const p=pos[n];s+=`<circle class="node" cx="${p.x}" cy="${p.y}" r="25"/><text class="node-text" x="${p.x}" y="${p.y}">${escapeText(n.length>7?n.slice(0,7):n)}</text>`});
+  svg.innerHTML=s;
+  const adj=adjacency();$('adjacencyOutput').textContent=nodes.map(n=>`${n} → [${adj[n].join(', ')}]`).join('\n');
+  refreshSelects();
+}
+function status(msg){$('playStatus').textContent=msg}
+$('addNode').addEventListener('click',()=>{
+  const name=$('nodeName').value.trim();
+  if(!name){status('Enter a node name first.');return}
+  if(nodes.includes(name)){status(`Node "${name}" already exists. Choose a different name.`);return}
+  if(nodes.length>=18){status('This visual playground is limited to 18 nodes to keep the drawing readable.');return}
+  nodes.push(name);$('nodeName').value='';renderGraph();status(`Created node ${name}. It currently has no connections.`);
+});
+$('addEdge').addEventListener('click',()=>{
+  const a=$('fromNode').value,b=$('toNode').value,w=Number($('weight').value);
+  if(!a||!b){status('Create at least two nodes first.');return}
+  if(a===b){status('Choose two different nodes for this example. Self-loops are not enabled in this playground.');return}
+  if(!Number.isFinite(w)||w<0){status('Enter a non-negative numeric weight.');return}
+  const existed=!!getEdge(a,b);setEdge(a,b,w);renderGraph();status(existed?`Updated edge ${a}–${b} to weight ${w}.`:`Created edge ${a}–${b} with weight ${w}.`);
+});
+$('deleteEdge').addEventListener('click',()=>{
+  const a=$('fromNode').value,b=$('toNode').value;
+  if(!a||!b||a===b){status('Choose two different nodes.');return}
+  if(!getEdge(a,b)){status(`There is no edge between ${a} and ${b}.`);return}
+  removeEdge(a,b);renderGraph();status(`Deleted edge ${a}–${b}. Both adjacency entries are gone.`);
+});
+$('renameNode').addEventListener('click',()=>{
+  const old=$('renameFrom').value,name=$('renameTo').value.trim();
+  if(!old){status('Create a node first.');return}
+  if(!name){status('Enter a new node name.');return}
+  if(nodes.includes(name)){status('That node name already exists.');return}
+  nodes=nodes.map(n=>n===old?name:n);
+  const oldEdges=[...edges.values()];edges=new Map();
+  oldEdges.forEach(e=>{const a=e.a===old?name:e.a,b=e.b===old?name:e.b;setEdge(a,b,e.w)});
+  $('renameTo').value='';renderGraph();status(`Updated node name from ${old} to ${name}. Its connections were preserved.`);
+});
+$('deleteNode').addEventListener('click',()=>{
+  const n=$('renameFrom').value;if(!n){status('Create a node first.');return}
+  nodes=nodes.filter(x=>x!==n);for(const [k,e] of edges){if(e.a===n||e.b===n)edges.delete(k)}
+  renderGraph();status(`Deleted node ${n} and all edges attached to it.`);
+});
+$('readNeighbours').addEventListener('click',()=>{
+  const n=$('readNode').value;if(!n){$('neighbourOutput').innerHTML='';status('There are no nodes to inspect.');return}
+  const adj=adjacency()[n]||[];$('neighbourOutput').innerHTML=adj.length?adj.map(x=>`<span class="pill">${escapeText(x)}</span>`).join(''):'<span class="pill">No neighbours</span>';
+  status(`Read operation: ${n} has ${adj.length} direct neighbour(s).`);
+});
+$('fromNode').addEventListener('change',()=>{if($('toNode').value===$('fromNode').value)$('toNode').value=nodes.find(n=>n!==$('fromNode').value)||''});
+renderGraph();
+
+const traversalAdj={A:['B','C'],B:['A','D','E'],C:['A','F'],D:['B'],E:['B'],F:['C']};
+const traversalOrder=mode=>{
+  const seen=new Set(),order=[];
+  function visit(n){seen.add(n);order.push(n);const next=traversalAdj[n]||[];if(mode==='BFS'){for(const x of next)if(!seen.has(x)){seen.add(x);order.push(x);queue.push(x)}}else{for(const x of next)if(!seen.has(x))visit(x)}}
+  const queue=[];
+  if(mode==='BFS'){seen.add('A');order.push('A');queue.push('A');while(queue.length){const n=queue.shift();for(const x of traversalAdj[n])if(!seen.has(x)){seen.add(x);order.push(x);queue.push(x)}}}
+  else visit('A');
+  return order;
+};
+let animationToken=0;
+function runTraversal(mode){
+  animationToken++;const token=animationToken,order=traversalOrder(mode);
+  const map={A:'algoA',B:'algoB',C:'algoC',D:'algoD',E:'algoE',F:'algoF'};
+  Object.values(map).forEach(id=>{const c=$(id);c.setAttribute('fill','#e8efff');c.setAttribute('stroke','#2859c5')});
+  $('algoStatus').textContent=`${mode} order: ${order.join(' → ')}. Watching nodes highlight…`;
+  order.forEach((n,i)=>setTimeout(()=>{if(token!==animationToken)return;const c=$(map[n]);c.setAttribute('fill','#b7f0d4');c.setAttribute('stroke','#087f5b');$('algoStatus').textContent=`${mode}: visited ${n} (${i+1} of ${order.length}). Order so far: ${order.slice(0,i+1).join(' → ')}`;if(i===order.length-1)$('algoStatus').textContent=`Finished ${mode}. Visit order: ${order.join(' → ')}`},i*650));
+}
+$('runBfs').addEventListener('click',()=>runTraversal('BFS'));
+$('runDfs').addEventListener('click',()=>runTraversal('DFS'));
+</script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Programming in Java — Beginner Masterclass</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#5c667a;--line:#dfe5ef;--blue:#3157c8;--blue-soft:#e9efff;--green:#16784c;--green-soft:#e2f5e9;--orange:#a45a08;--orange-soft:#fff0d9;--red:#b42332;--red-soft:#ffe8eb;--code:#111827;--shadow:0 8px 24px rgba(28,45,80,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#182b67,#3157c8 60%,#5c82e8);color:#fff;padding:48px 22px 42px}
+.hero{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:800;opacity:.85}.hero h1{font-size:clamp(2rem,5vw,3.45rem);line-height:1.08;margin:.6rem 0 1rem}.hero p{max-width:780px;font-size:1.12rem;color:#edf1ff}.hero-pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff55;background:#ffffff16;padding:6px 12px;border-radius:999px;font-size:.88rem}
+.layout{max-width:1120px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px}.sidebar{align-self:start;position:sticky;top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.sidebar h3{font-size:.95rem;margin:0 0 8px}.sidebar a{display:block;text-decoration:none;color:var(--muted);padding:7px 9px;border-radius:8px;font-size:.91rem}.sidebar a:hover{background:var(--blue-soft);color:var(--blue)}main{min-width:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:clamp(18px,3vw,30px);margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:20px}.card h2{margin:0 0 14px;font-size:1.65rem;line-height:1.25}.card h3{margin:22px 0 8px;font-size:1.15rem}.lead{font-size:1.08rem;color:#303d56}.muted,small,.caption{color:var(--muted)}.callout{padding:14px 16px;border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:9px;margin:14px 0}.good{border-color:var(--green);background:var(--green-soft)}.warn{border-color:var(--orange);background:var(--orange-soft)}.bad{border-color:var(--red);background:var(--red-soft)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.mini h3{margin:0 0 5px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.94rem;margin:12px 0}th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f3fa;font-weight:750}tr:last-child td{border-bottom:0}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}code{background:#eef1f7;padding:2px 5px;border-radius:5px;font-size:.92em}pre{margin:0;background:var(--code);color:#e6edf3;padding:18px;overflow:auto;border-radius:12px;font-size:.88rem;line-height:1.58;tab-size:4}.codehead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:15px 0 8px}.codehead strong{font-size:.98rem}.copy{border:1px solid #b9c5df;background:#fff;color:#2447a9;border-radius:8px;padding:7px 11px;cursor:pointer;font-weight:700}.copy:hover{background:var(--blue-soft)}.codebox{position:relative}.copy-status{font-size:.82rem;color:var(--green);min-height:1.2em}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.step{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfcff}.step b{display:block;color:var(--blue);margin-bottom:4px}.state-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.cell{min-width:62px;padding:9px 8px;border:1px solid var(--line);border-radius:9px;text-align:center;background:#f2f4f9}.cell.active{border:2px solid var(--blue);background:var(--blue-soft)}.cell.done{background:var(--green-soft);border-color:#8ec9a5}.cell small{display:block;font-size:.72rem}.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}.btn{border:0;background:var(--blue);color:white;padding:9px 14px;border-radius:9px;font-weight:750;cursor:pointer}.btn.secondary{background:#e9edf5;color:#26344d}.btn:disabled{opacity:.45;cursor:not-allowed}.status{background:#f7f9fd;border:1px solid var(--line);padding:12px;border-radius:10px;min-height:60px}.tree{display:flex;flex-direction:column;align-items:center;gap:9px;margin:18px 0}.node{border:2px solid #9eb0e6;background:var(--blue-soft);border-radius:10px;padding:8px 15px;font-weight:800;min-width:100px;text-align:center}.branches{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(100%,470px)}.branch{display:flex;flex-direction:column;align-items:center;gap:8px}.arrow{color:#8090b1;font-size:1.4rem;line-height:1}.note{font-size:.88rem;color:var(--muted)}.quiz{border:1px solid var(--line);padding:16px;border-radius:12px;margin:14px 0}.quiz label{display:block;padding:7px 0;cursor:pointer}.answer{display:none;margin-top:10px;padding:12px;background:var(--green-soft);border-radius:8px}.answer.show{display:block}.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#edf0f7;color:#3c4962;font-size:.78rem;font-weight:750}.footer{max-width:1120px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:.9rem}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.grid2{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.sidebar nav{grid-template-columns:1fr}.branches{gap:7px}.node{min-width:78px;padding:7px}.card{padding:17px}pre{font-size:.8rem;padding:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="eyebrow">Java • DSA • Beginner guide</div>
+    <h1>Dynamic Programming<br>from the ground up</h1>
+    <p>Understand DP using food and everyday examples, follow method arguments and loop iterations, watch the tables fill in, and copy complete Java programs to run yourself.</p>
+    <div class="hero-pills"><span class="pill">Memoization</span><span class="pill">Tabulation</span><span class="pill">Step-by-step traces</span><span class="pill">Copy-ready Java</span></div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <h3>On this page</h3>
+  <nav>
+    <a href="#definition">1. What is DP?</a><a href="#terms">2. Key terms</a><a href="#fib">3. Fibonacci</a><a href="#stairs">4. Climbing stairs</a><a href="#mincost">5. Minimum cost</a><a href="#maxsum">6. Maximum sum</a><a href="#coins">7. Coin change</a><a href="#approach">8. Solve a DP problem</a><a href="#usecases">9. Where DP is useful</a><a href="#quiz">10. Quick quiz</a>
+  </nav>
+</aside>
+<main>
+<section class="card" id="definition">
+<h2>1. What is Dynamic Programming?</h2>
+<p class="lead"><b>Dynamic Programming (DP)</b> is a way to solve a problem by solving smaller subproblems, saving their answers, and reusing those answers instead of doing the same work again.</p>
+<div class="callout"><b>Food analogy:</b> Imagine you're preparing lunch for many people. If you've already calculated the rice needed for 5 people, save that result. When another calculation needs the same quantity, reuse it rather than calculating from scratch.</div>
+<h3>What problem does DP solve?</h3>
+<p>A plain recursive program can solve the same smaller problem many times. DP stores those smaller answers. The calculation's logic may stay the same, but the program does less repeated work.</p>
+<div class="grid2">
+  <div class="mini"><h3>Without DP</h3><p>Recalculate the same subproblem every time it appears.</p><span class="tag">Repeated work</span></div>
+  <div class="mini"><h3>With DP</h3><p>Calculate once, save the answer, and reuse it when needed.</p><span class="tag">Reuse results</span></div>
+</div>
+<div class="callout warn"><b>DP is not a Java feature.</b> It is an algorithm-design technique. You implement it using normal Java methods, arrays, loops, recursion, or maps.</div>
+</section>
+
+<section class="card" id="terms">
+<h2>2. Key terms in plain English</h2>
+<h3>Subproblem</h3><p>A smaller version of the original problem. To calculate Fibonacci number 5, we need Fibonacci numbers 4 and 3.</p>
+<h3>Overlapping subproblems</h3><p>The same smaller problem is needed repeatedly. For example, <code>fib(3)</code> appears in more than one branch of the recursive calculation of <code>fib(5)</code>.</p>
+<h3>Memoization — top-down DP</h3><p>Start with the answer you want, solve smaller problems recursively, and cache each result. Think of writing answers in a notebook as you discover them.</p>
+<h3>Tabulation — bottom-up DP</h3><p>Start with the smallest known answers and fill a table in an order that lets you calculate bigger answers from already-computed ones.</p>
+<h3>DP state</h3><p>A clear definition of what a stored value means. Example: <code>dp[i]</code> means “the number of ways to reach step <code>i</code>.”</p>
+<h3>Recurrence relation</h3><p>The rule that combines smaller answers. Example: <code>dp[i] = dp[i - 1] + dp[i - 2]</code>.</p>
+<h3>Base case</h3><p>A smallest problem whose answer is already known, so the process can stop or begin. Fibonacci uses <code>F(0) = 0</code> and <code>F(1) = 1</code>.</p>
+<div class="callout good"><b>Two common signs that DP may help:</b> overlapping subproblems, and optimal substructure — the ability to build a correct solution from solutions to smaller subproblems.</div>
+</section>
+
+<section class="card" id="fib">
+<h2>3. Fibonacci: the classic DP example</h2>
+<p>Fibonacci starts with 0 and 1. Every later number is the sum of the previous two: <code>0, 1, 1, 2, 3, 5, 8, 13...</code></p>
+<div class="callout"><b>Food analogy:</b> Each new number combines the two previous totals, like calculating a new batch total from the two previous batch counts.</div>
+<h3>Without DP: recursion repeats work</h3>
+<div class="codehead"><strong>Complete Java method</strong><button class="copy" data-copy="fibPlain">Copy code</button></div>
+<div class="codebox"><pre id="fibPlain">public class Main {
+    static int fib(int n) {
+        if (n &lt;= 1) {
+            return n;
+        }
+        return fib(n - 1) + fib(n - 2);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(fib(5)); // 5
+    }
+}</pre></div>
+<p><code>fib(5)</code> receives <code>n = 5</code>, then calls <code>fib(4)</code> and <code>fib(3)</code>. Each call has its own parameter <code>n</code>, but all calls follow the same rule. Some values get recalculated.</p>
+<div class="callout bad"><b>Complexity:</b> exponential time (often bounded as O(2ⁿ)); O(n) call-stack space. The exact growth is Θ(φⁿ), where φ is the golden ratio.</div>
+<h3>Watch a simplified recursion tree</h3>
+<div class="tree" aria-label="Fibonacci recursion tree">
+  <div class="node">fib(5)</div><div class="arrow">↙ &nbsp;&nbsp;&nbsp; ↘</div>
+  <div class="branches">
+    <div class="branch"><div class="node">fib(4)</div><div class="arrow">↙ &nbsp; ↘</div><div class="branches"><div class="branch"><div class="node">fib(3)</div></div><div class="branch"><div class="node">fib(2)</div></div></div></div>
+    <div class="branch"><div class="node">fib(3)</div><div class="note">Repeated subproblem!</div></div>
+  </div>
+</div>
+<p class="note">This is a simplified tree. Each non-base call branches into two more calls until it reaches fib(1) or fib(0).</p>
+<h3>With DP: memoization</h3>
+<div class="codehead"><strong>Complete copy-paste Java program</strong><button class="copy" data-copy="fibMemo">Copy code</button></div>
+<pre id="fibMemo">import java.util.Arrays;
+
+public class Main {
+    static int fib(int n, int[] memo) {
+        if (n &lt;= 1) {
+            return n;
+        }
+
+        // If already calculated, reuse the answer.
+        if (memo[n] != -1) {
+            return memo[n];
+        }
+
+        // Calculate once and save it.
+        memo[n] = fib(n - 1, memo) + fib(n - 2, memo);
+        return memo[n];
+    }
+
+    public static void main(String[] args) {
+        int n = 5;
+        int[] memo = new int[n + 1];
+        Arrays.fill(memo, -1);
+
+        System.out.println(fib(n, memo)); // 5
+        System.out.println(Arrays.toString(memo));
+    }
+}</pre>
+<p><b>Arguments:</b> the first call is <code>fib(5, memo)</code>. The arguments are integer <code>5</code> and a reference to the memo array. Recursive calls change <code>n</code> to 4, 3, 2, etc., but pass the same array reference, so results are shared.</p>
+<p><b>Cache check:</b> <code>memo[n] != -1</code> means that answer was already saved. The method returns it immediately without expanding the recursive calls again.</p>
+<h3>With DP: tabulation</h3>
+<div class="codehead"><strong>Complete copy-paste Java program</strong><button class="copy" data-copy="fibTab">Copy code</button></div>
+<pre id="fibTab">public class Main {
+    static int fib(int n) {
+        if (n &lt;= 1) return n;
+
+        int[] dp = new int[n + 1];
+        dp[0] = 0;
+        dp[1] = 1;
+
+        for (int i = 2; i &lt;= n; i++) {
+            dp[i] = dp[i - 1] + dp[i - 2];
+        }
+        return dp[n];
+    }
+
+    public static void main(String[] args) {
+        System.out.println(fib(5)); // 5
+    }
+}</pre>
+<h3>Animate the tabulation loop</h3>
+<p class="muted">Choose Next to see what one loop iteration does. For n = 5, the array has indexes 0 through 5.</p>
+<div class="state-row" id="fibCells"></div>
+<div class="status" id="fibStatus" aria-live="polite">Initial state: dp[0] = 0 and dp[1] = 1. The loop starts at i = 2.</div>
+<div class="controls"><button class="btn" id="fibPrev">Previous</button><button class="btn" id="fibNext">Next iteration</button><button class="btn secondary" id="fibReset">Reset</button></div>
+<div class="table-wrap"><table><thead><tr><th>i</th><th>Calculation</th><th>Saved value</th></tr></thead><tbody><tr><td>2</td><td>dp[1] + dp[0] = 1 + 0</td><td>dp[2] = 1</td></tr><tr><td>3</td><td>dp[2] + dp[1] = 1 + 1</td><td>dp[3] = 2</td></tr><tr><td>4</td><td>dp[3] + dp[2] = 2 + 1</td><td>dp[4] = 3</td></tr><tr><td>5</td><td>dp[4] + dp[3] = 3 + 2</td><td>dp[5] = 5</td></tr></tbody></table></div>
+<div class="callout good"><b>What DP changed:</b> the Fibonacci formula is the same. We added storage and a reuse rule. Memoization uses recursion plus a cache; tabulation fills the array from small indexes to large ones.</div>
+<p><b>Complexity with either DP approach:</b> O(n) time and O(n) auxiliary space.</p>
+</section>
+
+<section class="card" id="stairs">
+<h2>4. Climbing stairs: count possible ways</h2>
+<p>You can climb either 1 or 2 steps at a time. How many different ways can you reach step 4?</p>
+<div class="callout">Food analogy: count the different step-by-step routes to reach the restaurant. Each route can use 1-step and 2-step moves.</div>
+<p>For 4 steps the routes are <code>1+1+1+1</code>, <code>1+1+2</code>, <code>1+2+1</code>, <code>2+1+1</code>, and <code>2+2</code>. Answer: 5.</p>
+<h3>Without DP: recursive method</h3>
+<div class="codehead"><strong>Complete copy-paste Java program</strong><button class="copy" data-copy="stairsPlain">Copy code</button></div>
+<pre id="stairsPlain">public class Main {
+    static int climb(int n) {
+        if (n &lt;= 2) return n;
+        return climb(n - 1) + climb(n - 2);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(climb(4)); // 5
+    }
+}</pre>
+<p><code>climb(4)</code> receives <code>n = 4</code> and returns <code>climb(3) + climb(2)</code>. <code>climb(3)</code> returns <code>climb(2) + climb(1) = 2 + 1 = 3</code>. Then <code>climb(4) = 3 + 2 = 5</code>. Notice <code>climb(2)</code> was calculated twice.</p>
+<h3>With DP: tabulation</h3>
+<div class="codehead"><strong>Complete copy-paste Java program</strong><button class="copy" data-copy="stairsTab">Copy code</button></div>
+<pre id="stairsTab">public class Main {
+    static int climb(int n) {
+        if (n &lt;= 2) return n;
+
+        int[] dp = new int[n + 1];
+        dp[1] = 1;
+        dp[2] = 2;
+
+        for (int i = 3; i &lt;= n; i++) {
+            dp[i] = dp[i - 1] + dp[i - 2];
+        }
+        return dp[n];
+    }
+
+    public static void main(String[] args) {
+        System.out.println(climb(4)); // 5
+    }
+}</pre>
+<h3>Watch the iterations for n = 4</h3>
+<div class="state-row" id="stairsCells"></div>
+<div class="status" id="stairsStatus" aria-live="polite">Start with dp[1] = 1 and dp[2] = 2. The loop begins at i = 3.</div>
+<div class="controls"><button class="btn" id="stairsPrev">Previous</button><button class="btn" id="stairsNext">Next iteration</button><button class="btn secondary" id="stairsReset">Reset</button></div>
+<div class="table-wrap"><table><thead><tr><th>Iteration</th><th>i</th><th>Calculation</th><th>Saved</th></tr></thead><tbody><tr><td>1</td><td>3</td><td>dp[2] + dp[1] = 2 + 1</td><td>dp[3] = 3</td></tr><tr><td>2</td><td>4</td><td>dp[3] + dp[2] = 3 + 2</td><td>dp[4] = 5</td></tr></tbody></table></div>
+<p><b>State:</b> <code>dp[i]</code> means number of ways to reach step i. <b>Time:</b> O(n). <b>Auxiliary space:</b> O(n). This recurrence resembles Fibonacci, but its base cases differ.</p>
+</section>
+
+<section class="card" id="mincost">
+<h2>5. Minimum-cost climbing stairs</h2>
+<p>Each stair has a cost. You can start at index 0 or 1 and move up by one or two steps. Find the minimum cost to reach the top, just beyond the last stair.</p>
+<p>Example: <code>cost = {10, 15, 20}</code>. The minimum is 15: start on step 1, pay 15, and jump to the top.</p>
+<h3>Without DP: recursion</h3>
+<div class="codehead"><strong>Complete copy-paste Java program</strong><button class="copy" data-copy="minPlain">Copy code</button></div>
+<pre id="minPlain">public class Main {
+    static int minCost(int[] cost, int n) {
+        if (n &lt;= 1) return 0;
+
+        return Math.min(
+            minCost(cost, n - 1) + cost[n - 1],
+            minCost(cost, n - 2) + cost[n - 2]
+        );
+    }
+
+    public static void main(String[] args) {
+        int[] cost = {10, 15, 20};
+        System.out.println(minCost(cost, cost.length)); // 15
+    }
+}</pre>
+<p>The first call is <code>minCost(cost, 3)</code>: <code>cost</code> refers to the array and <code>n = 3</code> is the array length/top position. The method compares the cost of arriving from the previous position and from two positions back.</p>
+<h3>With DP: tabulation</h3>
+<div class="codehead"><strong>Complete copy-paste Java program</strong><button class="copy" data-copy="minTab">Copy code</button></div>
+<pre id="minTab">public class Main {
+    static int minCost(int[] cost) {
+        int n = cost.length;
+        int[] dp = new int[n + 1];
+
+        dp[0] = 0;
+        dp[1] = 0;
+
+        for (int i = 2; i &lt;= n; i++) {
+            dp[i] = Math.min(
+                dp[i - 1] + cost[i - 1],
+                dp[i - 2] + cost[i - 2]
+            );
+        }
+        return dp[n];
+    }
+
+    public static void main(String[] args) {
+        int[] cost = {10, 15, 20};
+        System.out.println(minCost(cost)); // 15
+    }
+}</pre>
+<h3>Iteration trace</h3>
+<div class="table-wrap"><table><thead><tr><th>i</th><th>Option from i−1</th><th>Option from i−2</th><th>dp[i]</th></tr></thead><tbody><tr><td>2</td><td>dp[1] + cost[1] = 0 + 15</td><td>dp[0] + cost[0] = 0 + 10</td><td>10</td></tr><tr><td>3</td><td>dp[2] + cost[2] = 10 + 20</td><td>dp[1] + cost[1] = 0 + 15</td><td>15</td></tr></tbody></table></div>
+<div class="callout good"><b>State:</b> <code>dp[i]</code> is the minimum cost to reach position i. Unlike Fibonacci, this recurrence chooses the smaller option using <code>Math.min()</code>.</div>
+<p><b>Time:</b> O(n). <b>Auxiliary space:</b> O(n).</p>
+</section>
+
+<section class="card" id="maxsum">
+<h2>6. Maximum sum without adjacent items</h2>
+<p>Given food-box values <code>{2, 7, 9, 3, 1}</code>, select boxes with the highest total value, but never select two neighboring boxes. The best total is <code>2 + 9 + 1 = 12</code>.</p>
+<h3>Without DP: recursion</h3>
+<div class="codehead"><strong>Complete copy-paste Java program</strong><button class="copy" data-copy="maxPlain">Copy code</button></div>
+<pre id="maxPlain">public class Main {
+    static int maxValue(int[] food, int i) {
+        if (i &gt;= food.length) return 0;
+
+        int take = food[i] + maxValue(food, i + 2);
+        int skip = maxValue(food, i + 1);
+
+        return Math.max(take, skip);
+    }
+
+    public static void main(String[] args) {
+        int[] food = {2, 7, 9, 3, 1};
+        System.out.println(maxValue(food, 0)); // 12
+    }
+}</pre>
+<p>Initial call: <code>maxValue(food, 0)</code>. The array is passed by reference and <code>i = 0</code> means consider the first item. “Take” adds the current value and skips the next index; “skip” moves to the next index. <code>Math.max()</code> chooses the better result.</p>
+<h3>With DP: tabulation</h3>
+<div class="codehead"><strong>Complete copy-paste Java program</strong><button class="copy" data-copy="maxTab">Copy code</button></div>
+<pre id="maxTab">public class Main {
+    static int maxValue(int[] food) {
+        int n = food.length;
+        int[] dp = new int[n + 2];
+
+        for (int i = n - 1; i &gt;= 0; i--) {
+            int take = food[i] + dp[i + 2];
+            int skip = dp[i + 1];
+            dp[i] = Math.max(take, skip);
+        }
+        return dp[0];
+    }
+
+    public static void main(String[] args) {
+        int[] food = {2, 7, 9, 3, 1};
+        System.out.println(maxValue(food)); // 12
+    }
+}</pre>
+<p><b>Why count backwards?</b> <code>dp[i]</code> needs <code>dp[i + 1]</code> and <code>dp[i + 2]</code>, so those later indexes must already be calculated. We start at the end and move toward index 0.</p>
+<div class="table-wrap"><table><thead><tr><th>i</th><th>Take = food[i] + dp[i+2]</th><th>Skip = dp[i+1]</th><th>dp[i]</th></tr></thead><tbody><tr><td>4</td><td>1 + 0 = 1</td><td>0</td><td>1</td></tr><tr><td>3</td><td>3 + 0 = 3</td><td>1</td><td>3</td></tr><tr><td>2</td><td>9 + 1 = 10</td><td>3</td><td>10</td></tr><tr><td>1</td><td>7 + 3 = 10</td><td>10</td><td>10</td></tr><tr><td>0</td><td>2 + 10 = 12</td><td>10</td><td>12</td></tr></tbody></table></div>
+<div class="callout good"><b>State:</b> <code>dp[i]</code> is the maximum value possible from index i onward. The decision at every index is “take or skip.”</div>
+<p><b>Time:</b> O(n). <b>Auxiliary space:</b> O(n).</p>
+</section>
+
+<section class="card" id="coins">
+<h2>7. Coin change: count combinations</h2>
+<p>Count the combinations that make amount ₹4 using unlimited ₹1 and ₹2 coins. Order does not matter. The answer is 3: <code>1+1+1+1</code>, <code>1+1+2</code>, and <code>2+2</code>.</p>
+<h3>Without DP: recursion</h3>
+<div class="codehead"><strong>Complete copy-paste Java program</strong><button class="copy" data-copy="coinPlain">Copy code</button></div>
+<pre id="coinPlain">public class Main {
+    static int ways(int[] coins, int amount, int i) {
+        if (amount == 0) return 1;
+        if (amount &lt; 0 || i == coins.length) return 0;
+
+        int take = ways(coins, amount - coins[i], i);
+        int skip = ways(coins, amount, i + 1);
+
+        return take + skip;
+    }
+
+    public static void main(String[] args) {
+        int[] coins = {1, 2};
+        System.out.println(ways(coins, 4, 0)); // 3
+    }
+}</pre>
+<p>Initial arguments: <code>coins = {1,2}</code>, <code>amount = 4</code>, <code>i = 0</code>. “Take” subtracts the current coin but keeps the same index because unlimited coins are available. “Skip” leaves the amount unchanged and moves to the next coin type.</p>
+<h3>With DP: tabulation</h3>
+<div class="codehead"><strong>Complete copy-paste Java program</strong><button class="copy" data-copy="coinTab">Copy code</button></div>
+<pre id="coinTab">public class Main {
+    static int ways(int[] coins, int amount) {
+        int[] dp = new int[amount + 1];
+        dp[0] = 1;
+
+        for (int coin : coins) {
+            for (int a = coin; a &lt;= amount; a++) {
+                dp[a] += dp[a - coin];
+            }
+        }
+        return dp[amount];
+    }
+
+    public static void main(String[] args) {
+        int[] coins = {1, 2};
+        System.out.println(ways(coins, 4)); // 3
+    }
+}</pre>
+<h3>Follow the loop iterations</h3>
+<p>Initially <code>dp = [1,0,0,0,0]</code>. <code>dp[0] = 1</code> means there is one way to make zero: choose no coins.</p>
+<div class="table-wrap"><table><thead><tr><th>Coin</th><th>Amount a</th><th>Update</th><th>Array after update</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>dp[1] += dp[0] → 0 + 1</td><td>[1,1,0,0,0]</td></tr><tr><td>1</td><td>2</td><td>dp[2] += dp[1] → 0 + 1</td><td>[1,1,1,0,0]</td></tr><tr><td>1</td><td>3</td><td>dp[3] += dp[2] → 0 + 1</td><td>[1,1,1,1,0]</td></tr><tr><td>1</td><td>4</td><td>dp[4] += dp[3] → 0 + 1</td><td>[1,1,1,1,1]</td></tr><tr><td>2</td><td>2</td><td>dp[2] += dp[0] → 1 + 1</td><td>[1,1,2,1,1]</td></tr><tr><td>2</td><td>3</td><td>dp[3] += dp[1] → 1 + 1</td><td>[1,1,2,2,1]</td></tr><tr><td>2</td><td>4</td><td>dp[4] += dp[2] → 1 + 2</td><td>[1,1,2,2,3]</td></tr></tbody></table></div>
+<div class="callout good"><b>State:</b> <code>dp[a]</code> counts combinations for amount a using the coin types processed so far. The outer loop fixes coin order so that combinations aren't counted again in a different order.</div>
+<p><b>Time:</b> O(m × A), where m is the number of coin denominations and A is the target amount. <b>Auxiliary space:</b> O(A).</p>
+</section>
+
+<section class="card" id="approach">
+<h2>8. A repeatable approach to DP problems</h2>
+<div class="steps">
+  <div class="step"><b>1. Define the goal</b>What answer are you trying to find?</div>
+  <div class="step"><b>2. Split it</b>Can a large problem be expressed using smaller problems?</div>
+  <div class="step"><b>3. Check overlap</b>Are the same smaller problems repeated?</div>
+  <div class="step"><b>4. Define state</b>What does each <code>dp[i]</code> mean?</div>
+  <div class="step"><b>5. Write recurrence</b>How do smaller answers combine?</div>
+  <div class="step"><b>6. Set base cases</b>Which answers are already known?</div>
+  <div class="step"><b>7. Choose direction</b>Memoization or tabulation?</div>
+  <div class="step"><b>8. Check complexity</b>Count work and stored values.</div>
+</div>
+<h3>Memoization vs. tabulation</h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Memoization</th><th>Tabulation</th></tr></thead><tbody><tr><td>Direction</td><td>Top-down</td><td>Bottom-up</td></tr><tr><td>Typical structure</td><td>Recursion + cache</td><td>Loop + table</td></tr><tr><td>Calculates</td><td>Often only needed states</td><td>Usually fills all planned states</td></tr><tr><td>Call stack</td><td>Uses recursive call stack</td><td>Usually avoids recursion</td></tr><tr><td>Both save results?</td><td>Yes</td><td>Yes</td></tr></tbody></table></div>
+<div class="callout warn"><b>Don't use DP automatically.</b> A problem may be simpler with a loop, a greedy algorithm, a graph traversal, or another technique. DP is especially useful when smaller subproblems overlap or an optimal answer can be built from smaller optimal answers.</div>
+</section>
+
+<section class="card" id="usecases">
+<h2>9. Where is DP applicable and useful?</h2>
+<p>DP appears in many algorithm problems, especially counting, optimization, and sequence comparison.</p>
+<div class="grid2">
+  <div class="mini"><h3>Counting possibilities</h3><p>Climbing stairs, coin-change combinations, counting paths through a grid.</p></div>
+  <div class="mini"><h3>Minimum / maximum</h3><p>Minimum-cost paths, maximum sum without adjacent items, knapsack optimization.</p></div>
+  <div class="mini"><h3>Strings and text</h3><p>Longest common subsequence, edit distance, comparing two strings for similarity.</p></div>
+  <div class="mini"><h3>Arrays and sequences</h3><p>Longest increasing subsequence, maximum subarray variants, sequence planning.</p></div>
+  <div class="mini"><h3>Resource planning</h3><p>Choosing projects or items under a budget or weight limit (knapsack-style problems).</p></div>
+  <div class="mini"><h3>Routes and grids</h3><p>Counting grid paths or finding optimal routes in suitable problems with a defined state and recurrence.</p></div>
+</div>
+<h3>When should you suspect DP?</h3>
+<ul>
+<li>The question asks for a number of ways, minimum cost, maximum value, or best possible result.</li>
+<li>You can define smaller states that lead to the final answer.</li>
+<li>Different branches revisit the same states, or an optimal solution depends on smaller optimal solutions.</li>
+</ul>
+<p><b>Interview practice order:</b> Fibonacci → Climbing stairs → Minimum-cost stairs → Maximum sum without adjacent items → Coin change → Grid paths → Knapsack → Longest common subsequence.</p>
+</section>
+
+<section class="card" id="quiz">
+<h2>10. Quick knowledge check</h2>
+<div class="quiz">
+  <b>Question 1: What does memoization do?</b>
+  <label><input type="radio" name="q1" value="a"> Deletes answers after calculating them</label>
+  <label><input type="radio" name="q1" value="b"> Saves answers and reuses them</label>
+  <label><input type="radio" name="q1" value="c"> Always replaces recursion with nested loops</label>
+  <div class="answer" id="a1">Correct answer: B. Memoization caches results from recursive subproblems.</div>
+  <button class="btn secondary" onclick="reveal('q1','a1','b')">Check answer</button>
+</div>
+<div class="quiz">
+  <b>Question 2: In the climbing-stairs example, what does <code>dp[i]</code> mean?</b>
+  <label><input type="radio" name="q2" value="a"> The cost of step i</label>
+  <label><input type="radio" name="q2" value="b"> The number of ways to reach step i</label>
+  <label><input type="radio" name="q2" value="c"> The number of steps remaining</label>
+  <div class="answer" id="a2">Correct answer: B. A DP state must have a precise meaning.</div>
+  <button class="btn secondary" onclick="reveal('q2','a2','b')">Check answer</button>
+</div>
+<div class="quiz">
+  <b>Question 3: Why does maximum-sum tabulation loop backwards?</b>
+  <label><input type="radio" name="q3" value="a"> Java requires every loop to count down</label>
+  <label><input type="radio" name="q3" value="b"> The recurrence needs dp[i+1] and dp[i+2] first</label>
+  <label><input type="radio" name="q3" value="c"> It makes the array shorter</label>
+  <div class="answer" id="a3">Correct answer: B. The dependencies must be computed before dp[i].</div>
+  <button class="btn secondary" onclick="reveal('q3','a3','b')">Check answer</button>
+</div>
+</section>
+</main>
+</div>
+<div class="footer">Study tip: trace small inputs by hand first. Write down the arguments, base cases, recurrence, and each updated DP cell before trying a large input.</div>
+<script>
+function copyCode(id, button){
+  const el=document.getElementById(id);
+  const text=el.innerText;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>{button.textContent='Copied!';setTimeout(()=>button.textContent='Copy code',1400);}).catch(()=>fallbackCopy(text,button));
+  }else fallbackCopy(text,button);
+}
+function fallbackCopy(text,button){
+  const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
+  try{document.execCommand('copy');button.textContent='Copied!';setTimeout(()=>button.textContent='Copy code',1400);}catch(e){button.textContent='Select code manually';}
+  area.remove();
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyCode(b.dataset.copy,b)));
+function reveal(q,a,correct){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  const box=document.getElementById(a);
+  box.classList.add('show');
+  if(selected && selected.value===correct){box.style.background='var(--green-soft)';box.innerHTML='Correct! '+box.textContent.replace(/^Correct answer: [A-Z]\. /,'');}
+  else {box.style.background='var(--orange-soft)';}
+}
+const fibVals=[0,1,1,2,3,5];let fibStep=1;
+function drawFib(){
+  const host=document.getElementById('fibCells');host.innerHTML='';
+  fibVals.forEach((v,i)=>{
+    const cell=document.createElement('div');cell.className='cell '+(i<=fibStep?'done':'')+(i===fibStep&&fibStep>=2?' active':'');
+    cell.innerHTML='<small>dp['+i+']</small><b>'+(i<=fibStep?v:'—')+'</b>';host.appendChild(cell);
+  });
+  const messages=[
+    'Initial state: dp[0] = 0 and dp[1] = 1. The loop starts at i = 2.',
+    'Initial state: dp[0] = 0 and dp[1] = 1. The loop starts at i = 2.',
+    'Iteration i = 2: dp[2] = dp[1] + dp[0] = 1 + 0 = 1.',
+    'Iteration i = 3: dp[3] = dp[2] + dp[1] = 1 + 1 = 2.',
+    'Iteration i = 4: dp[4] = dp[3] + dp[2] = 2 + 1 = 3.',
+    'Iteration i = 5: dp[5] = dp[4] + dp[3] = 3 + 2 = 5. Final answer: 5.'
+  ];
+  document.getElementById('fibStatus').textContent=messages[fibStep];
+  document.getElementById('fibPrev').disabled=fibStep<=1;document.getElementById('fibNext').disabled=fibStep>=5;
+}
+document.getElementById('fibPrev').onclick=()=>{fibStep=Math.max(1,fibStep-1);drawFib()};
+document.getElementById('fibNext').onclick=()=>{fibStep=Math.min(5,fibStep+1);drawFib()};
+document.getElementById('fibReset').onclick=()=>{fibStep=1;drawFib()};drawFib();
+const stairsVals=[0,1,2,3,5];let stairsStep=2;
+function drawStairs(){
+  const host=document.getElementById('stairsCells');host.innerHTML='';
+  stairsVals.forEach((v,i)=>{
+    const known=i<=stairsStep;const cell=document.createElement('div');cell.className='cell '+(known?'done':'')+(i===stairsStep&&stairsStep>=3?' active':'');
+    cell.innerHTML='<small>dp['+i+']</small><b>'+(known?v:'—')+'</b>';host.appendChild(cell);
+  });
+  const msg=['Initial state: dp[1] = 1 and dp[2] = 2. The loop begins at i = 3.','Initial state: dp[1] = 1 and dp[2] = 2. The loop begins at i = 3.','Initial state: dp[1] = 1 and dp[2] = 2. The loop begins at i = 3.','Iteration i = 3: dp[3] = dp[2] + dp[1] = 2 + 1 = 3.','Iteration i = 4: dp[4] = dp[3] + dp[2] = 3 + 2 = 5.'];
+  document.getElementById('stairsStatus').textContent=msg[stairsStep];
+  document.getElementById('stairsPrev').disabled=stairsStep<=2;document.getElementById('stairsNext').disabled=stairsStep>=4;
+}
+document.getElementById('stairsPrev').onclick=()=>{stairsStep=Math.max(2,stairsStep-1);drawStairs()};
+document.getElementById('stairsNext').onclick=()=>{stairsStep=Math.min(4,stairsStep+1);drawStairs()};
+document.getElementById('stairsReset').onclick=()=>{stairsStep=2;drawStairs()};drawStairs();
+</script>
+</body>
+</html>

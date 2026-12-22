@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBMS A–Z | Interactive Learning Guide</title>
+<style>
+:root{--bg:#f4f7fb;--paper:#fff;--ink:#172033;--muted:#617087;--line:#dce4ef;--blue:#2257d6;--blue2:#e8efff;--green:#087f5b;--orange:#b45309;--purple:#7048e8;--shadow:0 8px 28px rgba(23,32,51,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--blue)}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{background:#eef2f8;padding:.12em .35em;border-radius:5px;font-size:.92em}pre{background:#101827;color:#e8edf7;padding:18px;border-radius:12px;overflow:auto;line-height:1.55;font-size:.9rem}pre code{background:none;padding:0;color:inherit}
+header{background:linear-gradient(125deg,#14254a,#2257d6 65%,#5b7df0);color:white;padding:54px 22px 42px}header .inner{max-width:1180px;margin:auto}header h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:8px 0 16px}header p{max-width:800px;color:#e4ebff;font-size:1.08rem}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:800;color:#bdd0ff}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.hero-stats span{border:1px solid #ffffff50;background:#ffffff12;padding:7px 12px;border-radius:99px;font-size:.9rem}
+.layout{max-width:1180px;margin:0 auto;padding:24px 18px 80px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px}.sidebar{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.sidebar strong{display:block;margin:0 0 10px}.sidebar a{display:block;text-decoration:none;padding:7px 9px;border-radius:8px;color:#44516a;font-size:.9rem}.sidebar a:hover{background:var(--blue2);color:var(--blue)}main{min-width:0}.section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-bottom:22px;box-shadow:var(--shadow)}h2{font-size:1.65rem;line-height:1.25;margin:0 0 12px}h3{font-size:1.15rem;margin:25px 0 8px}h4{margin:0 0 6px}.intro{color:var(--muted);margin-top:0}.callout{padding:14px 16px;border-left:4px solid var(--blue);background:#f0f5ff;border-radius:0 10px 10px 0;margin:14px 0}.warn{border-color:#e08a18;background:#fff8e8}.good{border-color:#10a37f;background:#eafaf4}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fff}.card p{margin:6px 0;color:var(--muted)}.pill{display:inline-block;border-radius:99px;background:#e8efff;color:#234eb3;padding:3px 9px;font-size:.76rem;font-weight:800}.p0{background:#ffe8e8;color:#a61e28}.p1{background:#fff0d6;color:#945400}.p2{background:#e5f1ff;color:#1f5c9e}.p3{background:#eee8ff;color:#6941c6}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:500px;margin:12px 0}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f2f5fa;font-size:.9rem}td{font-size:.94rem}.db-card{display:flex;gap:14px;align-items:flex-start}.db-logo{width:68px;height:68px;flex:0 0 68px;border-radius:15px;background:#f3f6fb;border:1px solid var(--line);display:grid;place-items:center;padding:10px}.db-logo img{width:100%;height:100%;object-fit:contain}.db-logo .fallback{font-size:1.5rem;font-weight:900;color:var(--blue)}.db-card a{font-weight:800;text-decoration:none}.db-card a:hover{text-decoration:underline}.muted{color:var(--muted)}.step{display:flex;gap:12px;margin:12px 0}.stepnum{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:var(--blue);color:white;display:grid;place-items:center;font-weight:800}.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}.flowbox{border:1px solid #cdd9ef;background:#f1f5ff;border-radius:12px;padding:14px 18px;text-align:center;min-width:150px;font-weight:750}.arrow{color:var(--blue);font-size:1.5rem;font-weight:900}.diagram-note{font-size:.87rem;color:var(--muted);text-align:center}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 13px;cursor:pointer;font:inherit;font-weight:700}.tabs button.active,.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}button:hover{filter:brightness(.97)}.tabpane{display:none}.tabpane.active{display:block;animation:fade .3s ease}.dbfilter{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.dbfilter button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;cursor:pointer}.dbfilter button.active{background:#172033;color:#fff}.db-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.db-item.hidden{display:none}.complexity{font-family:ui-monospace,monospace;background:#f1f5fa;padding:3px 7px;border-radius:6px;font-weight:800}.checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #edf0f5;cursor:pointer}.checklist input{margin-top:6px;accent-color:var(--blue)}.progress{height:8px;background:#e7edf6;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2257d6,#10a37f);transition:width .25s}.canvas-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.canvas-toolbar label{font-size:.9rem;color:var(--muted)}#schemaCanvas{width:100%;height:470px;display:block;border:1px solid var(--line);border-radius:13px;background:radial-gradient(#e2e8f0 1px,transparent 1px);background-size:18px 18px;touch-action:pan-y}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.87rem;color:var(--muted)}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:22px;height:3px;background:var(--blue);display:inline-block}.legend i.dashed{background:repeating-linear-gradient(90deg,#e08a18 0 5px,transparent 5px 9px)}.mini{font-size:.87rem}.quiz-question{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.quiz-question label{display:block;padding:4px;cursor:pointer}.feedback{font-weight:750;margin-top:8px}.footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{0%,100%{opacity:.7}50%{opacity:1}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:0;max-height:none}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.grid,.grid3,.db-list{grid-template-columns:1fr}.section{padding:18px}header{padding:38px 18px}.sidebar nav{grid-template-columns:1fr 1fr}.flowbox{min-width:125px;padding:10px}.arrow{font-size:1.1rem}#schemaCanvas{height:400px}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<div class="eyebrow">Interactive computer science guide</div>
+<h1>DBMS A–Z</h1>
+<p>A clear, step-by-step journey from database fundamentals and MySQL to relational design, SQL, transactions, performance, and production architecture. Learn the idea, see the diagram, then try it yourself.</p>
+<div class="hero-stats"><span>8 learning phases</span><span>SQL examples</span><span>Interactive foreign-key canvas</span><span>Progress checklist</span></div>
+</div></header>
+<div class="layout">
+<aside class="sidebar"><strong>📚 Learning path</strong><nav>
+<a href="#start">1. DBMS basics</a><a href="#types">2. Database types</a><a href="#architecture">3. Architecture</a><a href="#mysql">4. MySQL setup</a><a href="#tables">5. Tables & schema</a><a href="#keys">6. Keys & relations</a><a href="#sql">7. SQL & CRUD</a><a href="#normalization">8. Normalization</a><a href="#transactions">9. ACID</a><a href="#indexes">10. Indexes</a><a href="#security">11. Security</a><a href="#roadmap">12. A–Z roadmap</a><a href="#projects">13. Projects</a><a href="#quiz">14. Quick quiz</a>
+</nav></aside>
+<main>
+<section class="section" id="start"><h2>1. What is a DBMS?</h2><p class="intro">Start with the three terms people often mix up.</p>
+<div class="grid3">
+<div class="card"><span class="pill">DATA</span><h3>Database</h3><p>An organized collection of related information. Example: customers, products, orders, and payments.</p></div>
+<div class="card"><span class="pill">SOFTWARE</span><h3>DBMS</h3><p>Database Management System: software that stores, retrieves, changes, protects, and recovers data.</p></div>
+<div class="card"><span class="pill">LANGUAGE</span><h3>SQL</h3><p>Structured Query Language: a language used to define, query, and modify data in relational databases.</p></div>
+</div>
+<h3>Real-world example: place an online order</h3>
+<div class="flow"><div class="flowbox">React UI<br><small>Customer clicks Buy</small></div><span class="arrow">→</span><div class="flowbox">Spring Boot API<br><small>Validates request</small></div><span class="arrow">→</span><div class="flowbox">MySQL DBMS<br><small>Runs SQL safely</small></div><span class="arrow">→</span><div class="flowbox">Storage<br><small>Tables, indexes, logs</small></div></div>
+<div class="callout good"><b>Key idea:</b> the frontend should not hold production database credentials. The backend applies business rules; the database enforces data integrity and manages persistent storage.</div>
+<h3>What problems does a DBMS solve?</h3><ul><li>Persists data after an application restarts.</li><li>Finds the correct data efficiently.</li><li>Allows many users to work at the same time.</li><li>Prevents invalid relationships and values with constraints.</li><li>Supports transactions, permissions, backup, and recovery.</li></ul>
+</section>
+
+<section class="section" id="types"><h2>2. Relational vs. non-relational databases</h2><p class="intro">A database model describes how data is organized and queried. SQL and NoSQL are broad families, not a simple “good vs. bad” choice.</p>
+<div class="tabs"><button class="active" data-tab="rel">Relational / SQL</button><button data-tab="nonrel">Non-relational / NoSQL</button></div>
+<div class="tabpane active" id="rel"><div class="callout"><b>Relational:</b> data is represented in tables, with rows, columns, keys, and defined relationships. Often a strong starting point for orders, payments, inventory, and business records.</div><pre><code>customers
++-------------+-------+-----------+
+| customer_id | name  | city      |
++-------------+-------+-----------+
+| 101         | Arun  | Bengaluru |
+| 102         | Priya | Chennai   |
++-------------+-------+-----------+
+
+orders
++----------+-------------+--------+
+| order_id | customer_id | amount |
++----------+-------------+--------+
+| 501      | 101         | 2000.00|
+| 502      | 101         | 1500.00|
++----------+-------------+--------+</code></pre><p><b>Relationship:</b> <code>orders.customer_id</code> refers to <code>customers.customer_id</code>.</p></div>
+<div class="tabpane" id="nonrel"><div class="callout"><b>Non-relational / NoSQL:</b> includes document, key-value, wide-column, and graph models. The data model is selected around the application's access patterns and consistency needs.</div><pre><code>{
+  "customerId": 101,
+  "name": "Arun",
+  "preferences": {
+    "language": "English",
+    "notifications": true
+  },
+  "addresses": [
+    { "type": "home", "city": "Bengaluru" }
+  ]
+}</code></pre><p>A document database can store nested information together. Other NoSQL types use different structures; not every NoSQL database is a document database.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Relational</th><th>Non-relational</th></tr></thead><tbody>
+<tr><td>Data structure</td><td>Tables and relations</td><td>Documents, key-value, graph, wide-column, etc.</td></tr><tr><td>Schema</td><td>Usually explicitly defined</td><td>Often flexible; varies by product</td></tr><tr><td>Relationships</td><td>Keys and joins</td><td>Embedding, references, or graph edges</td></tr><tr><td>Transactions</td><td>Strong ACID support in mainstream systems</td><td>Capabilities vary; some support multi-record ACID transactions</td></tr><tr><td>Scaling</td><td>Vertical and horizontal options</td><td>Many are designed for distributed scaling</td></tr><tr><td>Examples</td><td>MySQL, PostgreSQL, SQL Server</td><td>MongoDB, Redis, Cassandra, Neo4j</td></tr>
+</tbody></table></div>
+<div class="callout warn"><b>Don't memorize myths:</b> SQL databases can scale horizontally. NoSQL data still has structure. Choose by query patterns, consistency, relationships, operational skills, and cost.</div>
+<h3>Database gallery: type, purpose, official website</h3><p class="muted">The logo images load from Simple Icons' public CDN, so an internet connection is required to display them. If a logo fails, the database name and official link remain available.</p>
+<div class="dbfilter"><button class="active" data-filter="all">All</button><button data-filter="relational">Relational</button><button data-filter="document">Document</button><button data-filter="keyvalue">Key-value</button><button data-filter="widecolumn">Wide-column</button><button data-filter="graph">Graph</button><button data-filter="embedded">Embedded</button></div>
+<div class="db-list" id="dbList">
+<div class="card db-item" data-type="relational"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/mysql/4479A1" alt="MySQL logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">My</span></div><div><a href="https://www.mysql.com/" target="_blank" rel="noopener">MySQL ↗</a><p><b>Relational · SQL</b><br>Popular for web applications, transactional data, and learning SQL.</p></div></div></div>
+<div class="card db-item" data-type="relational"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="PostgreSQL logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">Pg</span></div><div><a href="https://www.postgresql.org/" target="_blank" rel="noopener">PostgreSQL ↗</a><p><b>Relational · SQL</b><br>Advanced queries, extensibility, and strong relational features.</p></div></div></div>
+<div class="card db-item" data-type="relational"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/microsoftsqlserver/CC2927" alt="SQL Server logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">SQL</span></div><div><a href="https://www.microsoft.com/sql-server" target="_blank" rel="noopener">Microsoft SQL Server ↗</a><p><b>Relational · SQL</b><br>Enterprise systems and Microsoft/Azure ecosystems.</p></div></div></div>
+<div class="card db-item" data-type="relational"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/oracle/F80000" alt="Oracle logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">O</span></div><div><a href="https://www.oracle.com/database/" target="_blank" rel="noopener">Oracle Database ↗</a><p><b>Relational · SQL</b><br>Large enterprise and mission-critical transactional systems.</p></div></div></div>
+<div class="card db-item" data-type="document"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/mongodb/47A248" alt="MongoDB logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">M</span></div><div><a href="https://www.mongodb.com/" target="_blank" rel="noopener">MongoDB ↗</a><p><b>Document</b><br>JSON-like records, nested fields, and flexible product data.</p></div></div></div>
+<div class="card db-item" data-type="keyvalue"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/redis/FF4438" alt="Redis logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">R</span></div><div><a href="https://redis.io/" target="_blank" rel="noopener">Redis ↗</a><p><b>Key-value / data structures</b><br>Commonly used for caching, sessions, and low-latency lookups.</p></div></div></div>
+<div class="card db-item" data-type="widecolumn"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/apachecassandra/1287B1" alt="Cassandra logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">C*</span></div><div><a href="https://cassandra.apache.org/" target="_blank" rel="noopener">Apache Cassandra ↗</a><p><b>Wide-column</b><br>Distributed workloads with high availability and large write volumes.</p></div></div></div>
+<div class="card db-item" data-type="graph"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/neo4j/4581C3" alt="Neo4j logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">N</span></div><div><a href="https://neo4j.com/" target="_blank" rel="noopener">Neo4j ↗</a><p><b>Graph</b><br>Connected data such as recommendations, routes, and fraud networks.</p></div></div></div>
+<div class="card db-item" data-type="embedded"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/sqlite/003B57" alt="SQLite logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">Sq</span></div><div><a href="https://www.sqlite.org/" target="_blank" rel="noopener">SQLite ↗</a><p><b>Embedded relational</b><br>Local apps, mobile devices, prototypes, and file-based storage.</p></div></div></div>
+<div class="card db-item" data-type="document"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/couchbase/EA2328" alt="Couchbase logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">Cb</span></div><div><a href="https://www.couchbase.com/" target="_blank" rel="noopener">Couchbase ↗</a><p><b>Document / key-value capabilities</b><br>Distributed document storage with caching-oriented capabilities.</p></div></div></div>
+<div class="card db-item" data-type="relational"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/mariadb/003545" alt="MariaDB logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">Ma</span></div><div><a href="https://mariadb.org/" target="_blank" rel="noopener">MariaDB ↗</a><p><b>Relational · SQL</b><br>Open-source relational database in the MySQL family.</p></div></div></div>
+<div class="card db-item" data-type="document"><div class="db-card"><div class="db-logo"><img src="https://cdn.simpleicons.org/firebase/FFCA28" alt="Firebase logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">Fb</span></div><div><a href="https://firebase.google.com/products/firestore" target="_blank" rel="noopener">Cloud Firestore ↗</a><p><b>Document</b><br>Managed document database for applications with flexible records.</p></div></div></div>
+</div>
+</section>
+
+<section class="section" id="architecture"><h2>3. Database architecture basics</h2><p class="intro">First understand the application layers, then see what happens inside the database.</p>
+<h3>Three-tier application architecture</h3><div class="flow"><div class="flowbox">Presentation<br><small>React / browser</small></div><span class="arrow">↓</span><div class="flowbox">Application<br><small>Java / Spring Boot</small></div><span class="arrow">↓</span><div class="flowbox">Data layer<br><small>MySQL server</small></div></div>
+<p>Separating layers improves security, testability, and maintainability. The API validates inputs and authorization; the database enforces data rules and persists records.</p>
+<h3>Inside a DBMS: a simplified query path</h3><div class="flow"><div class="flowbox">SQL statement</div><span class="arrow">→</span><div class="flowbox">Parser</div><span class="arrow">→</span><div class="flowbox">Optimizer</div><span class="arrow">→</span><div class="flowbox">Execution engine</div><span class="arrow">→</span><div class="flowbox">Storage engine</div></div>
+<div class="grid"><div class="card"><h4>Parser</h4><p>Checks SQL syntax and builds an internal representation.</p></div><div class="card"><h4>Query optimizer</h4><p>Chooses a likely efficient execution plan from available alternatives.</p></div><div class="card"><h4>Storage engine</h4><p>Reads and modifies data structures on behalf of the query.</p></div><div class="card"><h4>Buffer pool and logs</h4><p>Cache data pages in memory and support transaction durability and recovery.</p></div></div>
+<div class="callout good"><b>MySQL focus:</b> learn InnoDB first. It supports transactions, foreign keys, row-level locking, and crash recovery.</div>
+</section>
+
+<section class="section" id="mysql"><h2>4. MySQL installation & setup</h2><p class="intro">Install the server first; a graphical client is a separate tool.</p>
+<div class="grid"><div class="card"><h3>MySQL Server</h3><p>The database service that executes queries and stores data.</p><a href="https://dev.mysql.com/downloads/mysql/" target="_blank" rel="noopener">Official downloads ↗</a></div><div class="card"><h3>MySQL Workbench</h3><p>A graphical SQL client for connections, queries, and schema inspection.</p><a href="https://dev.mysql.com/downloads/workbench/" target="_blank" rel="noopener">Official downloads ↗</a></div></div>
+<div class="step"><span class="stepnum">1</span><div><b>Install the server</b><br>Choose the installer for your OS. A supported MySQL 8.4 LTS release is a reasonable learning target; check the official download page for current choices.</div></div>
+<div class="step"><span class="stepnum">2</span><div><b>Configure credentials and service</b><br>Set a strong administrative password. The usual local MySQL port is <code>3306</code>.</div></div>
+<div class="step"><span class="stepnum">3</span><div><b>Install a client</b><br>Use Workbench or the command-line client to connect to the server.</div></div>
+<div class="step"><span class="stepnum">4</span><div><b>Verify the connection</b><pre><code>SELECT VERSION();
+SHOW DATABASES;</code></pre></div></div>
+<div class="callout warn">Workbench alone does not guarantee that MySQL Server is installed and running. Never expose your database to the internet or reuse an administrator account in application code.</div>
+<h3>Common connection problems</h3><ul><li><b>Connection refused:</b> server may be stopped or port/host may be wrong.</li><li><b>Access denied:</b> check username, password, and granted permissions.</li><li><b>Unknown database:</b> create the database or select the correct name.</li><li><b>Port already in use:</b> another service may already use 3306.</li></ul>
+</section>
+
+<section class="section" id="tables"><h2>5. Databases, tables, rows, columns & data types</h2><p class="intro">A database groups objects. A table organizes records. A row represents one record; a column describes one attribute.</p>
+<div class="table-wrap"><table><thead><tr><th>customer_id</th><th>name</th><th>age</th><th>city</th></tr></thead><tbody><tr><td><b>101</b></td><td>Arun</td><td>28</td><td>Bengaluru</td></tr><tr><td><b>102</b></td><td>Priya</td><td>25</td><td>Chennai</td></tr><tr><td><b>103</b></td><td>Rahul</td><td>32</td><td>Hyderabad</td></tr></tbody></table></div>
+<p>Here, <b>customers</b> is the table; each horizontal record is a row; <code>city</code> is a column; one individual value is a cell. A <b>schema</b> describes the structure and constraints.</p>
+<h3>Common data types</h3><div class="table-wrap"><table><thead><tr><th>Type</th><th>Example</th><th>When to use</th></tr></thead><tbody><tr><td><code>INT</code></td><td><code>101</code></td><td>Whole numbers / identifiers</td></tr><tr><td><code>VARCHAR(100)</code></td><td><code>'Arun'</code></td><td>Variable-length text</td></tr><tr><td><code>DECIMAL(10,2)</code></td><td><code>2499.99</code></td><td>Exact decimal amounts such as prices</td></tr><tr><td><code>DATE</code></td><td><code>'2026-12-22'</code></td><td>Calendar dates</td></tr><tr><td><code>DATETIME</code></td><td><code>'2026-12-22 12:30:00'</code></td><td>Date and time</td></tr><tr><td><code>TEXT</code></td><td>Long description</td><td>Longer text content</td></tr><tr><td><code>BOOLEAN</code></td><td><code>TRUE</code></td><td>True/false-style values; MySQL maps it to <code>TINYINT(1)</code></td></tr></tbody></table></div>
+<h3>Create your first database and table</h3><pre><code>CREATE DATABASE shopping_app;
+USE shopping_app;
+
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    age INT,
+    city VARCHAR(100),
+    email VARCHAR(255) UNIQUE
+);</code></pre>
+<ul><li><code>CREATE DATABASE</code> creates a database.</li><li><code>USE</code> selects it for following statements in the session.</li><li><code>PRIMARY KEY</code> uniquely identifies each row and cannot be NULL.</li><li><code>AUTO_INCREMENT</code> generates an integer value automatically.</li><li><code>NOT NULL</code> requires a value.</li><li><code>UNIQUE</code> prevents duplicate non-NULL values; combine with <code>NOT NULL</code> if the value is mandatory.</li></ul>
+<h3>Inspect and alter the schema</h3><pre><code>SHOW DATABASES;
+SHOW TABLES;
+DESCRIBE customers;
+
+ALTER TABLE customers ADD COLUMN phone VARCHAR(20);
+-- Destructive: removes the column and its values
+ALTER TABLE customers DROP COLUMN phone;</code></pre>
+<div class="callout warn"><code>DROP TABLE</code> removes a table and its data. <code>DELETE</code> removes rows but keeps the table definition. <code>TRUNCATE</code> removes all rows quickly, with behavior that differs from row-by-row deletion.</div>
+</section>
+
+<section class="section" id="keys"><h2>6. Keys, foreign keys & the relationship canvas</h2><p class="intro">This interactive canvas shows how tables connect. Drag a table to reposition it. Use the buttons to highlight a relationship or reset the layout.</p>
+<div class="canvas-toolbar"><button class="btn primary" id="showAll">Show all relationships</button><button class="btn" id="highlightOrders">Highlight order path</button><button class="btn" id="resetCanvas">Reset layout</button><label><input type="checkbox" id="showColumns" checked> Show columns</label></div>
+<canvas id="schemaCanvas" aria-label="Interactive database schema diagram"></canvas>
+<div class="legend"><span><i></i> Foreign-key relationship</span><span><i class="dashed"></i> Optional / illustrative relationship</span><span>Drag cards to explore</span></div>
+<p class="diagram-note" id="canvasStatus">Solid arrows point from the foreign-key column to the referenced primary key. The arrow direction is a visual convention.</p>
+<h3>What is a primary key?</h3><p>A <b>primary key (PK)</b> uniquely identifies a row in its table. Example: <code>customers.customer_id</code>.</p>
+<h3>What is a foreign key?</h3><p>A <b>foreign key (FK)</b> references a key in another table and helps prevent invalid references. Example: <code>orders.customer_id</code> refers to <code>customers.customer_id</code>.</p>
+<h3>Relationship types</h3><div class="grid"><div class="card"><h4>One-to-one (1:1)</h4><p>One person has one profile. Often enforced with a unique foreign key.</p></div><div class="card"><h4>One-to-many (1:N)</h4><p>One customer can place many orders. The FK is normally on the “many” side.</p></div><div class="card"><h4>Many-to-many (M:N)</h4><p>Many orders can contain many products. Use a junction table such as <code>order_items</code>.</p></div><div class="card"><h4>Composite key</h4><p>A key formed from multiple columns, such as <code>(order_id, product_id)</code>.</p></div></div>
+<h3>Schema SQL used by the canvas</h3><pre><code>CREATE TABLE orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id INT NOT NULL,
+    order_date DATE NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (customer_id)
+        REFERENCES customers(customer_id)
+);
+
+CREATE TABLE order_items (
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    unit_price DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (order_id, product_id),
+    FOREIGN KEY (order_id) REFERENCES orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);</code></pre>
+</section>
+
+<section class="section" id="sql"><h2>7. SQL essentials: CRUD and querying</h2><p class="intro">CRUD means Create, Read, Update, Delete. In SQL, INSERT creates records, SELECT reads, UPDATE modifies, and DELETE removes records.</p>
+<pre><code>-- CREATE: add a record
+INSERT INTO customers (name, age, city, email)
+VALUES ('Arun', 28, 'Bengaluru', 'arun@example.com');
+
+-- READ: retrieve records
+SELECT * FROM customers;
+
+-- FILTER and SORT
+SELECT name, city
+FROM customers
+WHERE city = 'Bengaluru'
+ORDER BY name ASC;
+
+-- UPDATE: change a record
+UPDATE customers
+SET city = 'Mysuru'
+WHERE customer_id = 101;
+
+-- DELETE: remove a record
+DELETE FROM customers
+WHERE customer_id = 101;</code></pre>
+<div class="callout warn"><b>Safety rule:</b> check the <code>WHERE</code> clause before running UPDATE or DELETE. Without it, every row can be affected.</div>
+<h3>Queries to practice next</h3><div class="table-wrap"><table><thead><tr><th>Concept</th><th>Purpose</th><th>Example / syntax</th></tr></thead><tbody>
+<tr><td>Filtering</td><td>Choose matching rows</td><td><code>WHERE city = 'Chennai'</code></td></tr><tr><td>Sorting</td><td>Order results</td><td><code>ORDER BY age DESC</code></td></tr><tr><td>Aggregation</td><td>Summarize rows</td><td><code>COUNT, SUM, AVG, MIN, MAX</code></td></tr><tr><td>Grouping</td><td>Aggregate by category</td><td><code>GROUP BY city</code></td></tr><tr><td>Group filtering</td><td>Filter aggregate results</td><td><code>HAVING COUNT(*) &gt; 5</code></td></tr><tr><td>Joins</td><td>Combine related tables</td><td><code>INNER JOIN</code>, <code>LEFT JOIN</code></td></tr><tr><td>Subqueries</td><td>Use one query inside another</td><td><code>IN</code>, <code>EXISTS</code></td></tr><tr><td>Views</td><td>Save a reusable query</td><td><code>CREATE VIEW ... AS SELECT</code></td></tr><tr><td>Pagination</td><td>Return a subset</td><td><code>LIMIT 20 OFFSET 40</code></td></tr><tr><td>Conditional logic</td><td>Choose a value based on a condition</td><td><code>CASE WHEN ... THEN ... END</code></td></tr></tbody></table></div>
+<h3>Join example</h3><pre><code>SELECT c.name, o.order_id, o.total_amount
+FROM customers c
+INNER JOIN orders o
+  ON c.customer_id = o.customer_id;</code></pre><p><b>INNER JOIN</b> returns matching customer/order pairs. <b>LEFT JOIN</b> returns every customer and fills order columns with NULL when no order matches.</p>
+</section>
+
+<section class="section" id="normalization"><h2>8. Data modeling & normalization</h2><p class="intro">Normalization reduces avoidable duplication and update anomalies. It is a way to design reliable tables, not a rule to split everything into the maximum number of tables.</p>
+<div class="grid"><div class="card"><span class="pill">1NF</span><h3>First Normal Form</h3><p>Each field contains a single value in the relational model; avoid repeating groups in a row.</p></div><div class="card"><span class="pill">2NF</span><h3>Second Normal Form</h3><p>In 1NF, and each non-key attribute depends on the whole candidate key—not just part of a composite key.</p></div><div class="card"><span class="pill">3NF</span><h3>Third Normal Form</h3><p>In 2NF and avoids inappropriate transitive dependencies of non-key attributes on candidate keys.</p></div><div class="card"><span class="pill">BCNF</span><h3>Boyce–Codd Normal Form</h3><p>Every non-trivial functional dependency has a determinant that is a superkey.</p></div></div>
+<h3>Why split customers and orders?</h3><p>If each order repeats a customer's address and email, changing the address may require updating many rows. A missed update creates inconsistent records. Store customer information once, then reference the customer by key.</p>
+<div class="callout"><b>Also learn:</b> entity-relationship diagrams (ERDs), functional dependencies, cardinality, natural vs. surrogate keys, constraints, and denormalization. Denormalize only when a clear workload or performance need justifies it.</div>
+</section>
+
+<section class="section" id="transactions"><h2>9. Transactions, ACID & concurrency</h2><p class="intro">A transaction groups operations that must behave as one logical unit.</p><h3>Example: transfer ₹500</h3><pre><code>START TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 500
+WHERE account_id = 1;
+
+UPDATE accounts
+SET balance = balance + 500
+WHERE account_id = 2;
+
+COMMIT;
+-- Use ROLLBACK if the operation must be cancelled
+-- before the transaction commits.</code></pre>
+<div class="grid"><div class="card"><h3>Atomicity</h3><p>All changes in the transaction succeed together or are rolled back.</p></div><div class="card"><h3>Consistency</h3><p>Constraints and business rules preserve valid states.</p></div><div class="card"><h3>Isolation</h3><p>Concurrent transactions are controlled to prevent unacceptable interference.</p></div><div class="card"><h3>Durability</h3><p>Committed changes survive failures within the database's durability guarantees.</p></div></div>
+<h3>Concurrency topics</h3><ul><li>Isolation levels: read uncommitted, read committed, repeatable read, serializable.</li><li>Anomalies: dirty reads, non-repeatable reads, phantom reads, lost updates.</li><li>Locks: shared/exclusive locks, lock waits, deadlocks.</li><li>MVCC: Multi-Version Concurrency Control, which lets readers and writers work with versions of data.</li><li>Optimistic concurrency: version fields or conditional updates to detect conflicts.</li></ul>
+<div class="callout warn">A transaction alone does not validate all business rules. A real transfer also checks account existence, sufficient funds, authorization, and concurrent updates.</div>
+</section>
+
+<section class="section" id="indexes"><h2>10. Indexes & query performance</h2><p class="intro">An index is like a book's index: it can help find a subset of rows without scanning every row. It costs storage and makes writes more expensive because indexes must be maintained.</p>
+<pre><code>CREATE INDEX idx_customers_city
+ON customers(city);
+
+SELECT *
+FROM customers
+WHERE city = 'Bengaluru';
+
+EXPLAIN
+SELECT *
+FROM customers
+WHERE city = 'Bengaluru';</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Concept</th><th>What to know</th></tr></thead><tbody><tr><td>Full table scan</td><td>Examines many or all rows.</td></tr><tr><td>B-tree index</td><td>Ordered structure; lookup often involves logarithmic navigation plus matching-row work.</td></tr><tr><td>Composite index</td><td>Column order matters; an index on (customer_id, order_date) can support leading-column lookups.</td></tr><tr><td>Covering index</td><td>May satisfy a query using index data without fetching full table rows.</td></tr><tr><td>Query plan</td><td>Shows the optimizer's chosen access paths and operations.</td></tr><tr><td>Connection pool</td><td>Reuses database connections and limits connection overhead.</td></tr></tbody></table></div>
+<h3>Practical performance checklist</h3><ul><li>Use <code>EXPLAIN</code> and, where supported, execution analysis.</li><li>Index columns used frequently in selective filters and joins.</li><li>Avoid adding indexes without measuring their benefits and write costs.</li><li>Keep queries sargable: avoid wrapping indexed columns in expressions when that prevents index use.</li><li>Understand offset vs. keyset pagination for large result sets.</li><li>Monitor slow queries, row counts, lock waits, connection count, and storage growth.</li></ul>
+<div class="callout warn">Do not assume every indexed query is O(log n). Actual cost depends on selectivity, number of matching rows, the query plan, caching, and storage behavior.</div>
+</section>
+
+<section class="section" id="security"><h2>11. Security, backups & reliability</h2><div class="grid"><div class="card"><h3>Authentication & authorization</h3><p>Verify identities and grant only the permissions each service needs. Follow least privilege.</p></div><div class="card"><h3>SQL injection</h3><p>Use parameterized queries. Never build SQL by concatenating untrusted input.</p></div><div class="card"><h3>Backups & recovery</h3><p>Make backups, test restores, and define recovery time and recovery point objectives.</p></div><div class="card"><h3>Monitoring</h3><p>Track latency, slow queries, CPU, memory, storage, connection saturation, and replication lag.</p></div><div class="card"><h3>Replication</h3><p>Keep copies on other nodes; understand lag, failover, and read-after-write behavior.</p></div><div class="card"><h3>Migrations</h3><p>Version schema changes and plan safe, reversible or backward-compatible releases.</p></div></div>
+<h3>Safe Java pattern</h3><pre><code>// Use a parameter placeholder, not string concatenation.
+String sql = "SELECT * FROM customers WHERE email = ?";
+PreparedStatement ps = connection.prepareStatement(sql);
+ps.setString(1, email);</code></pre>
+<h3>Production topics to learn</h3><ul><li>JDBC, PreparedStatement, ResultSet, connection pools.</li><li>Spring Data JPA / Hibernate, entities, lazy loading, dirty checking, and N+1 queries.</li><li>Database migrations, integration tests, secret management, encryption, and audit trails.</li><li>Redo/undo logs, crash recovery, replication, partitioning, and sharding.</li><li>OLTP (transaction processing) vs. OLAP (analytics), columnar databases, full-text search, graph and vector databases.</li></ul>
+</section>
+
+<section class="section" id="roadmap"><h2>12. A–Z learning roadmap, prioritized</h2><p class="intro">Mark topics as you learn them. P0 is foundational, P1 is high-value production knowledge, and P2/P3 are advanced or specialized.</p><div class="mini muted" id="progressLabel">0 topics completed</div><div class="progress"><span id="progressBar"></span></div><div id="roadmapList" class="checklist"></div></section>
+
+<section class="section" id="projects"><h2>13. Hands-on projects</h2><div class="grid"><div class="card"><span class="pill p0">P0 · Beginner</span><h3>Student management</h3><p>Create students, courses, enrollments. Practice CRUD, keys, joins, filters, and aggregation.</p></div><div class="card"><span class="pill p0">P0 · Intermediate</span><h3>E-commerce schema</h3><p>Create customers, products, orders, order_items, and payments. Practice normalization and transactions.</p></div><div class="card"><span class="pill p1">P1 · Intermediate</span><h3>Query performance lab</h3><p>Insert test data, compare plans, add indexes, and measure latency before and after.</p></div><div class="card"><span class="pill p1">P1 · Advanced</span><h3>Bank transfer API</h3><p>Build a Spring Boot service with transactions, validation, concurrency controls, and integration tests.</p></div><div class="card"><span class="pill p2">P2 · Advanced</span><h3>Production reliability lab</h3><p>Practice backups/restores, migrations, monitoring, connection pooling, and replication concepts.</p></div></div>
+<h3>Suggested eight-week sequence</h3><ol><li><b>Week 1:</b> Install MySQL; tables, data types, keys, CRUD.</li><li><b>Week 2:</b> Filters, joins, grouping, subqueries, views.</li><li><b>Week 3:</b> ER modeling, relationships, normalization.</li><li><b>Week 4:</b> ACID, isolation, locks, indexes, EXPLAIN.</li><li><b>Weeks 5–6:</b> Java/JDBC, Spring Data JPA, migrations, testing.</li><li><b>Weeks 7–8:</b> Security, backups, monitoring, replication and scaling.</li></ol>
+</section>
+
+<section class="section" id="quiz"><h2>14. Quick knowledge check</h2><p class="intro">Choose an answer and check your understanding.</p>
+<div class="quiz-question" data-answer="b"><b>1. What does a foreign key primarily do?</b><label><input type="radio" name="q1" value="a"> Automatically sorts rows</label><label><input type="radio" name="q1" value="b"> Helps enforce a valid reference to a key in another table</label><label><input type="radio" name="q1" value="c"> Encrypts a column</label><div class="feedback"></div></div>
+<div class="quiz-question" data-answer="a"><b>2. Which SQL statement reads data?</b><label><input type="radio" name="q2" value="a"> SELECT</label><label><input type="radio" name="q2" value="b"> DROP</label><label><input type="radio" name="q2" value="c"> ALTER</label><div class="feedback"></div></div>
+<div class="quiz-question" data-answer="c"><b>3. Why can an index help a query?</b><label><input type="radio" name="q3" value="a"> It removes the need for constraints</label><label><input type="radio" name="q3" value="b"> It guarantees every query is constant time</label><label><input type="radio" name="q3" value="c"> It can provide an efficient access path to matching rows</label><div class="feedback"></div></div>
+<div class="quiz-question" data-answer="b"><b>4. What does COMMIT do?</b><label><input type="radio" name="q4" value="a"> Deletes a table</label><label><input type="radio" name="q4" value="b"> Commits the active transaction's changes</label><label><input type="radio" name="q4" value="c"> Creates an index</label><div class="feedback"></div></div>
+<button class="btn primary" id="checkQuiz">Check answers</button><span id="quizScore" class="muted" style="margin-left:12px"></span>
+</section>
+<div class="footer">DBMS A–Z · Learn the concept → inspect the example → run the SQL → explain it in your own words.</div>
+</main></div>
+<script>
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab))}));
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.db-item').forEach(item=>item.classList.toggle('hidden',btn.dataset.filter!=='all'&&item.dataset.type!==btn.dataset.filter))}));
+
+const roadmap=[
+["P0","Database vs DBMS vs SQL"],["P0","Relational vs NoSQL models"],["P0","Database architecture"],["P0","MySQL installation and connection"],["P0","Tables, rows, columns, schema and data types"],["P0","CREATE, ALTER, DROP and CRUD"],["P0","Keys and constraints"],["P0","Filtering, sorting and NULL"],["P0","Aggregates, GROUP BY and HAVING"],["P0","INNER / LEFT joins and subqueries"],["P0","ER diagrams and relationships"],["P0","Normalization: 1NF, 2NF, 3NF"],["P0","ACID and transaction basics"],["P1","Isolation, locks and deadlocks"],["P1","Indexes and EXPLAIN"],["P1","Query optimization and pagination"],["P1","JDBC and parameterized SQL"],["P1","Spring Data JPA / Hibernate"],["P1","Migrations and integration testing"],["P1","Security and least privilege"],["P1","Backup, restore and monitoring"],["P2","Replication and failover"],["P2","Partitioning and sharding"],["P2","Database internals and distributed systems"],["P3","Specialized stores: graph, time-series, vector, columnar"]];
+const list=document.getElementById('roadmapList');
+roadmap.forEach((item,i)=>{const label=document.createElement('label');const input=document.createElement('input');input.type='checkbox';input.dataset.index=i;const span=document.createElement('span');span.innerHTML='<span class="pill '+(item[0]==='P0'?'p0':item[0]==='P1'?'p1':item[0]==='P2'?'p2':'p3')+'">'+item[0]+'</span> <b>'+item[1]+'</b>';label.append(input,span);list.append(label);input.addEventListener('change',updateProgress)});
+function updateProgress(){const inputs=[...list.querySelectorAll('input')];const done=inputs.filter(x=>x.checked).length;document.getElementById('progressLabel').textContent=done+' of '+inputs.length+' topics completed';document.getElementById('progressBar').style.width=(done/inputs.length*100)+'%'}
+document.getElementById('checkQuiz').addEventListener('click',()=>{let score=0;document.querySelectorAll('.quiz-question').forEach(q=>{const chosen=q.querySelector('input:checked');const f=q.querySelector('.feedback');if(!chosen){f.textContent='Choose an answer first.';f.style.color='#b45309'}else if(chosen.value===q.dataset.answer){f.textContent='Correct ✓';f.style.color='#087f5b';score++}else{f.textContent='Not quite — review the relevant section and try again.';f.style.color='#b42318'}});document.getElementById('quizScore').textContent='Score: '+score+'/4'});
+
+// Interactive foreign-key schema canvas. Drag a table card to reposition it.
+(function(){
+const canvas=document.getElementById('schemaCanvas'),ctx=canvas.getContext('2d');
+const initial=[
+{id:'customers',x:.08,y:.12,w:220,h:130,title:'customers',cols:['PK customer_id','name','email']},
+{id:'orders',x:.39,y:.12,w:220,h:150,title:'orders',cols:['PK order_id','FK customer_id','order_date','total_amount']},
+{id:'products',x:.70,y:.12,w:220,h:130,title:'products',cols:['PK product_id','product_name','price']},
+{id:'order_items',x:.39,y:.59,w:240,h:150,title:'order_items',cols:['PK, FK order_id','PK, FK product_id','quantity','unit_price']},
+{id:'payments',x:.08,y:.61,w:220,h:130,title:'payments',cols:['PK payment_id','FK order_id','amount','status']}
+];
+let nodes=[],showCols=true,mode='all',drag=null,pointer=null;
+const edges=[{from:'orders',to:'customers',label:'customer_id → customer_id',color:'#2257d6'},{from:'order_items',to:'orders',label:'order_id → order_id',color:'#2257d6'},{from:'order_items',to:'products',label:'product_id → product_id',color:'#2257d6'},{from:'payments',to:'orders',label:'order_id → order_id',color:'#e08a18',dashed:true}];
+function resize(){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function reset(){nodes=initial.map(n=>({...n,x:n.x*canvas.clientWidth,y:n.y*canvas.clientHeight}));draw()}
+function nodeBy(id){return nodes.find(n=>n.id===id)}
+function draw(){
+const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
+ctx.font='12px system-ui';ctx.lineWidth=2;
+edges.forEach(e=>{const a=nodeBy(e.from),b=nodeBy(e.to);if(!a||!b)return;const active=mode==='all'||(mode==='orders'&&['orders','customers','order_items'].includes(e.from)&&['orders','customers','order_items'].includes(e.to));ctx.strokeStyle=active?e.color:'#cbd5e1';ctx.globalAlpha=active?1:.35;ctx.setLineDash(e.dashed?[6,5]:[]);const sx=a.x+a.w/2,sy=a.y+a.h/2,tx=b.x+b.w/2,ty=b.y+b.h/2;const dx=tx-sx,dy=ty-sy;const len=Math.max(1,Math.hypot(dx,dy));const ux=dx/len,uy=dy/len;const x1=sx+ux*(Math.min(a.w,a.h)/2),y1=sy+uy*(Math.min(a.w,a.h)/2),x2=tx-ux*(Math.min(b.w,b.h)/2),y2=ty-uy*(Math.min(b.w,b.h)/2);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();const ang=Math.atan2(y2-y1,x2-x1);ctx.setLineDash([]);ctx.fillStyle=active?e.color:'#cbd5e1';ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-10*Math.cos(ang-.4),y2-10*Math.sin(ang-.4));ctx.lineTo(x2-10*Math.cos(ang+.4),y2-10*Math.sin(ang+.4));ctx.closePath();ctx.fill();const mx=(x1+x2)/2,my=(y1+y2)/2;const text=e.label;const tw=ctx.measureText(text).width;ctx.fillStyle='#fff';ctx.fillRect(mx-tw/2-5,my-10,tw+10,20);ctx.fillStyle=active?e.color:'#94a3b8';ctx.textAlign='center';ctx.fillText(text,mx,my+4);ctx.globalAlpha=1});
+nodes.forEach(n=>{ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.strokeStyle='#b9c8df';ctx.lineWidth=1.4;roundRect(ctx,n.x,n.y,n.w,n.h,12,true,true);ctx.fillStyle='#e8efff';roundRect(ctx,n.x,n.y,n.w,32,12,true,false);ctx.fillStyle='#1d3f90';ctx.font='bold 13px system-ui';ctx.textAlign='left';ctx.fillText(n.title,n.x+12,n.y+21);ctx.font='11.5px ui-monospace,monospace';if(showCols){n.cols.forEach((col,i)=>{ctx.fillStyle=col.includes('PK')?'#087f5b':col.includes('FK')?'#b45309':'#4b5563';ctx.fillText(col,n.x+12,n.y+50+i*19)})}else{ctx.fillStyle='#64748b';ctx.fillText(n.cols.length+' columns',n.x+12,n.y+55)}});
+}
+function roundRect(c,x,y,w,h,r,fill,stroke){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();if(fill)c.fill();if(stroke)c.stroke()}
+function pos(ev){const r=canvas.getBoundingClientRect();return{x:ev.clientX-r.left,y:ev.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{const p=pos(e);for(let i=nodes.length-1;i>=0;i--){const n=nodes[i];if(p.x>=n.x&&p.x<=n.x+n.w&&p.y>=n.y&&p.y<=n.y+n.h){drag={n,dx:p.x-n.x,dy:p.y-n.y};canvas.setPointerCapture(e.pointerId);break}}});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e);drag.n.x=Math.max(0,Math.min(canvas.clientWidth-drag.n.w,p.x-drag.dx));drag.n.y=Math.max(0,Math.min(canvas.clientHeight-drag.n.h,p.y-drag.dy));draw()});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+document.getElementById('showAll').addEventListener('click',()=>{mode='all';document.getElementById('canvasStatus').textContent='Showing every foreign-key relationship.';draw()});
+document.getElementById('highlightOrders').addEventListener('click',()=>{mode='orders';document.getElementById('canvasStatus').textContent='Highlighted path: customers → orders → order_items. Payments also references orders but is dimmed in this view.';draw()});
+document.getElementById('resetCanvas').addEventListener('click',reset);
+document.getElementById('showColumns').addEventListener('change',e=>{showCols=e.target.checked;draw()});
+window.addEventListener('resize',()=>{resize();reset()});resize();reset();
+})();
+</script>
+</body>
+</html>

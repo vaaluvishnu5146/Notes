@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongoDB & NoSQL — Interactive Learning Guide</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--text:#172033;--muted:#596579;--line:#dfe5ef;--accent:#176b55;--accent2:#e7f5ef;--code:#101827;--codeText:#e6edf7;--warning:#fff5dd;--shadow:0 8px 24px #1720330a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:var(--accent)}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:.55rem .85rem;border-radius:9px}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}header{background:linear-gradient(120deg,#102f2b,#176b55);color:white;padding:42px max(22px,calc((100vw - 1200px)/2)) 34px}header h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12;margin:.2rem 0 1rem}header p{max-width:850px;color:#e0f4ed;margin:0}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800;color:#b8e9d8}.layout{max-width:1200px;margin:auto;padding:24px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px}.sidebar{position:sticky;top:16px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;max-height:calc(100vh - 32px);overflow:auto}.sidebar strong{display:block;margin-bottom:8px}.sidebar a{display:block;text-decoration:none;color:var(--muted);padding:5px 8px;border-radius:7px;font-size:.92rem}.sidebar a:hover{background:var(--accent2);color:var(--accent)}main{min-width:0}.section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:16px}.section h2{font-size:1.65rem;line-height:1.25;margin:0 0 12px}.section h3{margin:1.3rem 0 .4rem}.lead{color:var(--muted);margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:linear-gradient(180deg,#fff,#fbfcfe)}.card h3{margin:.1rem 0 .4rem}.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--accent2);color:var(--accent)}.callout{background:var(--warning);border:1px solid #f0dfad;border-radius:10px;padding:13px 15px;margin:14px 0}.diagram{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px}.diagram .level{width:min(100%,500px);text-align:center;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff}.arrow{color:var(--accent);font-size:1.3rem;font-weight:800}pre{margin:10px 0 14px;background:var(--code);color:var(--codeText);border-radius:11px;padding:16px;overflow:auto;font: .88rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;position:relative}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace} .copy{float:right;margin:0 0 8px 8px;padding:4px 8px;font-size:.8rem;background:#263246;color:white;border:0}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:#f4f7fa}td code{white-space:nowrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button[aria-selected=true]{background:var(--accent);color:white;border-color:var(--accent)}.query-box{border:1px solid var(--line);padding:14px;border-radius:12px}.query-box label{display:block;font-weight:700;margin:.5rem 0 .2rem}.query-box input,.query-box select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:9px;background:white}.result{background:#edf8f3;border:1px solid #c5e7d7;padding:12px;border-radius:9px;white-space:pre-wrap;overflow:auto;font-family:ui-monospace,monospace;font-size:.9rem}.progress{height:8px;background:#e7ebf1;border-radius:99px;overflow:hidden}.progress div{height:100%;background:var(--accent);width:0;transition:width .2s}.checklist label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.checklist input{margin-top:7px;accent-color:var(--accent)}.operator-search{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:8px 0 14px}.operator-group{margin:16px 0}.operator-group h3{border-bottom:1px solid var(--line);padding-bottom:6px}.operator{display:grid;grid-template-columns:145px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #edf0f5}.operator code{font-weight:800;color:var(--accent)}.footer{text-align:center;color:var(--muted);padding:25px}.small{font-size:.88rem;color:var(--muted)}.hide{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:14px}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}header{padding:30px 20px}.operator{grid-template-columns:110px 1fr}}@media print{.sidebar,button,.query-box,.checklist,.operator-search{display:none!important}.layout{display:block;padding:0}.section{break-inside:avoid;box-shadow:none}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Interactive developer handbook</div>
+  <h1>MongoDB & NoSQL</h1>
+  <p>A practical, beginner-friendly guide to NoSQL fundamentals, MongoDB setup, CRUD, find queries, update operators, data modeling, indexes, aggregation, transactions, and production-minded design.</p>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <strong>On this page</strong>
+  <nav>
+    <a href="#nosql">1. What is NoSQL?</a><a href="#types">2. NoSQL types</a>
+    <a href="#choose">3. When to choose</a><a href="#fundamentals">4. MongoDB basics</a>
+    <a href="#setup">5. Environment setup</a><a href="#crud">6. CRUD operations</a>
+    <a href="#find">7. find() queries</a><a href="#operators">8. Update operators</a>
+    <a href="#atomic">9. Atomic patterns</a><a href="#modeling">10. Data modeling</a>
+    <a href="#indexes">11. Indexes</a><a href="#aggregation">12. Aggregation</a>
+    <a href="#validation">13. Validation & types</a><a href="#transactions">14. Transactions</a>
+    <a href="#advanced">15. Advanced CRUD</a><a href="#practice">16. Practice checklist</a>
+  </nav>
+  <hr>
+  <button onclick="window.print()">Print / Save as PDF</button>
+</aside>
+<main>
+<section class="section" id="nosql">
+<h2>1. What is a NoSQL database?</h2>
+<p><b>NoSQL means “Not Only SQL.”</b> It describes database systems that use data models beyond the traditional relational-table model, or provide alternative ways to store and access data.</p>
+<div class="grid">
+  <div class="card"><span class="pill">Relational</span><h3>SQL databases</h3><p>Tables, rows, columns, relationships and SQL queries.</p><p class="small">Examples: PostgreSQL, MySQL, SQL Server.</p></div>
+  <div class="card"><span class="pill">Multiple models</span><h3>NoSQL databases</h3><p>Documents, key-values, wide columns or graphs, depending on the database.</p><p class="small">Examples: MongoDB, Redis, Cassandra, Neo4j.</p></div>
+</div>
+<h3>E-commerce example</h3>
+<p>A relational design may store customers, orders and products in separate tables. MongoDB may store an order and its line items in one document while keeping customers in a separate collection. Both can be good designs; choose based on read/write patterns, relationships and consistency needs.</p>
+<div class="callout"><b>Remember:</b> NoSQL does not mean “no schema,” and it does not automatically mean faster than SQL. MongoDB supports schema validation, and relational databases can also store JSON.</div>
+</section>
+
+<section class="section" id="types">
+<h2>2. Main types of NoSQL databases</h2>
+<div class="grid">
+ <div class="card"><h3>Document</h3><p>JSON-like documents with nested fields and arrays.</p><p><b>Examples:</b> MongoDB, Couchbase, Amazon DocumentDB.</p><p class="small">Use: product catalogs, profiles, content, order snapshots.</p></div>
+ <div class="card"><h3>Key-value</h3><p>Values accessed by a key.</p><p><b>Examples:</b> Redis, Amazon DynamoDB (also supports richer data models).</p><p class="small">Use: cache, sessions, counters, quick lookups.</p></div>
+ <div class="card"><h3>Wide-column</h3><p>Partition-oriented distributed data models.</p><p><b>Examples:</b> Apache Cassandra, Apache HBase.</p><p class="small">Use: telemetry, event streams, distributed write-heavy workloads.</p></div>
+ <div class="card"><h3>Graph</h3><p>Nodes and edges represent entities and relationships.</p><p><b>Examples:</b> Neo4j, Amazon Neptune.</p><p class="small">Use: fraud detection, recommendations, social networks.</p></div>
+</div>
+<p>Related tools include Elasticsearch for search and analytics and InfluxDB for time-series workloads. Some products support more than one model.</p>
+</section>
+
+<section class="section" id="choose">
+<h2>3. When should you choose NoSQL?</h2>
+<div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Starting point</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Complex joins, financial reporting, relational constraints</td><td>PostgreSQL / MySQL</td><td>Relational queries and constraints</td></tr>
+<tr><td>Nested product or user documents</td><td>MongoDB</td><td>Natural document structure</td></tr>
+<tr><td>Cache and session lookups</td><td>Redis</td><td>Key-based access</td></tr>
+<tr><td>Distributed high-volume event ingestion</td><td>Cassandra / ScyllaDB</td><td>Workload-specific distributed design</td></tr>
+<tr><td>Multi-hop relationship analysis</td><td>Neo4j</td><td>Graph traversal</td></tr>
+<tr><td>Full-text search</td><td>Elasticsearch or a database search feature</td><td>Search-oriented indexing</td></tr>
+</tbody></table></div>
+<p>You can use multiple database technologies in one system. This is called <b>polyglot persistence</b>.</p>
+</section>
+
+<section class="section" id="fundamentals">
+<h2>4. MongoDB fundamentals</h2>
+<p>MongoDB is a document-oriented database. It stores data in <b>BSON</b> (Binary JSON), a binary representation that supports types such as dates, ObjectIds and numeric variants.</p>
+<div class="diagram">
+ <div class="level"><b>Database</b><br><code>shopDB</code></div><div class="arrow">↓ contains</div>
+ <div class="level"><b>Collection</b><br><code>products</code></div><div class="arrow">↓ contains</div>
+ <div class="level"><b>Documents</b><br><code>{ name: "Laptop", price: 65000 }</code></div>
+</div>
+<p>Think of a database as a filing cabinet, a collection as a folder, and a document as a record.</p>
+<div class="table-wrap"><table><thead><tr><th>Relational term</th><th>MongoDB term</th></tr></thead><tbody><tr><td>Table</td><td>Collection</td></tr><tr><td>Row</td><td>Document</td></tr><tr><td>Column</td><td>Field</td></tr><tr><td>Primary key</td><td><code>_id</code></td></tr><tr><td>Join</td><td><code>$lookup</code> or application-side references</td></tr></tbody></table></div>
+<h3>Example document</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>{
+  _id: ObjectId("65a000000000000000000001"),
+  name: "Laptop",
+  price: 65000,
+  inStock: true,
+  tags: ["computer", "work"],
+  specifications: {
+    ram: "16GB",
+    storage: "512GB SSD"
+  }
+}</code></pre>
+<p>MongoDB creates an ObjectId for <code>_id</code> if you omit it. Documents in a collection can have different fields, but consistency and validation remain important.</p>
+</section>
+
+<section class="section" id="setup">
+<h2>5. Environment setup</h2>
+<div class="grid">
+ <div class="card"><h3>MongoDB Atlas</h3><p>Managed cloud database; easiest if you do not want to run a local server.</p><a href="https://www.mongodb.com/atlas" target="_blank" rel="noreferrer">Open MongoDB Atlas ↗</a></div>
+ <div class="card"><h3>Community Server + Compass</h3><p>Run MongoDB locally and use Compass as a graphical database tool.</p><a href="https://www.mongodb.com/try/download/community" target="_blank" rel="noreferrer">Community Server ↗</a><br><a href="https://www.mongodb.com/try/download/compass" target="_blank" rel="noreferrer">Compass ↗</a></div>
+ <div class="card"><h3>Docker (local learning)</h3><p>Repeatable local environment. This command is for development, not a secure production deployment.</p><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>docker run -d \\
+  --name mongodb \\
+  -p 27017:27017 \\
+  -v mongo_data:/data/db \\
+  mongo:8</code></pre></div>
+</div>
+<h3>Connect with mongosh</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>mongosh "mongodb://localhost:27017"</code></pre>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>show dbs
+use shopDB
+db
+db.createCollection("products")
+show collections</code></pre>
+<p><code>use shopDB</code> selects a database. MongoDB generally creates it physically when you first write data.</p>
+<h3>Useful shell commands</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>show dbs
+use shopDB
+show collections
+db.products.getIndexes()
+
+// Destructive: drops collection and all its documents
+db.products.drop()
+
+// Destructive: drops the current database
+db.dropDatabase()</code></pre>
+</section>
+
+<section class="section" id="crud">
+<h2>6. CRUD operations</h2>
+<p>CRUD means Create, Read, Update and Delete. Select a tab to see examples.</p>
+<div class="tabs" role="tablist">
+<button aria-selected="true" onclick="showTab('crud','create',this)">Create</button><button aria-selected="false" onclick="showTab('crud','read',this)">Read</button><button aria-selected="false" onclick="showTab('crud','update',this)">Update</button><button aria-selected="false" onclick="showTab('crud','delete',this)">Delete</button>
+</div>
+<div data-tabgroup="crud" data-tab="create"><h3>Insert documents</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>// One document
+db.products.insertOne({
+  name: "Laptop",
+  price: 65000,
+  category: "Electronics",
+  stock: 10
+})
+
+// Many documents
+db.products.insertMany([
+  { name: "Mouse", price: 800, category: "Electronics", stock: 50 },
+  { name: "Keyboard", price: 1500, category: "Electronics", stock: 25 },
+  { name: "Chair", price: 5000, category: "Furniture", stock: 8 }
+])</code></pre></div>
+<div data-tabgroup="crud" data-tab="read" class="hide"><h3>Read documents</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>db.products.find()
+db.products.findOne({ name: "Laptop" })
+db.products.find({ category: "Electronics" })
+db.products.find({ price: { $gte: 1000 } })</code></pre></div>
+<div data-tabgroup="crud" data-tab="update" class="hide"><h3>Update documents</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>// Update one
+db.products.updateOne(
+  { name: "Laptop" },
+  { $set: { price: 62000 } }
+)
+
+// Update many
+db.products.updateMany(
+  { category: "Electronics" },
+  { $set: { saleEligible: true } }
+)
+
+// Replace all fields except the retained _id
+db.products.replaceOne(
+  { name: "Mouse" },
+  { name: "Wireless Mouse", price: 1200, stock: 40 }
+)</code></pre></div>
+<div data-tabgroup="crud" data-tab="delete" class="hide"><h3>Delete documents</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>db.products.deleteOne({ name: "Notebook" })
+db.products.deleteMany({ stock: 0 })
+
+// CAUTION: deletes every document, but keeps collection
+db.products.deleteMany({})</code></pre><div class="callout">Always inspect a delete filter before executing it. An empty filter matches all documents.</div></div>
+<div class="table-wrap"><table><thead><tr><th>Goal</th><th>Method</th></tr></thead><tbody><tr><td>Insert one / many</td><td><code>insertOne()</code> / <code>insertMany()</code></td></tr><tr><td>Read one / many</td><td><code>findOne()</code> / <code>find()</code></td></tr><tr><td>Update one / many</td><td><code>updateOne()</code> / <code>updateMany()</code></td></tr><tr><td>Replace one</td><td><code>replaceOne()</code></td></tr><tr><td>Delete one / many</td><td><code>deleteOne()</code> / <code>deleteMany()</code></td></tr><tr><td>Update or insert</td><td><code>updateOne(..., { upsert: true })</code></td></tr></tbody></table></div>
+</section>
+
+<section class="section" id="find">
+<h2>7. find() query explorer</h2>
+<p>Use this small interactive builder to assemble common filter queries. It previews the MongoDB query; it does not connect to a database.</p>
+<div class="query-box">
+<label for="field">Field</label><select id="field"><option value="price">price</option><option value="stock">stock</option><option value="category">category</option><option value="name">name</option></select>
+<label for="operator">Operator</label><select id="operator"><option value="$gt">$gt — greater than</option><option value="$gte">$gte — greater than or equal</option><option value="$lt">$lt — less than</option><option value="$lte">$lte — less than or equal</option><option value="$eq">$eq — equals</option><option value="$ne">$ne — not equal</option><option value="$in">$in — one of these values</option><option value="$exists">$exists — field exists</option></select>
+<label for="value">Value (use comma-separated values for $in)</label><input id="value" value="1000" />
+<label><input type="checkbox" id="projection" checked style="width:auto"> Preview projection for name and price</label>
+<div class="tabs"><button class="primary" onclick="buildQuery()">Build query</button><button onclick="resetQuery()">Reset</button></div>
+<div class="result" id="queryResult">{ price: { $gt: 1000 } }</div>
+</div>
+<h3>Common operators</h3>
+<div class="table-wrap"><table><thead><tr><th>Group</th><th>Operators</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Comparison</td><td><code>$eq, $ne, $gt, $gte, $lt, $lte, $in, $nin</code></td><td>Compare field values</td></tr>
+<tr><td>Logical</td><td><code>$and, $or, $nor, $not</code></td><td>Combine or negate conditions</td></tr>
+<tr><td>Element</td><td><code>$exists, $type</code></td><td>Check field presence or BSON type</td></tr>
+<tr><td>Array</td><td><code>$all, $elemMatch, $size</code></td><td>Match array contents or elements</td></tr>
+<tr><td>Evaluation</td><td><code>$regex, $expr, $mod</code></td><td>Pattern match, expression and remainder conditions</td></tr>
+</tbody></table></div>
+<h3>Examples</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>// AND is implicit between fields
+db.products.find({
+  category: "Electronics",
+  price: { $gte: 500, $lte: 50000 },
+  stock: { $gt: 0 }
+})
+
+// OR
+db.products.find({
+  $or: [
+    { category: "Furniture" },
+    { price: { $lt: 500 } }
+  ]
+})
+
+// Array contains all values
+db.products.find({ tags: { $all: ["computer", "work"] } })
+
+// At least one array object satisfies both conditions
+db.orders.find({
+  items: { $elemMatch: { price: { $gt: 1000 }, quantity: { $gte: 2 } } }
+})
+
+// Case-insensitive text match
+db.products.find({ name: { $regex: "laptop", $options: "i" } })</code></pre>
+<h3>Projection, sorting and pagination</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>// Include selected fields
+db.products.find({}, { name: 1, price: 1 })
+
+// Exclude fields (inclusion and exclusion generally cannot be mixed,
+// except for _id)
+db.products.find({}, { _id: 0, stock: 0 })
+
+// Sort ascending / descending
+db.products.find().sort({ price: 1 })
+db.products.find().sort({ price: -1 })
+
+// First five
+db.products.find().limit(5)
+
+// Page 3, 10 per page (simple skip/limit example)
+db.products.find().sort({ _id: 1 }).skip(20).limit(10)</code></pre>
+<div class="callout">For large collections, consider cursor-based pagination rather than large <code>skip()</code> values. Use suitable indexes and inspect query plans.</div>
+</section>
+
+<section class="section" id="operators">
+<h2>8. MongoDB update operators</h2>
+<p>Search or filter the operator list. These are the major update operators and array modifiers used in everyday MongoDB development. The official reference covers the complete version-specific catalog.</p>
+<input class="operator-search" id="operatorSearch" placeholder="Search operators, e.g. $inc, array, rename…" oninput="filterOperators()">
+<div id="operatorList">
+<div class="operator-group"><h3>Field operators</h3>
+<div class="operator"><code>$set</code><span>Set a field to a value.</span></div>
+<div class="operator"><code>$unset</code><span>Remove a field.</span></div>
+<div class="operator"><code>$rename</code><span>Rename a field.</span></div>
+<div class="operator"><code>$inc</code><span>Increment or decrement a numeric field.</span></div>
+<div class="operator"><code>$mul</code><span>Multiply a numeric field.</span></div>
+<div class="operator"><code>$min</code><span>Set the field only if the specified value is smaller.</span></div>
+<div class="operator"><code>$max</code><span>Set the field only if the specified value is larger.</span></div>
+<div class="operator"><code>$currentDate</code><span>Set a field to the current date or timestamp.</span></div>
+<div class="operator"><code>$setOnInsert</code><span>Set a field only when an upsert inserts a document.</span></div>
+</div>
+<div class="operator-group"><h3>Array operators and modifiers</h3>
+<div class="operator"><code>$push</code><span>Append a value to an array.</span></div>
+<div class="operator"><code>$each</code><span>Apply an array operation to multiple values; used as a modifier.</span></div>
+<div class="operator"><code>$addToSet</code><span>Add a value only if it is not already present.</span></div>
+<div class="operator"><code>$pop</code><span>Remove the first (-1) or last (1) array element.</span></div>
+<div class="operator"><code>$pull</code><span>Remove all array elements matching a condition.</span></div>
+<div class="operator"><code>$pullAll</code><span>Remove all occurrences of specified values.</span></div>
+<div class="operator"><code>$position</code><span>Choose insertion position with $push.</span></div>
+<div class="operator"><code>$slice</code><span>Limit the array size with $push.</span></div>
+<div class="operator"><code>$sort</code><span>Sort array elements with $push.</span></div>
+<div class="operator"><code>$</code><span>Update the first array element matched by the query.</span></div>
+<div class="operator"><code>$[]</code><span>Update all elements of an array.</span></div>
+<div class="operator"><code>$[identifier]</code><span>Update array elements that match arrayFilters.</span></div>
+</div>
+<div class="operator-group"><h3>Bitwise operator</h3>
+<div class="operator"><code>$bit</code><span>Apply integer bitwise and, or, or xor operations.</span></div>
+</div>
+</div>
+<h3>Copy-ready examples</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>// Field operators
+db.products.updateOne({ _id: 1 }, { $set: { price: 62000 } })
+db.products.updateOne({ _id: 1 }, { $unset: { status: "" } })
+db.products.updateOne({ _id: 1 }, { $inc: { stock: -1 } })
+db.products.updateOne({ _id: 1 }, { $mul: { price: 0.9 } })
+db.products.updateOne({ _id: 1 }, { $min: { price: 60000 } })
+db.products.updateOne({ _id: 1 }, { $max: { price: 70000 } })
+db.products.updateOne({ _id: 1 }, { $currentDate: { updatedAt: true } })
+
+// Array operators
+db.products.updateOne({ _id: 1 }, { $push: { tags: "portable" } })
+db.products.updateOne({ _id: 1 }, { $push: { tags: { $each: ["office", "travel"] } } })
+db.products.updateOne({ _id: 1 }, { $addToSet: { tags: "computer" } })
+db.products.updateOne({ _id: 1 }, { $pop: { tags: 1 } })
+db.products.updateOne({ _id: 1 }, { $pull: { tags: "work" } })
+db.products.updateOne({ _id: 1 }, { $pullAll: { tags: ["office", "travel"] } })
+
+// $push modifiers: add, sort, then keep at most five
+db.products.updateOne({ _id: 1 }, {
+  $push: { scores: { $each: [80, 95], $sort: -1, $slice: 5, $position: 0 } }
+})
+
+// Bitwise OR
+db.flags.updateOne({ _id: 1 }, { $bit: { permissions: { or: 4 } } })</code></pre>
+<div class="callout"><b>Do not mix up operator families:</b> query operators like <code>$gt</code> select documents; update operators like <code>$set</code> modify documents; aggregation stages like <code>$match</code> and <code>$group</code> process pipelines.</div>
+<p><a href="https://www.mongodb.com/docs/manual/reference/operator/update/" target="_blank" rel="noreferrer">Official MongoDB update operator reference ↗</a></p>
+</section>
+
+<section class="section" id="atomic">
+<h2>9. Atomic updates, upsert and concurrency</h2>
+<p>MongoDB guarantees atomicity for a single-document write. A multi-document operation is not automatically one atomic transaction.</p>
+<h3>Upsert: update or insert</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>db.products.updateOne(
+  { sku: "LAP-001" },
+  {
+    $set: { name: "Laptop", price: 65000 },
+    $setOnInsert: { createdAt: new Date() }
+  },
+  { upsert: true }
+)</code></pre>
+<h3>Safe stock decrement</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>db.products.updateOne(
+  { _id: 1, stock: { $gte: 1 } },
+  { $inc: { stock: -1 } }
+)</code></pre>
+<p>The filter and update are applied atomically to one document. Check <code>matchedCount</code> to know whether stock was reserved. Use a unique SKU index when SKU uniqueness is required.</p>
+<h3>Optimistic concurrency with a version</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>// Only update if the document is still at version 2
+db.products.updateOne(
+  { _id: 1, version: 2 },
+  {
+    $set: { price: 120 },
+    $inc: { version: 1 }
+  }
+)</code></pre>
+<p>If another writer already changed the version, the filter will no longer match. Your application can detect the conflict and retry or ask the user to refresh.</p>
+</section>
+
+<section class="section" id="modeling">
+<h2>10. Data modeling: embedding vs. referencing</h2>
+<p>Design around how data is accessed, how it changes, and how large it can grow. There is no single correct pattern for every relationship.</p>
+<div class="grid">
+<div class="card"><h3>Embedding</h3><p>Put related data inside one document when it is usually read together and remains bounded.</p><pre><code>{
+  name: "Ravi",
+  address: {
+    city: "Bengaluru",
+    pin: "560001"
+  }
+}</code></pre><p class="small">Advantages: straightforward reads and single-document atomic updates.</p></div>
+<div class="card"><h3>Referencing</h3><p>Store another document's identifier when data is shared, independently managed or unbounded.</p><pre><code>{
+  orderId: "ORD-101",
+  customerId: ObjectId("65a000000000000000000001")
+}</code></pre><p class="small">Advantages: avoids duplicating large or frequently changing data.</p></div>
+</div>
+<h3>One-to-one</h3>
+<p>Small user settings can live inside a user document. Store them separately if they are large or independently managed.</p>
+<h3>One-to-many</h3>
+<p>A customer with a small bounded list of addresses may be modeled with embedding. A customer with an unlimited order history should generally reference separate order documents.</p>
+<h3>Many-to-many</h3>
+<p>For students and courses, an enrollment collection can represent the relationship:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>{
+  studentId: ObjectId("65a000000000000000000001"),
+  courseId: ObjectId("65a000000000000000000101"),
+  enrolledAt: new Date()
+}
+
+db.enrollments.createIndex(
+  { studentId: 1, courseId: 1 },
+  { unique: true }
+)</code></pre>
+<h3>Denormalization: keep a snapshot when history matters</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>{
+  orderId: "ORD-101",
+  items: [{
+    productId: "LAP-001",
+    productName: "Laptop",
+    unitPriceAtPurchase: 65000,
+    quantity: 1
+  }]
+}</code></pre>
+<p>The order stores the purchase-time price, so a future product price change does not rewrite purchase history.</p>
+<h3>Join with $lookup</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>db.orders.aggregate([
+  { $match: { _id: ObjectId("65a000000000000000000101") } },
+  {
+    $lookup: {
+      from: "customers",
+      localField: "customerId",
+      foreignField: "_id",
+      as: "customer"
+    }
+  }
+])</code></pre>
+<p><code>$lookup</code> joins data from another collection when needed; do not assume every relationship must be embedded or every read should use a join.</p>
+<div class="callout"><b>Document size limit:</b> a MongoDB BSON document is limited to 16 MiB. Avoid unlimited arrays of orders, logs or events inside one document.</div>
+<p><a href="https://www.mongodb.com/docs/manual/data-modeling/" target="_blank" rel="noreferrer">Official data modeling guide ↗</a></p>
+</section>
+
+<section class="section" id="indexes">
+<h2>11. Indexes and query performance</h2>
+<p>An index helps MongoDB find matching documents without scanning the whole collection. Indexes improve many reads but consume storage and add write overhead.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>// Single-field
+db.products.createIndex({ name: 1 })
+
+// Descending
+db.products.createIndex({ price: -1 })
+
+// Compound
+db.products.createIndex({ category: 1, price: 1 })
+
+// Unique SKU
+db.products.createIndex({ sku: 1 }, { unique: true })
+
+// Inspect execution plan
+db.products.find({
+  category: "Electronics",
+  price: { $gt: 1000 }
+}).explain("executionStats")</code></pre>
+<p>Look for stages such as <code>IXSCAN</code> (index scan) and <code>COLLSCAN</code> (collection scan). Neither stage alone proves the query is good or bad; review the actual execution statistics.</p>
+<p>Compound index field order matters. An index on <code>{ category: 1, price: 1 }</code> can support many queries filtering by category and price, and queries filtering by category alone.</p>
+</section>
+
+<section class="section" id="aggregation">
+<h2>12. Aggregation pipeline</h2>
+<p>Aggregation processes documents through stages. It is useful for reporting, calculations, reshaping and joining.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>db.products.aggregate([
+  { $match: { stock: { $gt: 0 } } },
+  {
+    $group: {
+      _id: "$category",
+      totalProducts: { $sum: 1 },
+      totalUnits: { $sum: "$stock" },
+      inventoryValue: {
+        $sum: { $multiply: ["$price", "$stock"] }
+      }
+    }
+  },
+  { $sort: { inventoryValue: -1 } }
+])</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>What it does</th></tr></thead><tbody><tr><td><code>$match</code></td><td>Filters documents</td></tr><tr><td><code>$group</code></td><td>Groups and calculates totals</td></tr><tr><td><code>$project</code></td><td>Selects or computes output fields</td></tr><tr><td><code>$sort</code></td><td>Sorts documents</td></tr><tr><td><code>$limit</code></td><td>Restricts number of output documents</td></tr><tr><td><code>$unwind</code></td><td>Creates an output document for each array element</td></tr><tr><td><code>$lookup</code></td><td>Joins matching documents from another collection</td></tr></tbody></table></div>
+<p><a href="https://www.mongodb.com/docs/manual/core/aggregation-pipeline/" target="_blank" rel="noreferrer">Aggregation pipeline documentation ↗</a></p>
+</section>
+
+<section class="section" id="validation">
+<h2>13. Schema validation and BSON types</h2>
+<p>Flexible schema is not the same as unvalidated data. You can require fields and constrain their types.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>db.createCollection("validatedProducts", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["name", "price"],
+      properties: {
+        name: { bsonType: "string" },
+        price: {
+          bsonType: ["int", "long", "double", "decimal"],
+          minimum: 0
+        },
+        stock: {
+          bsonType: ["int", "long"],
+          minimum: 0
+        }
+      }
+    }
+  }
+})</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Example</th><th>Use</th></tr></thead><tbody><tr><td>String</td><td><code>"Laptop"</code></td><td>Names and text</td></tr><tr><td>Int32 / Int64</td><td><code>NumberInt(10)</code>, <code>NumberLong("9000000000")</code></td><td>Integer counts</td></tr><tr><td>Double</td><td><code>19.99</code></td><td>Floating-point values</td></tr><tr><td>Decimal128</td><td><code>NumberDecimal("19.99")</code></td><td>Precise decimal arithmetic</td></tr><tr><td>Boolean</td><td><code>true</code></td><td>Flags</td></tr><tr><td>Date</td><td><code>new Date()</code></td><td>Timestamps</td></tr><tr><td>ObjectId</td><td><code>ObjectId()</code></td><td>Identifiers</td></tr><tr><td>Array / document</td><td><code>["red"]</code>, <code>{ city: "Chennai" }</code></td><td>Lists and nested objects</td></tr><tr><td>Null</td><td><code>null</code></td><td>Explicit empty value</td></tr></tbody></table></div>
+<p>Missing fields and fields set to <code>null</code> are different. For financial amounts, consider Decimal128 or integer minor units instead of binary floating-point values.</p>
+</section>
+
+<section class="section" id="transactions">
+<h2>14. Transactions and consistency</h2>
+<p>Single-document writes are atomic. For an operation that must update multiple documents together—such as transferring money between two accounts—use a multi-document transaction when supported by your deployment.</p>
+<ol><li>Start a transaction.</li><li>Debit the sender.</li><li>Credit the receiver.</li><li>Commit if both operations succeed; otherwise abort.</li></ol>
+<p>Transactions require a suitable deployment, such as a replica set or sharded cluster. They have overhead, so use a single-document atomic update when it correctly models the business operation.</p>
+<p><a href="https://www.mongodb.com/docs/manual/core/transactions/" target="_blank" rel="noreferrer">Transactions documentation ↗</a></p>
+</section>
+
+<section class="section" id="advanced">
+<h2>15. Advanced CRUD patterns</h2>
+<h3>Find and update</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>db.products.findOneAndUpdate(
+  { sku: "LAP-001" },
+  {
+    $set: { price: 62000 },
+    $currentDate: { updatedAt: true }
+  },
+  { returnDocument: "after" }
+)</code></pre>
+<h3>Find and delete</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>db.products.findOneAndDelete({ sku: "LAP-001" })</code></pre>
+<h3>Bulk write</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>db.products.bulkWrite([
+  {
+    updateOne: {
+      filter: { sku: "LAP-001" },
+      update: { $set: { price: 62000 } }
+    }
+  },
+  {
+    updateOne: {
+      filter: { sku: "MOU-001" },
+      update: { $inc: { stock: 10 } }
+    }
+  },
+  {
+    insertOne: {
+      document: { sku: "KEY-001", name: "Keyboard", price: 1500 }
+    }
+  }
+])</code></pre>
+<p>Bulk writes reduce round trips. Ordered bulk operations run in order by default; unordered operations may execute in a different order and continue after certain individual errors.</p>
+<h3>Common mistakes to avoid</h3>
+<ul><li>Running updates or deletes with an overly broad filter.</li><li>Replacing a nested object when you meant to update one dotted field, such as <code>"address.city"</code>.</li><li>Confusing a string ID with an ObjectId.</li><li>Embedding unlimited histories in a single document.</li><li>Forgetting indexes, schema validation, backups, authentication and access control.</li></ul>
+</section>
+
+<section class="section" id="practice">
+<h2>16. Hands-on practice checklist</h2>
+<p class="lead">Tick each task as you complete it in your own MongoDB environment. Your progress is tracked in this page while it remains open.</p>
+<div class="progress"><div id="progressBar"></div></div><p id="progressText" class="small">0 of 14 complete</p>
+<div class="checklist" id="checklist">
+<label><input type="checkbox"> Create a <code>shopDB</code> database and <code>products</code> collection.</label>
+<label><input type="checkbox"> Insert five products with <code>insertMany()</code>.</label>
+<label><input type="checkbox"> Use <code>find()</code> and <code>findOne()</code>.</label>
+<label><input type="checkbox"> Filter products with <code>$gt</code> and <code>$in</code>.</label>
+<label><input type="checkbox"> Apply projection, sorting and limit.</label>
+<label><input type="checkbox"> Update a field with <code>$set</code>.</label>
+<label><input type="checkbox"> Change stock using <code>$inc</code>.</label>
+<label><input type="checkbox"> Add and remove array values.</label>
+<label><input type="checkbox"> Use <code>upsert: true</code>.</label>
+<label><input type="checkbox"> Delete one document and matching documents.</label>
+<label><input type="checkbox"> Create a unique index on SKU.</label>
+<label><input type="checkbox"> Build an aggregation pipeline for inventory value.</label>
+<label><input type="checkbox"> Model customers and orders using references or embedding.</label>
+<label><input type="checkbox"> Explain why a single-document update is atomic.</label>
+</div>
+<button class="primary" onclick="resetChecklist()">Reset checklist</button>
+</section>
+
+<section class="section">
+<h2>Official references</h2>
+<ul>
+<li><a href="https://www.mongodb.com/docs/manual/" target="_blank" rel="noreferrer">MongoDB Manual</a></li>
+<li><a href="https://www.mongodb.com/docs/manual/crud/" target="_blank" rel="noreferrer">CRUD operations</a></li>
+<li><a href="https://www.mongodb.com/docs/manual/reference/operator/query/" target="_blank" rel="noreferrer">Query operators</a></li>
+<li><a href="https://www.mongodb.com/docs/manual/reference/operator/update/" target="_blank" rel="noreferrer">Update operators</a></li>
+<li><a href="https://www.mongodb.com/docs/manual/data-modeling/" target="_blank" rel="noreferrer">Data modeling</a></li>
+<li><a href="https://www.mongodb.com/docs/manual/indexes/" target="_blank" rel="noreferrer">Indexes</a></li>
+</ul>
+<div class="callout"><b>Final principle:</b> MongoDB is more than a place to store JSON. Its strengths come from designing documents, indexes and atomic updates around how the application actually accesses and changes data.</div>
+</section>
+</main>
+</div>
+<div class="footer">MongoDB & NoSQL Interactive Learning Guide · Learn by running the examples in mongosh or Compass.</div>
+<script>
+function copyCode(btn){const code=btn.parentElement.querySelector('code');const text=code.innerText; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{const old=btn.innerText;btn.innerText='Copied!';setTimeout(()=>btn.innerText=old,1200)}).catch(()=>fallbackCopy(text,btn))}else fallbackCopy(text,btn)}
+function fallbackCopy(text,btn){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');btn.innerText='Copied!';setTimeout(()=>btn.innerText='Copy',1200)}catch(e){}t.remove()}
+function showTab(group,tab,button){document.querySelectorAll('[data-tabgroup="'+group+'"]').forEach(el=>el.classList.toggle('hide',el.dataset.tab!==tab));button.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b===button)))}
+function buildQuery(){const field=document.getElementById('field').value,op=document.getElementById('operator').value,raw=document.getElementById('value').value.trim();let val=raw;if(op==='$exists')val=/^(true|1|yes)$/i.test(raw);else if(op==='$in')val=raw.split(',').map(s=>s.trim()).filter(Boolean).map(s=>{if(s==='true')return true;if(s==='false')return false;if(s!==''&&!isNaN(Number(s)))return Number(s);return s});else if(raw!==''&&!isNaN(Number(raw)))val=Number(raw);else if(raw==='true')val=true;else if(raw==='false')val=false;let query;if(op==='$eq')query=`{ ${field}: ${JSON.stringify(val)} }`;else query=`{ ${field}: { ${op}: ${JSON.stringify(val)} } }`;if(document.getElementById('projection').checked)query+='\\n\\nProjection: { name: 1, price: 1, _id: 0 }';document.getElementById('queryResult').textContent=query}
+function resetQuery(){document.getElementById('field').value='price';document.getElementById('operator').value='$gt';document.getElementById('value').value='1000';document.getElementById('projection').checked=true;buildQuery()}
+function filterOperators(){const q=document.getElementById('operatorSearch').value.toLowerCase();document.querySelectorAll('#operatorList .operator').forEach(el=>el.classList.toggle('hide',!el.innerText.toLowerCase().includes(q)));document.querySelectorAll('#operatorList .operator-group').forEach(g=>g.classList.toggle('hide',![...g.querySelectorAll('.operator')].some(o=>!o.classList.contains('hide'))))}
+function updateProgress(){const checks=[...document.querySelectorAll('#checklist input')],done=checks.filter(c=>c.checked).length;document.getElementById('progressBar').style.width=(done/checks.length*100)+'%';document.getElementById('progressText').textContent=done+' of '+checks.length+' complete'}
+function resetChecklist(){document.querySelectorAll('#checklist input').forEach(c=>c.checked=false);updateProgress()}
+document.querySelectorAll('#checklist input').forEach(c=>c.addEventListener('change',updateProgress));buildQuery();updateProgress();
+</script>
+</body>
+</html>

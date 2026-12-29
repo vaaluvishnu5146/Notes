@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Learning Workbook</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--text:#172033;--muted:#65718a;--line:#dfe5ef;--accent:#315ee7;--soft:#eaf0ff;--code:#111827;--green:#16845b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#162d62,#315ee7);color:white;padding:44px 20px 38px}header .wrap,main{max-width:1100px;margin:auto}header h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 14px}header p{max-width:750px;margin:0;color:#e3eaff}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-weight:750;font-size:.75rem;color:#c8d6ff}
+.layout{max-width:1100px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+nav{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}nav h2{font-size:1rem;margin:0 0 8px}nav a{display:block;padding:8px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-size:.92rem}nav a:hover{background:var(--soft);color:var(--accent)}
+main{min-width:0;margin:0}.intro,.lesson,.project{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);margin-bottom:20px;box-shadow:0 5px 20px #17203308}
+h2{font-size:1.65rem;line-height:1.25;margin:0 0 14px}h3{font-size:1.15rem;margin:24px 0 8px}h4{margin:16px 0 6px}p{margin:8px 0 14px}.muted{color:var(--muted)}.pill{display:inline-block;background:var(--soft);color:#2449b7;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:700;margin-bottom:12px}
+pre{background:var(--code);color:#e5edf9;padding:17px;border-radius:12px;overflow:auto;font: .88rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}p code,li code,td code{background:#edf1f8;border-radius:4px;padding:2px 5px;color:#243b70}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.94rem}th,td{text-align:left;vertical-align:top;border:1px solid var(--line);padding:10px 12px}th{background:#f0f3f9}
+.callout{border-left:4px solid var(--accent);background:#f0f4ff;padding:12px 15px;border-radius:0 9px 9px 0;margin:14px 0}.task-list{list-style:none;padding:0;margin:10px 0}.task-list li{padding:7px 0;border-bottom:1px solid #edf0f5}.task-list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.task-list input{margin-top:6px;accent-color:var(--green);width:17px;height:17px;flex-shrink:0}.task-list input:checked+span{text-decoration:line-through;color:var(--muted)}
+.progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.9rem;color:var(--muted)}.progress{height:7px;background:#e6eaf2;border-radius:99px;overflow:hidden;margin:8px 0 14px}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini{border:1px solid var(--line);border-radius:12px;padding:15px}.mini h4{margin-top:0}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}.btn{border:0;background:var(--accent);color:white;padding:9px 13px;border-radius:8px;cursor:pointer;font:inherit;font-size:.9rem}.btn.secondary{background:#e8edf7;color:#263451}.button-row{display:flex;gap:8px;flex-wrap:wrap}
+.demo{border:1px dashed #bac5d8;border-radius:12px;padding:16px;margin:12px 0}.demo h1{font-size:1.6rem}.demo h2{font-size:1.3rem}.demo button{padding:8px 12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:static}nav .nav-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.grid{grid-template-columns:1fr}}
+@media(max-width:480px){nav .nav-links{grid-template-columns:1fr}header{padding:34px 18px}.layout{padding:0 10px;margin-top:12px}table{font-size:.85rem}th,td{padding:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Beginner-friendly • Practice workbook</div><h1>HTML Learning Workbook</h1><p>Learn the foundations of HTML with clear definitions, reasons to use each concept, copyable examples, and hands-on tasks. Work through the six modules, then build your own learning portal.</p></div></header>
+<div class="layout">
+<nav aria-label="Workbook navigation"><h2>On this page</h2><div class="nav-links">
+<a href="#start">How to use</a><a href="#structure">1. Document structure</a><a href="#elements">2. Tags &amp; elements</a><a href="#text">3. Text &amp; formatting</a><a href="#lists">4. Lists, tables &amp; semantics</a><a href="#forms">5. Forms &amp; inputs</a><a href="#media">6. Audio, video &amp; iframe</a><a href="#project">Final project</a><a href="#revision">Quick revision</a>
+</div><hr><button class="btn secondary" id="resetTasks" type="button">Reset all checklists</button></nav>
+<main>
+<section class="intro" id="start"><span class="pill">Before you begin</span><h2>How to use this workbook</h2><p><strong>HTML</strong> (HyperText Markup Language) defines the structure and meaning of web content. Think of a website as a house: HTML is the structure, CSS is the appearance, and JavaScript adds behavior.</p><ol><li>Create a folder for your practice files.</li><li>Open a text editor and save each example as an <code>.html</code> file.</li><li>Open the file in a browser and compare the result.</li><li>Complete the task checklist for each module.</li></ol><div class="callout"><strong>Learning tip:</strong> Type the code yourself instead of only copying it. Change the content, predict the result, then refresh the browser.</div></section>
+
+<section class="lesson" id="structure"><span class="pill">Module 01</span><h2>HTML document structure</h2><h3>Definition</h3><p>An HTML document has a standard structure that helps the browser interpret page metadata and visible content.</p><h3>Why use it?</h3><p>It establishes the page language, character encoding, mobile viewport, browser-tab title, and content area.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+  &lt;p&gt;This is my first HTML page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<table><thead><tr><th>Code</th><th>Purpose</th></tr></thead><tbody><tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Requests modern HTML standards mode.</td></tr><tr><td><code>&lt;html lang="en"&gt;</code></td><td>Root element; declares the page language.</td></tr><tr><td><code>&lt;head&gt;</code></td><td>Contains metadata and resource references.</td></tr><tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Sets character encoding.</td></tr><tr><td><code>viewport</code> metadata</td><td>Helps the page adapt to mobile screens.</td></tr><tr><td><code>&lt;title&gt;</code></td><td>Sets the browser-tab title.</td></tr><tr><td><code>&lt;body&gt;</code></td><td>Contains the page content.</td></tr></tbody></table>
+<h3>Workbook example</h3><p>Create a personal profile page with your name as the main heading, two paragraphs about your interests, a meaningful page title, and the mobile viewport metadata.</p>
+<div class="progress-row"><strong>Tasks</strong><span class="count">0 of 5 complete</span></div><div class="progress"><span></span></div>
+<ul class="task-list"><li><label><input type="checkbox"><span>Create an <code>index.html</code> file.</span></label></li><li><label><input type="checkbox"><span>Add the HTML5 document declaration.</span></label></li><li><label><input type="checkbox"><span>Add <code>head</code>, <code>title</code>, and <code>body</code>.</span></label></li><li><label><input type="checkbox"><span>Add a heading and two paragraphs.</span></label></li><li><label><input type="checkbox"><span>Open the file in a browser and inspect it.</span></label></li></ul></section>
+
+<section class="lesson" id="elements"><span class="pill">Module 02</span><h2>Tags and elements</h2><h3>Definition</h3><p>A <strong>tag</strong> is markup written inside angle brackets. An <strong>element</strong> is the complete structure, including its tags and content where applicable.</p><pre><code>&lt;p&gt;Hello, world!&lt;/p&gt;</code></pre><p><code>&lt;p&gt;</code> is the opening tag, the words are the content, <code>&lt;/p&gt;</code> is the closing tag, and the complete paragraph is the element.</p>
+<div class="grid"><div class="mini"><h4>Paired elements</h4><pre><code>&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;p&gt;Learn HTML.&lt;/p&gt;
+&lt;a href="https://example.com"&gt;
+  Visit site
+&lt;/a&gt;</code></pre><p class="muted">Typically have opening and closing tags.</p></div><div class="mini"><h4>Void elements</h4><pre><code>&lt;img src="profile.jpg"
+     alt="Profile photo"&gt;
+&lt;br&gt;
+&lt;hr&gt;
+&lt;input type="text"&gt;</code></pre><p class="muted">Do not have closing tags or child elements. A trailing slash is optional in HTML5.</p></div></div>
+<h3>Attributes and nesting</h3><pre><code>&lt;a href="https://example.com"
+   target="_blank" rel="noopener"&gt;
+  Open example
+&lt;/a&gt;
+
+&lt;div class="profile"&gt;
+  &lt;h2&gt;Developer Profile&lt;/h2&gt;
+  &lt;p&gt;I build &lt;strong&gt;web apps&lt;/strong&gt;.&lt;/p&gt;
+&lt;/div&gt;</code></pre><p>Attributes provide extra information or behavior. Nest elements in the correct order: close the innermost element first.</p>
+<h3>Workbook example</h3><p>Make a small profile card with a heading, paragraph, website link, and image with meaningful alternative text.</p><div class="progress-row"><strong>Tasks</strong><span class="count">0 of 5 complete</span></div><div class="progress"><span></span></div><ul class="task-list"><li><label><input type="checkbox"><span>Create three paragraphs using <code>p</code>.</span></label></li><li><label><input type="checkbox"><span>Create a link using <code>href</code>.</span></label></li><li><label><input type="checkbox"><span>Insert an image with <code>alt</code> text.</span></label></li><li><label><input type="checkbox"><span>Nest a heading and paragraph inside a <code>div</code>.</span></label></li><li><label><input type="checkbox"><span>Identify five void and five paired elements.</span></label></li></ul></section>
+
+<section class="lesson" id="text"><span class="pill">Module 03</span><h2>Headings, paragraphs and formatting</h2><h3>Definition</h3><p>These elements organize text into meaningful sections and emphasize important information.</p><h3>Why use them?</h3><p>They help readers scan content, understand hierarchy, and identify important text. Logical headings also support accessibility.</p>
+<h3>Headings: <code>h1</code> to <code>h6</code></h3><pre><code>&lt;h1&gt;Java Programming&lt;/h1&gt;
+&lt;h2&gt;Object-Oriented Programming&lt;/h2&gt;
+&lt;h3&gt;Inheritance&lt;/h3&gt;
+&lt;h4&gt;Method Overriding&lt;/h4&gt;
+&lt;h5&gt;Runtime Polymorphism&lt;/h5&gt;
+&lt;h6&gt;Example Notes&lt;/h6&gt;</code></pre><p>Choose heading levels according to the content hierarchy, not simply to make text larger or smaller.</p>
+<h3>Paragraphs and breaks</h3><table><thead><tr><th>Tag</th><th>Purpose</th></tr></thead><tbody><tr><td><code>&lt;p&gt;</code></td><td>Paragraph of text.</td></tr><tr><td><code>&lt;br&gt;</code></td><td>Line break within content.</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>Thematic break between sections.</td></tr><tr><td><code>&lt;pre&gt;</code></td><td>Preserves whitespace and line breaks.</td></tr></tbody></table>
+<h3>Formatting examples</h3><pre><code>&lt;p&gt;&lt;strong&gt;Important:&lt;/strong&gt; Save your work.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Please read carefully.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Price: &lt;del&gt;₹1,000&lt;/del&gt; ₹799&lt;/p&gt;
+&lt;p&gt;Offer: &lt;mark&gt;20% discount&lt;/mark&gt;&lt;/p&gt;
+&lt;p&gt;Water formula: H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
+&lt;p&gt;Square: x&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;Use the &lt;code&gt;map()&lt;/code&gt; method.&lt;/p&gt;
+&lt;blockquote&gt;Practice makes concepts easier.&lt;/blockquote&gt;</code></pre>
+<table><thead><tr><th>Tag</th><th>Meaning</th></tr></thead><tbody><tr><td><code>strong</code></td><td>Strong importance</td></tr><tr><td><code>b</code></td><td>Draws attention without necessarily adding importance</td></tr><tr><td><code>em</code></td><td>Emphasis</td></tr><tr><td><code>i</code></td><td>Alternate voice or convention, such as a technical term</td></tr><tr><td><code>mark</code></td><td>Highlighted text</td></tr><tr><td><code>small</code></td><td>Fine print or side comments</td></tr><tr><td><code>del</code> / <code>ins</code></td><td>Deleted / inserted content</td></tr><tr><td><code>sub</code> / <code>sup</code></td><td>Subscript / superscript</td></tr><tr><td><code>code</code></td><td>Inline computer code</td></tr><tr><td><code>blockquote</code></td><td>Block quotation</td></tr></tbody></table>
+<div class="callout"><strong>Remember:</strong> <code>strong</code> and <code>em</code> convey meaning. <code>b</code> and <code>i</code> do not necessarily convey the same importance or emphasis.</div>
+<h3>Workbook example</h3><p>Build a course description with one main heading, two section headings, three paragraphs, a highlighted phrase, a code example, and a quotation.</p><div class="progress-row"><strong>Tasks</strong><span class="count">0 of 5 complete</span></div><div class="progress"><span></span></div><ul class="task-list"><li><label><input type="checkbox"><span>Create a page with <code>h1</code>, <code>h2</code>, and <code>h3</code>.</span></label></li><li><label><input type="checkbox"><span>Write three paragraphs about a favorite technology.</span></label></li><li><label><input type="checkbox"><span>Use <code>strong</code>, <code>em</code>, and <code>mark</code>.</span></label></li><li><label><input type="checkbox"><span>Display H₂O and x² using <code>sub</code> and <code>sup</code>.</span></label></li><li><label><input type="checkbox"><span>Show a Java statement using <code>code</code>.</span></label></li></ul></section>
+
+<section class="lesson" id="lists"><span class="pill">Module 04</span><h2>Lists, tables and semantic tags</h2><h3>A. Lists</h3><p><strong>Definition:</strong> Lists group related items. Use them for menus, shopping lists, steps, features, and definitions.</p><div class="grid"><div class="mini"><h4>Unordered list</h4><pre><code>&lt;ul&gt;
+  &lt;li&gt;React&lt;/li&gt;
+  &lt;li&gt;Java&lt;/li&gt;
+  &lt;li&gt;MongoDB&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div><div class="mini"><h4>Ordered list</h4><pre><code>&lt;ol&gt;
+  &lt;li&gt;Learn HTML&lt;/li&gt;
+  &lt;li&gt;Learn CSS&lt;/li&gt;
+  &lt;li&gt;Learn JavaScript&lt;/li&gt;
+&lt;/ol&gt;</code></pre></div></div><h4>Description list</h4><pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Defines webpage structure.&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Controls presentation.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+<h3>B. Tables</h3><p>Tables represent information in rows and columns. Use them for directories, reports, comparisons, and tabular records—not for page layout.</p><pre><code>&lt;table&gt;
+  &lt;caption&gt;Employee Directory&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;ID&lt;/th&gt;
+      &lt;th scope="col"&gt;Name&lt;/th&gt;
+      &lt;th scope="col"&gt;Role&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;101&lt;/td&gt;&lt;td&gt;Anu&lt;/td&gt;&lt;td&gt;Developer&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;102&lt;/td&gt;&lt;td&gt;Rahul&lt;/td&gt;&lt;td&gt;Tester&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre><table><thead><tr><th>Tag / attribute</th><th>Purpose</th></tr></thead><tbody><tr><td><code>table</code></td><td>Creates the table.</td></tr><tr><td><code>caption</code></td><td>Describes the table.</td></tr><tr><td><code>thead</code>, <code>tbody</code>, <code>tfoot</code></td><td>Groups header, body, and footer rows.</td></tr><tr><td><code>tr</code></td><td>Creates a row.</td></tr><tr><td><code>th</code></td><td>Header cell.</td></tr><tr><td><code>td</code></td><td>Data cell.</td></tr><tr><td><code>colspan</code>, <code>rowspan</code></td><td>Make a cell span multiple columns or rows.</td></tr></tbody></table><p>HTML defines the table structure; CSS controls its appearance.</p>
+<h3>C. Semantic HTML</h3><p>Semantic elements communicate the purpose of content to browsers, assistive technologies, and developers. They make the page easier to understand, maintain, and navigate.</p><pre><code>&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Tech Learning Hub&lt;/h1&gt;&lt;/header&gt;
+  &lt;nav&gt;
+    &lt;a href="#courses"&gt;Courses&lt;/a&gt;
+    &lt;a href="#about"&gt;About&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;section id="courses"&gt;
+      &lt;h2&gt;Available Courses&lt;/h2&gt;
+      &lt;article&gt;
+        &lt;h3&gt;HTML Fundamentals&lt;/h3&gt;
+        &lt;p&gt;Learn to build structured web pages.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+    &lt;aside&gt;Recommended: Practice every day.&lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;Copyright 2026 Tech Learning Hub&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+<table><thead><tr><th>Element</th><th>Typical purpose</th></tr></thead><tbody><tr><td><code>header</code></td><td>Introductory content or site header</td></tr><tr><td><code>nav</code></td><td>Navigation links</td></tr><tr><td><code>main</code></td><td>Primary page content</td></tr><tr><td><code>section</code></td><td>Thematic group of related content</td></tr><tr><td><code>article</code></td><td>Self-contained content, such as a post</td></tr><tr><td><code>aside</code></td><td>Related or supplementary content</td></tr><tr><td><code>footer</code></td><td>Footer information</td></tr></tbody></table>
+<h3>Workbook example</h3><p>Create a shopping list, a numbered installation guide, a student table with four rows, and a semantic blog layout.</p><div class="progress-row"><strong>Tasks</strong><span class="count">0 of 5 complete</span></div><div class="progress"><span></span></div><ul class="task-list"><li><label><input type="checkbox"><span>Create ordered and unordered lists.</span></label></li><li><label><input type="checkbox"><span>Build a table with four columns and five data rows.</span></label></li><li><label><input type="checkbox"><span>Use <code>thead</code>, <code>tbody</code>, <code>th</code>, and <code>td</code>.</span></label></li><li><label><input type="checkbox"><span>Create a page with semantic HTML5 elements.</span></label></li><li><label><input type="checkbox"><span>Use <code>colspan</code> or <code>rowspan</code> in a timetable.</span></label></li></ul></section>
+
+<section class="lesson" id="forms"><span class="pill">Module 05</span><h2>Forms and input elements</h2><h3>Definition</h3><p>An HTML form collects information from users and provides a way to submit it for processing.</p><h3>Why use forms?</h3><p>Registration, login, contact pages, search, job applications, checkout, and business-data entry.</p>
+<h3>Common input types</h3><table><thead><tr><th>Type</th><th>Use</th></tr></thead><tbody><tr><td><code>text</code></td><td>Names and general text</td></tr><tr><td><code>password</code></td><td>Password entry</td></tr><tr><td><code>email</code></td><td>Email with basic format validation</td></tr><tr><td><code>number</code></td><td>Numeric values</td></tr><tr><td><code>tel</code></td><td>Telephone number</td></tr><tr><td><code>date</code></td><td>Date selection</td></tr><tr><td><code>radio</code></td><td>Choose one option in a group</td></tr><tr><td><code>checkbox</code></td><td>Choose one or more options</td></tr><tr><td><code>file</code></td><td>Select files</td></tr><tr><td><code>range</code></td><td>Slider input</td></tr><tr><td><code>color</code></td><td>Color picker</td></tr><tr><td><code>submit</code> / <code>reset</code></td><td>Submit / reset controls</td></tr><tr><td><code>hidden</code></td><td>Hidden form value; not a security mechanism</td></tr></tbody></table>
+<h3>Workbook example: Student registration</h3><pre><code>&lt;form action="/register" method="post"&gt;
+  &lt;label for="name"&gt;Full name:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+
+  &lt;label for="password"&gt;Password:&lt;/label&gt;
+  &lt;input type="password" id="password" name="password"
+         minlength="8" required&gt;
+
+  &lt;p&gt;Learning preference:&lt;/p&gt;
+  &lt;label&gt;&lt;input type="radio" name="mode" value="online"&gt; Online&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="mode" value="offline"&gt; Offline&lt;/label&gt;
+
+  &lt;label for="course"&gt;Course:&lt;/label&gt;
+  &lt;select id="course" name="course"&gt;
+    &lt;option value="html"&gt;HTML&lt;/option&gt;
+    &lt;option value="css"&gt;CSS&lt;/option&gt;
+    &lt;option value="javascript"&gt;JavaScript&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="comments"&gt;Comments:&lt;/label&gt;
+  &lt;textarea id="comments" name="comments" rows="4"&gt;&lt;/textarea&gt;
+
+  &lt;label&gt;&lt;input type="checkbox" name="terms" required&gt;
+    I agree to the terms.&lt;/label&gt;
+  &lt;button type="submit"&gt;Register&lt;/button&gt;
+  &lt;button type="reset"&gt;Clear&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<h3>Important form attributes</h3><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody><tr><td><code>action</code></td><td>Where the form submits data</td></tr><tr><td><code>method</code></td><td>HTTP method, commonly GET or POST</td></tr><tr><td><code>name</code></td><td>Key used in submitted form data</td></tr><tr><td><code>id</code></td><td>Unique identifier, often referenced by a label</td></tr><tr><td><code>value</code></td><td>Default or submitted value, depending on control</td></tr><tr><td><code>placeholder</code></td><td>Hint shown inside an empty field</td></tr><tr><td><code>required</code></td><td>Requires a value before submission</td></tr><tr><td><code>minlength</code> / <code>maxlength</code></td><td>Text-length constraints</td></tr><tr><td><code>min</code> / <code>max</code></td><td>Numeric or date boundaries, where supported</td></tr><tr><td><code>pattern</code></td><td>Regular-expression constraint for supported inputs</td></tr><tr><td><code>autocomplete</code></td><td>Hints whether saved values may be used</td></tr><tr><td><code>disabled</code> / <code>readonly</code></td><td>Disables a control / prevents editing of supported controls</td></tr></tbody></table>
+<div class="callout"><strong>GET vs POST:</strong> GET places form data in the URL query string and suits searches and filters. POST sends data in the request body and is common for creating records. POST alone does not secure data; use HTTPS and server-side protections.</div>
+<p><strong>Important:</strong> This example demonstrates HTML structure and validation. Submitting it requires a working backend endpoint at <code>/register</code>; without one, it will not register a student.</p>
+<h3>Workbook tasks</h3><div class="progress-row"><strong>Tasks</strong><span class="count">0 of 6 complete</span></div><div class="progress"><span></span></div><ul class="task-list"><li><label><input type="checkbox"><span>Create a registration form with six or more fields.</span></label></li><li><label><input type="checkbox"><span>Associate labels with every field.</span></label></li><li><label><input type="checkbox"><span>Use radio buttons for learning mode.</span></label></li><li><label><input type="checkbox"><span>Add a select menu and textarea.</span></label></li><li><label><input type="checkbox"><span>Add required, minlength, and appropriate input types.</span></label></li><li><label><input type="checkbox"><span>Inspect form submission using browser developer tools.</span></label></li></ul></section>
+
+<section class="lesson" id="media"><span class="pill">Module 06</span><h2>Audio, video and iframe integration</h2><h3>Definition</h3><p>HTML elements let you play media or embed external content in a web page.</p><h3>Why use them?</h3><ul><li><strong>Audio:</strong> recorded lessons, podcasts, and sound.</li><li><strong>Video:</strong> tutorials, demonstrations, and presentations.</li><li><strong>Iframe:</strong> maps, videos, documents, and other embeddable resources.</li></ul>
+<h3>A. Audio with <code>&lt;audio&gt;</code></h3><pre><code>&lt;audio controls&gt;
+  &lt;source src="lesson.mp3" type="audio/mpeg"&gt;
+  &lt;source src="lesson.ogg" type="audio/ogg"&gt;
+  Your browser does not support audio playback.
+&lt;/audio&gt;</code></pre><p><code>controls</code> displays playback controls. <code>autoplay</code> may be blocked by browsers; <code>loop</code> repeats media; <code>muted</code> starts it muted; <code>preload</code> hints how much media to load.</p>
+<h3>B. Video with <code>&lt;video&gt;</code></h3><pre><code>&lt;video width="640" controls poster="thumbnail.jpg"&gt;
+  &lt;source src="html-tutorial.mp4" type="video/mp4"&gt;
+  &lt;source src="html-tutorial.webm" type="video/webm"&gt;
+  Your browser does not support video playback.
+&lt;/video&gt;</code></pre><p>The <code>poster</code> image appears before playback. For accessible video, provide captions with a WebVTT file and a <code>track</code> element.</p><pre><code>&lt;video controls width="640"&gt;
+  &lt;source src="tutorial.mp4" type="video/mp4"&gt;
+  &lt;track src="captions-en.vtt" kind="captions"
+         srclang="en" label="English" default&gt;
+&lt;/video&gt;</code></pre>
+<h3>C. Embed content with <code>&lt;iframe&gt;</code></h3><pre><code>&lt;iframe
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="HTML learning video"
+  width="560" height="315"
+  loading="lazy"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre><p>Replace <code>VIDEO_ID</code> with the actual video identifier. The provider must allow embedding.</p><table><thead><tr><th>Attribute</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src</code></td><td>URL of the resource</td></tr><tr><td><code>title</code></td><td>Accessible description</td></tr><tr><td><code>width</code> / <code>height</code></td><td>Dimensions</td></tr><tr><td><code>loading="lazy"</code></td><td>Defers loading when appropriate</td></tr><tr><td><code>allowfullscreen</code></td><td>Allows fullscreen presentation</td></tr><tr><td><code>sandbox</code></td><td>Restricts iframe capabilities when configured</td></tr></tbody></table><div class="callout"><strong>Security note:</strong> Embed trusted content only. A carefully configured <code>sandbox</code> can restrict an iframe, but the right settings depend on the content and functionality needed.</div>
+<h3>Workbook example</h3><p>Create a learning page with a heading, description, audio lesson, video tutorial with captions, and an embedded video or other trusted resource. Put media files in the right folder, for example <code>media/lesson.mp3</code>.</p><div class="progress-row"><strong>Tasks</strong><span class="count">0 of 5 complete</span></div><div class="progress"><span></span></div><ul class="task-list"><li><label><input type="checkbox"><span>Embed an audio file with controls.</span></label></li><li><label><input type="checkbox"><span>Embed a video with controls and a poster image.</span></label></li><li><label><input type="checkbox"><span>Add an English caption track.</span></label></li><li><label><input type="checkbox"><span>Embed a video in an iframe with a meaningful title.</span></label></li><li><label><input type="checkbox"><span>Test the page on a mobile screen.</span></label></li></ul></section>
+
+<section class="project" id="project"><span class="pill">Capstone</span><h2>Final project: My Learning Portal</h2><p>Use all six modules to build a small course website. Complete the checklist as you implement each requirement.</p><div class="demo"><h2>My Learning Portal</h2><p>Welcome! Learn web development step by step.</p><hr><h3>Available courses</h3><ul><li>HTML Fundamentals</li><li>CSS Basics</li><li>JavaScript Essentials</li></ul><p><strong>Goal:</strong> Turn this outline into a complete HTML page with semantic layout, course table, enrollment form, and embedded media.</p></div><div class="progress-row"><strong>Project progress</strong><span id="projectCount">0 of 7 complete (0%)</span></div><div class="progress"><span id="projectProgress"></span></div><ul class="task-list" id="projectTasks"><li><label><input type="checkbox"><span>Create the complete HTML document structure.</span></label></li><li><label><input type="checkbox"><span>Add headings, paragraphs, and formatted text.</span></label></li><li><label><input type="checkbox"><span>Add navigation links and semantic page sections.</span></label></li><li><label><input type="checkbox"><span>Add a table comparing three courses.</span></label></li><li><label><input type="checkbox"><span>Create a course enrollment form.</span></label></li><li><label><input type="checkbox"><span>Embed an audio lesson and video tutorial.</span></label></li><li><label><input type="checkbox"><span>Test labels, required fields, links, and media.</span></label></li></ul><div class="button-row"><button class="btn" type="button" onclick="window.print()">Print workbook</button><button class="btn secondary" type="button" id="expandAll">Expand code examples</button></div></section>
+
+<section class="lesson" id="revision"><span class="pill">Revision</span><h2>Quick revision table</h2><table><thead><tr><th>Topic</th><th>Key tags to remember</th></tr></thead><tbody><tr><td>Document structure</td><td><code>DOCTYPE</code>, <code>html</code>, <code>head</code>, <code>meta</code>, <code>title</code>, <code>body</code></td></tr><tr><td>Tags and elements</td><td><code>div</code>, <code>span</code>, <code>a</code>, <code>img</code>, attributes</td></tr><tr><td>Text formatting</td><td><code>h1</code>–<code>h6</code>, <code>p</code>, <code>strong</code>, <code>em</code>, <code>code</code></td></tr><tr><td>Lists and tables</td><td><code>ul</code>, <code>ol</code>, <code>li</code>, <code>table</code>, <code>tr</code>, <code>th</code>, <code>td</code></td></tr><tr><td>Semantic HTML</td><td><code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code></td></tr><tr><td>Forms</td><td><code>form</code>, <code>label</code>, <code>input</code>, <code>select</code>, <code>textarea</code>, <code>button</code></td></tr><tr><td>Media</td><td><code>audio</code>, <code>video</code>, <code>source</code>, <code>track</code>, <code>iframe</code></td></tr></tbody></table><div class="callout"><strong>Recommended learning order:</strong> Document structure → tags and elements → text formatting → lists and semantics → forms → media. Practice each example in your own HTML file. When you can build the final project without copying, you have a strong HTML foundation.</div></section>
+</main></div>
+<footer>HTML Learning Workbook • Learn by reading, typing, testing, and improving.</footer>
+<script>
+function updateChecks(){
+ document.querySelectorAll('.lesson').forEach(section=>{
+  const boxes=[...section.querySelectorAll('.task-list input[type=checkbox]')];
+  const done=boxes.filter(b=>b.checked).length;
+  const count=section.querySelector('.count');const bar=section.querySelector('.progress span');
+  if(count)count.textContent=`${done} of ${boxes.length} complete`;
+  if(bar)bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+ });
+ const boxes=[...document.querySelectorAll('#projectTasks input[type=checkbox]')];
+ const done=boxes.filter(b=>b.checked).length;
+ document.getElementById('projectCount').textContent=`${done} of ${boxes.length} complete (${Math.round(done/boxes.length*100)}%)`;
+ document.getElementById('projectProgress').style.width=(done/boxes.length*100)+'%';
+}
+document.querySelectorAll('input[type=checkbox]').forEach(b=>b.addEventListener('change',updateChecks));
+document.getElementById('resetTasks').addEventListener('click',()=>{document.querySelectorAll('input[type=checkbox]').forEach(b=>b.checked=false);updateChecks()});
+document.getElementById('expandAll').addEventListener('click',()=>{const codes=[...document.querySelectorAll('pre')];const anyHidden=codes.some(p=>p.style.display==='none');codes.forEach(p=>p.style.display=anyHidden?'block':'none');document.getElementById('expandAll').textContent=anyHidden?'Hide code examples':'Expand code examples'});
+updateChecks();
+</script>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Learning Workbook</title>
+<style>
+  :root { --ink:#172033; --muted:#5c667a; --blue:#2563eb; --pale:#eff6ff; --line:#dbe3ef; --green:#15803d; }
+  * , *::before, *::after { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; line-height:1.65; color:var(--ink); background:#f5f7fb; }
+  header { background:linear-gradient(135deg,#172554,#2563eb); color:white; padding:44px 20px; }
+  .hero, main, footer { max-width:1100px; margin:0 auto; }
+  .hero h1 { margin:0 0 10px; font-size:clamp(2rem,5vw,3.2rem); line-height:1.15; }
+  .hero p { max-width:760px; margin:0; color:#e0eaff; font-size:1.08rem; }
+  nav { background:white; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  nav .nav-inner { max-width:1100px; margin:auto; padding:10px 20px; display:flex; gap:10px; flex-wrap:wrap; }
+  nav a { text-decoration:none; color:#1d4ed8; font-size:.9rem; font-weight:700; padding:6px 10px; border-radius:7px; }
+  nav a:hover, nav a:focus { background:var(--pale); outline:2px solid transparent; }
+  main { padding:24px 20px 50px; }
+  section { background:white; padding:clamp(18px,3vw,30px); border:1px solid var(--line); border-radius:16px; margin:0 0 22px; box-shadow:0 5px 20px rgba(25,45,85,.04); scroll-margin-top:80px; }
+  h2 { font-size:1.7rem; margin:0 0 14px; line-height:1.25; }
+  h3 { margin:24px 0 8px; font-size:1.18rem; }
+  p { margin:8px 0 12px; }
+  .lead { color:var(--muted); margin-top:-5px; }
+  .callout { border-left:4px solid var(--blue); background:var(--pale); padding:12px 16px; border-radius:0 9px 9px 0; margin:14px 0; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .mini-card { border:1px solid var(--line); border-radius:11px; padding:15px; min-width:0; }
+  .mini-card h3 { margin:0 0 8px; }
+  pre { margin:10px 0; padding:15px; background:#101827; color:#e5edf9; border-radius:10px; overflow-x:auto; font-size:.9rem; line-height:1.55; }
+  code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  p code, li code, td code { background:#edf2f8; color:#1d4ed8; border-radius:4px; padding:2px 5px; overflow-wrap:anywhere; }
+  ul, ol { padding-left:23px; }
+  li { margin:5px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; }
+  th, td { border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; }
+  .demo { padding:18px; border:1px dashed #9aa9bf; border-radius:10px; background:#fafcff; margin:12px 0; }
+  .demo-label { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; margin-bottom:10px; }
+  .sample-btn { border:0; background:#2563eb; color:white; border-radius:7px; padding:10px 17px; cursor:pointer; }
+  .sample-btn:hover { background:#1e40af; }
+  .specificity-demo p { margin:5px 0; }
+  .specificity-demo .notice { color:green; }
+  .specificity-demo #message { color:red; }
+  .box-model { background:#ffedd5; padding:15px; border:1px solid #c2410c; text-align:center; border-radius:10px; }
+  .box-model .border-layer { background:#fde68a; border:5px solid #b45309; padding:14px; margin-top:10px; }
+  .box-model .padding-layer { background:#bbf7d0; padding:18px; }
+  .box-model .content-layer { background:#bfdbfe; padding:18px; color:#1e40af; font-weight:bold; }
+  .spacing-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:14px 0; }
+  label { display:block; font-weight:700; margin-bottom:5px; }
+  input[type=range] { width:100%; accent-color:var(--blue); }
+  .spacing-stage { background:#fff7ed; padding:10px; border-radius:10px; overflow:auto; }
+  .spacing-margin { background:#fed7aa; display:inline-block; min-width:100%; }
+  .spacing-border { background:#fef3c7; border:2px solid #a16207; }
+  .spacing-padding { background:#dcfce7; }
+  .spacing-content { background:#bfdbfe; padding:12px; text-align:center; color:#1e40af; }
+  .layout-demo { display:flex; gap:10px; flex-wrap:wrap; }
+  .layout-demo span { background:#dbeafe; padding:12px; border-radius:7px; }
+  .grid-demo { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .grid-demo div { background:#ede9fe; color:#5b21b6; text-align:center; padding:14px; border-radius:7px; }
+  .product-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+  .product-card { border:1px solid #dbe3ef; border-radius:12px; padding:18px; }
+  .product-card h3 { margin:0 0 5px; }
+  .category { color:#64748b; font-size:.8rem; letter-spacing:1px; text-transform:uppercase; }
+  .price { color:var(--green); font-size:1.25rem; font-weight:700; }
+  .task-list { list-style:none; padding:0; }
+  .task-list label { display:flex; align-items:flex-start; gap:10px; font-weight:400; margin:9px 0; }
+  .task-list input { margin-top:6px; accent-color:var(--green); }
+  .progress-wrap { background:#e2e8f0; border-radius:99px; height:8px; overflow:hidden; margin:10px 0 15px; }
+  #progress-bar { height:100%; width:0; background:#16a34a; transition:width .2s; }
+  .muted { color:var(--muted); font-size:.92rem; }
+  footer { padding:0 20px 30px; color:var(--muted); font-size:.9rem; }
+  @media (max-width:650px) {
+    .grid, .product-grid, .spacing-controls { grid-template-columns:1fr; }
+    .grid-demo { grid-template-columns:repeat(2,1fr); }
+    nav { position:static; }
+    th, td { padding:8px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <h1>CSS Learning Workbook</h1>
+    <p>A practical beginner-friendly guide to CSS: definitions, why each concept matters, workbook examples, interactive experiments, and tasks to practise in your browser.</p>
+  </div>
+</header>
+<nav aria-label="Workbook sections">
+  <div class="nav-inner">
+    <a href="#intro">1. Introduction</a><a href="#selectors">2. Selectors</a><a href="#typography">3. Typography</a>
+    <a href="#box-model">4. Box Model</a><a href="#spacing">5. Spacing & Borders</a><a href="#display">6. Display</a><a href="#project">Final Project</a>
+  </div>
+</nav>
+<main>
+<section id="intro">
+  <h2>1. Introduction to CSS</h2>
+  <p class="lead"><strong>Definition:</strong> CSS stands for Cascading Style Sheets. It controls the appearance and layout of HTML elements.</p>
+  <div class="callout"><strong>Analogy:</strong> HTML is the structure of a house, CSS is the paint and interior design, and JavaScript adds behaviour such as opening doors or responding to clicks.</div>
+  <h3>Why use CSS?</h3>
+  <ul><li>Make web pages attractive and readable.</li><li>Keep styling consistent across multiple pages.</li><li>Build layouts that adapt to mobile, tablet and desktop screens.</li><li>Separate content (HTML) from presentation (CSS).</li><li>Reuse and maintain styles more easily.</li></ul>
+  <h3>Three ways to apply CSS</h3>
+  <div class="grid">
+    <div class="mini-card"><h3>Inline CSS</h3><p>Written directly on an HTML element. Best kept for quick experiments, not reusable styling.</p><pre><code>&lt;h1 style="color: blue;"&gt;
+  Hello World
+&lt;/h1&gt;</code></pre></div>
+    <div class="mini-card"><h3>Internal CSS</h3><p>Written inside a <code>&lt;style&gt;</code> element in the document head.</p><pre><code>&lt;style&gt;
+  h1 { color: blue; }
+&lt;/style&gt;</code></pre></div>
+    <div class="mini-card"><h3>External CSS</h3><p>Stored in a separate <code>.css</code> file. Recommended for most projects.</p><pre><code>&lt;link rel="stylesheet"
+      href="styles.css"&gt;</code></pre></div>
+    <div class="mini-card"><h3>CSS rule anatomy</h3><pre><code>h1 {
+  color: blue;
+  font-size: 32px;
+}</code></pre><p><code>h1</code> is the selector; <code>color</code> is a property; <code>blue</code> is its value. Declarations sit inside braces.</p></div>
+  </div>
+  <h3>Workbook example</h3>
+  <p>Create <code>index.html</code> and <code>styles.css</code> in the same folder.</p>
+  <pre><code>&lt;!-- index.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My First CSS Page&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to CSS&lt;/h1&gt;
+  &lt;p&gt;I am learning to style web pages.&lt;/p&gt;
+  &lt;button&gt;Learn More&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <pre><code>/* styles.css */
+body {
+  background-color: #f0f4f8;
+  font-family: Arial, sans-serif;
+  padding: 30px;
+}
+h1 { color: #1d4ed8; }
+p { color: #374151; font-size: 18px; }
+button {
+  background: #2563eb;
+  color: white;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 6px;
+}</code></pre>
+  <div class="demo"><div class="demo-label">Preview</div><h2 style="color:#1d4ed8">Welcome to CSS</h2><p style="font-size:18px">I am learning to style web pages.</p><button class="sample-btn">Learn More</button></div>
+  <h3>Tasks</h3><ul class="task-list">
+    <li><label><input type="checkbox"> Create an HTML page with a heading and two paragraphs.</label></li>
+    <li><label><input type="checkbox"> Apply a background color using external CSS.</label></li>
+    <li><label><input type="checkbox"> Change the heading color and font size.</label></li>
+    <li><label><input type="checkbox"> Style a button with a background color and rounded corners.</label></li>
+  </ul>
+</section>
+
+<section id="selectors">
+  <h2>2. Selectors & Specificity</h2>
+  <p class="lead"><strong>Definition:</strong> A selector identifies which HTML elements a CSS rule targets. Specificity helps the browser decide which competing declaration wins.</p>
+  <h3>Common selectors</h3>
+  <table><thead><tr><th>Selector</th><th>Example</th><th>What it targets</th></tr></thead><tbody>
+    <tr><td>Element</td><td><code>p</code></td><td>Every paragraph</td></tr>
+    <tr><td>Class</td><td><code>.notice</code></td><td>Elements with class="notice"</td></tr>
+    <tr><td>ID</td><td><code>#main-title</code></td><td>The element with that ID (IDs should be unique)</td></tr>
+    <tr><td>Universal</td><td><code>*</code></td><td>All elements</td></tr>
+    <tr><td>Grouping</td><td><code>h1, h2, p</code></td><td>All listed selector matches</td></tr>
+    <tr><td>Descendant</td><td><code>.card p</code></td><td>Paragraphs anywhere inside .card</td></tr>
+    <tr><td>Child</td><td><code>.card &gt; p</code></td><td>Direct child paragraphs only</td></tr>
+    <tr><td>Attribute</td><td><code>input[type="email"]</code></td><td>Email inputs</td></tr>
+    <tr><td>Pseudo-class</td><td><code>button:hover</code></td><td>A button while hovered</td></tr>
+    <tr><td>Pseudo-element</td><td><code>p::first-letter</code></td><td>The first letter of a paragraph</td></tr>
+  </tbody></table>
+  <h3>Specificity example</h3>
+  <pre><code>&lt;p id="message" class="notice"&gt;Hello CSS&lt;/p&gt;
+
+p       { color: blue; }
+.notice { color: green; }
+#message { color: red; }</code></pre>
+  <div class="demo specificity-demo"><div class="demo-label">Live preview — the text is red</div><p id="message">Hello CSS</p><p style="font-size:.9rem;color:#5c667a">The ID selector has higher specificity than the class and element selectors.</p></div>
+  <p>A simplified specificity score is often taught as ID = 100, class/attribute/pseudo-class = 10, and element/pseudo-element = 1. These are illustrative weights, not literal browser scores. Specificity is compared by categories, and the cascade also considers origin, importance, cascade layers and scope.</p>
+  <div class="callout"><strong>Remember:</strong> When competing declarations have equal specificity and are otherwise equivalent in the cascade, the later declaration generally wins. Avoid relying on <code>!important</code> as a routine styling strategy.</div>
+  <h3>Workbook example</h3>
+  <pre><code>&lt;h2 class="title"&gt;Product Details&lt;/h2&gt;
+&lt;p class="description"&gt;A comfortable running shoe.&lt;/p&gt;
+&lt;p class="description featured"&gt;Special offer available.&lt;/p&gt;
+
+.title { color: navy; }
+.description { color: gray; }
+.featured { color: crimson; }
+.description.featured { font-weight: bold; }</code></pre>
+  <h3>Tasks</h3><ul class="task-list">
+    <li><label><input type="checkbox"> Style all h1 elements with an element selector.</label></li>
+    <li><label><input type="checkbox"> Create two classes and apply them to different paragraphs.</label></li>
+    <li><label><input type="checkbox"> Style one element using an ID selector.</label></li>
+    <li><label><input type="checkbox"> Change a button on hover and an input on focus.</label></li>
+    <li><label><input type="checkbox"> Compare the results of .card p and .card &gt; p.</label></li>
+  </ul>
+</section>
+
+<section id="typography">
+  <h2>3. Colors, Fonts & Typography</h2>
+  <p class="lead"><strong>Definition:</strong> Colors set the visual palette. Fonts choose the typeface. Typography controls text size, weight, spacing, alignment and readability.</p>
+  <h3>Why use them?</h3><ul><li>Create a consistent visual identity.</li><li>Make headings and important details stand out.</li><li>Improve readability and accessibility.</li><li>Establish a clear visual hierarchy.</li></ul>
+  <h3>Color formats</h3>
+  <div class="grid">
+    <div class="mini-card"><div style="height:42px;background:#2563eb;border-radius:6px"></div><strong>Named color</strong><pre><code>color: blue;</code></pre></div>
+    <div class="mini-card"><div style="height:42px;background:#16a34a;border-radius:6px"></div><strong>HEX</strong><pre><code>color: #16a34a;</code></pre></div>
+    <div class="mini-card"><div style="height:42px;background:rgb(234,88,12);border-radius:6px"></div><strong>RGB</strong><pre><code>color: rgb(234, 88, 12);</code></pre></div>
+    <div class="mini-card"><div style="height:42px;background:hsl(280,70%,50%);border-radius:6px"></div><strong>HSL</strong><pre><code>color: hsl(280, 70%, 50%);</code></pre></div>
+  </div>
+  <h3>Useful typography properties</h3>
+  <table><thead><tr><th>Property</th><th>Purpose</th><th>Example</th></tr></thead><tbody>
+    <tr><td><code>font-family</code></td><td>Typeface</td><td><code>Arial, sans-serif</code></td></tr>
+    <tr><td><code>font-size</code></td><td>Text size</td><td><code>18px</code></td></tr>
+    <tr><td><code>font-weight</code></td><td>Text thickness</td><td><code>700</code></td></tr>
+    <tr><td><code>font-style</code></td><td>Italic styling</td><td><code>italic</code></td></tr>
+    <tr><td><code>line-height</code></td><td>Line-box height</td><td><code>1.6</code></td></tr>
+    <tr><td><code>text-align</code></td><td>Text alignment</td><td><code>center</code></td></tr>
+    <tr><td><code>text-decoration</code></td><td>Underline and similar decoration</td><td><code>underline</code></td></tr>
+    <tr><td><code>text-transform</code></td><td>Letter case</td><td><code>uppercase</code></td></tr>
+    <tr><td><code>letter-spacing</code></td><td>Space between letters</td><td><code>1px</code></td></tr>
+    <tr><td><code>text-shadow</code></td><td>Text shadow</td><td><code>1px 1px 2px gray</code></td></tr>
+  </tbody></table>
+  <h3>CSS units</h3><p><code>px</code> is a CSS pixel; <code>rem</code> is relative to the root font size; <code>em</code> is relative to the relevant computed font-size context; and <code>%</code> depends on the property's reference size.</p>
+  <pre><code>html { font-size: 16px; }
+h1 { font-size: 2rem; } /* 32px at a 16px root size */
+p { font-size: 1rem; line-height: 1.6; }</code></pre>
+  <h3>Workbook example: Product typography</h3>
+  <pre><code>&lt;div class="product"&gt;
+  &lt;h2&gt;Running Shoes&lt;/h2&gt;
+  &lt;p class="category"&gt;Sports &amp; Fitness&lt;/p&gt;
+  &lt;p class="description"&gt;Lightweight shoes for everyday running.&lt;/p&gt;
+  &lt;p class="price"&gt;₹2,499&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  <pre><code>body { font-family: Arial, sans-serif; }
+.product { color: #1f2937; background: white; }
+.product h2 { font-size: 24px; font-weight: 700; }
+.category {
+  color: #64748b; font-size: 14px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.description { font-size: 16px; line-height: 1.6; }
+.price { color: #15803d; font-size: 22px; font-weight: bold; }</code></pre>
+  <div class="demo"><div class="demo-label">Preview</div><h2 style="margin:0;font-size:24px">Running Shoes</h2><p style="color:#64748b;font-size:14px;letter-spacing:1px;text-transform:uppercase">Sports &amp; Fitness</p><p style="line-height:1.6">Lightweight shoes for everyday running.</p><p style="color:#15803d;font-size:22px;font-weight:bold">₹2,499</p></div>
+  <h3>Tasks</h3><ul class="task-list">
+    <li><label><input type="checkbox"> Use HEX, RGB and HSL colors on separate elements.</label></li>
+    <li><label><input type="checkbox"> Set a heading's font weight to 700.</label></li>
+    <li><label><input type="checkbox"> Set a paragraph's line-height to 1.6.</label></li>
+    <li><label><input type="checkbox"> Use rem for heading and paragraph sizes.</label></li>
+    <li><label><input type="checkbox"> Create a product card with title, category, description and price.</label></li>
+  </ul>
+</section>
+
+<section id="box-model">
+  <h2>4. The CSS Box Model</h2>
+  <p class="lead"><strong>Definition:</strong> Every HTML element is laid out as a rectangular box with content, padding, border and margin.</p>
+  <ul><li><strong>Content:</strong> text, image or other content.</li><li><strong>Padding:</strong> space between content and border.</li><li><strong>Border:</strong> boundary around padding and content.</li><li><strong>Margin:</strong> space outside the border.</li></ul>
+  <h3>Visual model</h3>
+  <div class="box-model"><strong>MARGIN — outside space</strong><div class="border-layer"><strong>BORDER</strong><div class="padding-layer"><strong>PADDING — inner space</strong><div class="content-layer">CONTENT<br><small>Text, image or other content</small></div></div></div></div>
+  <h3>Calculate the width</h3>
+  <pre><code>.box {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+  margin: 10px;
+}</code></pre>
+  <table><thead><tr><th>Part</th><th>Horizontal size</th></tr></thead><tbody><tr><td>Content width</td><td>200px</td></tr><tr><td>Left + right padding</td><td>40px</td></tr><tr><td>Left + right borders</td><td>10px</td></tr><tr><td>Border-box width</td><td>250px</td></tr><tr><td>Left + right margins</td><td>20px</td></tr><tr><td>Total horizontal space (in a simple layout)</td><td>270px</td></tr></tbody></table>
+  <p>With the default <code>box-sizing: content-box</code>, the declared width describes content only. With <code>box-sizing: border-box</code>, the declared width includes content, padding and border. Margin is outside both boxes.</p>
+  <div class="grid">
+    <div class="mini-card"><h3>content-box</h3><pre><code>width: 200px;
+padding: 20px;
+border: 5px solid;</code></pre><p>Actual border-box width: <strong>250px</strong>.</p></div>
+    <div class="mini-card"><h3>border-box</h3><pre><code>box-sizing: border-box;
+width: 200px;
+padding: 20px;
+border: 5px solid;</code></pre><p>Actual border-box width: <strong>200px</strong>.</p></div>
+  </div>
+  <div class="callout">Common project rule: <code>*, *::before, *::after { box-sizing: border-box; }</code>. It makes sizing easier to predict.</div>
+  <h3>Workbook example</h3>
+  <pre><code>&lt;div class="box"&gt;Learn the CSS Box Model&lt;/div&gt;
+
+/* CSS */
+.box {
+  width: 300px;
+  padding: 20px;
+  border: 4px solid royalblue;
+  margin: 30px;
+  box-sizing: border-box;
+  background: lightblue;
+}</code></pre>
+  <h3>Tasks</h3><ul class="task-list">
+    <li><label><input type="checkbox"> Create a 300px-wide box with 20px padding and a 4px border.</label></li>
+    <li><label><input type="checkbox"> Calculate its width using content-box.</label></li>
+    <li><label><input type="checkbox"> Switch to border-box and calculate again.</label></li>
+    <li><label><input type="checkbox"> Apply border-box sizing to all elements.</label></li>
+  </ul>
+</section>
+
+<section id="spacing">
+  <h2>5. Margin, Padding & Borders</h2>
+  <p class="lead"><strong>Definition:</strong> Margin controls outside spacing, padding controls inside spacing, and border draws the element's boundary.</p>
+  <h3>Margin</h3>
+  <pre><code>.card { margin: 20px; } /* all sides */
+
+.card {
+  margin-top: 10px;
+  margin-right: 20px;
+  margin-bottom: 30px;
+  margin-left: 40px;
+}
+
+/* Shorthand order: top, right, bottom, left */
+.card { margin: 10px 20px 30px 40px; }
+
+/* Top/bottom, left/right */
+.card { margin: 10px 20px; }</code></pre>
+  <p>To center a fixed-width block horizontally, use <code>margin: 0 auto;</code> with an appropriate width.</p>
+  <pre><code>.container {
+  width: 800px;
+  max-width: 100%;
+  margin: 0 auto;
+}</code></pre>
+  <h3>Padding</h3>
+  <pre><code>.card { padding: 20px; }
+.card { padding: 10px 20px; } /* vertical, horizontal */
+.card { padding: 10px 20px 30px 40px; }</code></pre>
+  <p>Padding is inside the border and contributes to the border-box size. Margin is outside the border and separates elements.</p>
+  <h3>Borders</h3>
+  <pre><code>.card {
+  border: 2px solid black;
+  border-radius: 12px;
+}
+
+/* Or set each component separately */
+.card {
+  border-width: 2px;
+  border-style: dashed;
+  border-color: #2563eb;
+}</code></pre>
+  <p>Common border styles include <code>solid</code>, <code>dashed</code>, <code>dotted</code>, <code>double</code> and <code>none</code>.</p>
+  <h3>Interactive spacing experiment</h3>
+  <p class="muted">Move the sliders and see how margin, padding and border width change the box.</p>
+  <div class="spacing-controls">
+    <div><label for="marginRange">Margin: <output id="marginOutput">16</output>px</label><input id="marginRange" type="range" min="0" max="40" step="4" value="16"></div>
+    <div><label for="paddingRange">Padding: <output id="paddingOutput">20</output>px</label><input id="paddingRange" type="range" min="0" max="40" step="4" value="20"></div>
+    <div><label for="borderRange">Border: <output id="borderOutput">2</output>px</label><input id="borderRange" type="range" min="0" max="10" step="1" value="2"></div>
+  </div>
+  <div class="spacing-stage"><div id="spacingMargin" class="spacing-margin" style="padding:16px"><div id="spacingBorder" class="spacing-border" style="border-width:2px"><div id="spacingPadding" class="spacing-padding" style="padding:20px"><div class="spacing-content">CONTENT</div></div></div></div></div>
+  <h3>Workbook example: Product card</h3>
+  <pre><code>&lt;div class="product-card"&gt;
+  &lt;h2&gt;Wireless Headphones&lt;/h2&gt;
+  &lt;p&gt;High-quality sound with comfortable ear cushions.&lt;/p&gt;
+  &lt;button&gt;Buy Now&lt;/button&gt;
+&lt;/div&gt;
+
+/* CSS */
+.product-card {
+  margin: 20px;
+  padding: 24px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: white;
+}
+.product-card h2 { margin-top: 0; }
+.product-card button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+}</code></pre>
+  <h3>Tasks</h3><ul class="task-list">
+    <li><label><input type="checkbox"> Create a card with 20px margin and 24px padding.</label></li>
+    <li><label><input type="checkbox"> Give it a dashed border and rounded corners.</label></li>
+    <li><label><input type="checkbox"> Center a fixed-width container using margin: 0 auto.</label></li>
+    <li><label><input type="checkbox"> Create two cards and compare their spacing.</label></li>
+  </ul>
+</section>
+
+<section id="display">
+  <h2>6. Display Properties</h2>
+  <p class="lead"><strong>Definition:</strong> The <code>display</code> property controls how an element participates in layout and how its content is arranged.</p>
+  <h3>Common display values</h3>
+  <div class="grid">
+    <div class="mini-card"><h3>block</h3><p>Starts on a new line and normally occupies the available width.</p><pre><code>div { display: block; }</code></pre><div class="demo"><div style="background:#93c5fd;padding:9px;margin-bottom:5px">Block 1</div><div style="background:#93c5fd;padding:9px">Block 2</div></div><p class="muted">Examples: div, p, h1 by default.</p></div>
+    <div class="mini-card"><h3>inline</h3><p>Flows within a line. Width and height do not normally set its layout size.</p><pre><code>span { display: inline; }</code></pre><div class="demo">Learn <span style="color:#2563eb">HTML</span> and <span style="color:#15803d">CSS</span> together.</div><p class="muted">Example: span by default.</p></div>
+    <div class="mini-card"><h3>inline-block</h3><p>Flows inline but allows width and height to control its box.</p><pre><code>.tag {
+  display: inline-block;
+  width: 100px;
+  padding: 10px;
+}</code></pre><div class="layout-demo"><span style="width:100px;text-align:center">HTML</span><span style="width:100px;text-align:center">CSS</span><span style="width:100px;text-align:center">Java</span></div></div>
+    <div class="mini-card"><h3>none</h3><p>Removes the element from layout, including its occupied space.</p><pre><code>.hidden { display: none; }</code></pre><p class="muted">Unlike <code>visibility: hidden</code>, display:none does not preserve layout space.</p></div>
+    <div class="mini-card"><h3>flex</h3><p>Arranges direct children along a main axis: row or column.</p><pre><code>.container {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}</code></pre><div class="layout-demo"><span>Item 1</span><span>Item 2</span><span>Item 3</span></div></div>
+    <div class="mini-card"><h3>grid</h3><p>Arranges items in rows and columns.</p><pre><code>.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}</code></pre><div class="grid-demo"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div></div>
+  </div>
+  <h3>Flexbox versus Grid</h3>
+  <table><thead><tr><th>Feature</th><th>Flexbox</th><th>Grid</th></tr></thead><tbody>
+    <tr><td>Main focus</td><td>One-dimensional</td><td>Two-dimensional</td></tr>
+    <tr><td>Arrangement</td><td>Row or column</td><td>Rows and columns</td></tr>
+    <tr><td>Common use</td><td>Navigation bars, toolbars</td><td>Product galleries, dashboards</td></tr>
+    <tr><td>Key properties</td><td><code>justify-content</code>, <code>align-items</code>, <code>flex-wrap</code></td><td><code>grid-template-columns</code>, <code>grid-template-rows</code>, <code>gap</code></td></tr>
+  </tbody></table>
+  <h3>Workbook example: Navigation bar</h3>
+  <pre><code>&lt;nav class="navbar"&gt;
+  &lt;div class="logo"&gt;MyStore&lt;/div&gt;
+  &lt;div class="links"&gt;
+    &lt;a href="#"&gt;Home&lt;/a&gt;
+    &lt;a href="#"&gt;Products&lt;/a&gt;
+    &lt;a href="#"&gt;Contact&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+  <pre><code>.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #1e293b;
+}
+.logo { color: white; font-weight: bold; font-size: 22px; }
+.links { display: flex; gap: 20px; }
+.links a { color: white; text-decoration: none; }</code></pre>
+  <h3>Tasks</h3><ul class="task-list">
+    <li><label><input type="checkbox"> Create three block elements and observe their layout.</label></li>
+    <li><label><input type="checkbox"> Change them to inline-block and set their widths.</label></li>
+    <li><label><input type="checkbox"> Build a navigation bar using Flexbox.</label></li>
+    <li><label><input type="checkbox"> Build a three-column product layout using Grid.</label></li>
+    <li><label><input type="checkbox"> Hide an element with display: none.</label></li>
+  </ul>
+</section>
+
+<section id="project">
+  <h2>7. Final Practical Project: Product Listing</h2>
+  <p class="lead">Combine all six topics to build a small shopping page.</p>
+  <div class="demo" style="background:#f8fafc">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong style="font-size:1.4rem;color:#1d4ed8">MyStore</strong><span>Home · Products · Contact</span>
+    </div>
+    <h3 style="font-size:1.5rem">Featured Products</h3>
+    <div class="product-grid">
+      <article class="product-card"><div style="font-size:2.5rem">🎧</div><p class="category">Electronics</p><h3>Wireless Headphones</h3><p>Comfortable everyday audio.</p><p class="price">₹2,499</p><button class="sample-btn">Buy Now</button></article>
+      <article class="product-card"><div style="font-size:2.5rem">👟</div><p class="category">Sports &amp; Fitness</p><h3>Running Shoes</h3><p>Lightweight sports shoes.</p><p class="price">₹3,199</p><button class="sample-btn">Buy Now</button></article>
+    </div>
+  </div>
+  <h3>Project requirements</h3>
+  <ul class="task-list">
+    <li><label><input type="checkbox"> Link an external stylesheet.</label></li>
+    <li><label><input type="checkbox"> Use element, class, descendant and pseudo-class selectors.</label></li>
+    <li><label><input type="checkbox"> Set consistent fonts, colors and line heights.</label></li>
+    <li><label><input type="checkbox"> Apply box-sizing: border-box.</label></li>
+    <li><label><input type="checkbox"> Style cards with padding, margin, border and border-radius.</label></li>
+    <li><label><input type="checkbox"> Use Flexbox for navigation and Grid for products.</label></li>
+    <li><label><input type="checkbox"> Add a button hover effect.</label></li>
+    <li><label><input type="checkbox"> Make the layout responsive on smaller screens.</label></li>
+  </ul>
+  <h3>Responsive CSS starter</h3>
+  <pre><code>@media (max-width: 600px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .navbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}</code></pre>
+  <h3>Final revision checklist</h3>
+  <p class="muted">Tick each skill when you can explain it and demonstrate it without copying the example.</p>
+  <div class="progress-wrap"><div id="progress-bar"></div></div>
+  <p id="progress-text" aria-live="polite">0 of 8 skills completed</p>
+  <ul class="task-list" id="revision-list">
+    <li><label><input type="checkbox"> Explain CSS and its three application methods.</label></li>
+    <li><label><input type="checkbox"> Use element, class, ID, descendant and pseudo-class selectors.</label></li>
+    <li><label><input type="checkbox"> Explain specificity and the cascade.</label></li>
+    <li><label><input type="checkbox"> Apply colors, fonts, text sizes and line heights.</label></li>
+    <li><label><input type="checkbox"> Calculate content-box and border-box sizes.</label></li>
+    <li><label><input type="checkbox"> Distinguish margin, padding and border.</label></li>
+    <li><label><input type="checkbox"> Explain block, inline, inline-block, none, flex and grid.</label></li>
+    <li><label><input type="checkbox"> Build a basic product layout using Flexbox and Grid.</label></li>
+  </ul>
+</section>
+</main>
+<footer><p>CSS Learning Workbook · Learn one concept at a time, edit the examples, and observe the result in your browser.</p></footer>
+<script>
+  // Interactive margin, padding and border experiment
+  const marginRange = document.getElementById('marginRange');
+  const paddingRange = document.getElementById('paddingRange');
+  const borderRange = document.getElementById('borderRange');
+  function updateSpacing() {
+    const m = Number(marginRange.value);
+    const p = Number(paddingRange.value);
+    const b = Number(borderRange.value);
+    document.getElementById('marginOutput').value = m;
+    document.getElementById('paddingOutput').value = p;
+    document.getElementById('borderOutput').value = b;
+    document.getElementById('spacingMargin').style.padding = m + 'px';
+    document.getElementById('spacingPadding').style.padding = p + 'px';
+    document.getElementById('spacingBorder').style.borderWidth = b + 'px';
+  }
+  [marginRange, paddingRange, borderRange].forEach(el => el.addEventListener('input', updateSpacing));
+  updateSpacing();
+
+  // Progress tracker for the final revision checklist
+  const revisionChecks = Array.from(document.querySelectorAll('#revision-list input[type="checkbox"]'));
+  function updateProgress() {
+    const count = revisionChecks.filter(input => input.checked).length;
+    document.getElementById('progress-bar').style.width = (count / revisionChecks.length * 100) + '%';
+    document.getElementById('progress-text').textContent = `${count} of ${revisionChecks.length} skills completed`;
+  }
+  revisionChecks.forEach(input => input.addEventListener('change', updateProgress));
+</script>
+</body>
+</html>
